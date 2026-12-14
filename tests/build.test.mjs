@@ -278,6 +278,7 @@ test("site não contém proibições, rastreadores, protótipo ou conteúdo fora
   assert.ok(!/protótipo/i.test(js));
   assert.ok(js.includes('classList.add("js")'));
   assert.ok(js.includes("tokens.every"));
+  assert.ok(js.includes("/(?:^|\\/)cursos\\/([^/]+)\\/(?:index\\.html)?$/"));
 });
 
 test("build rejeita hosts fora de escolateruya.github.io e aceita subcaminho", () => {

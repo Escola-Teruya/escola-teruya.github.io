@@ -384,7 +384,7 @@
     (event) => {
       const link = event.target.closest("a.card");
       if (!link || RM) return;
-      const match = link.getAttribute("href").match(/\/cursos\/([^/]+)\/(?:index\.html)?$/);
+      const match = link.getAttribute("href").match(/(?:^|\/)cursos\/([^/]+)\/(?:index\.html)?$/);
       const photo = link.querySelector(".ph");
       if (match && photo) photo.style.viewTransitionName = `ph-${match[1]}`;
     },
