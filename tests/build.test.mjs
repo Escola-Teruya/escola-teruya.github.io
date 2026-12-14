@@ -86,7 +86,15 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
   const select = html.slice(html.indexOf('<select id="f-curso"'), html.indexOf("</select>", html.indexOf('<select id="f-curso"')));
   assert.equal((select.match(/<option/g) || []).length, 27);
   assert.ok(select.includes("Barbeiro"));
-  assert.ok(html.includes("<noscript>"));
+  assert.ok(html.includes("no-js-note"));
+  assert.ok(html.includes('<html lang="pt-BR" class="no-js">'));
+  assert.ok(!html.includes('classList.add("js")'));
+  assert.ok(html.includes('id="f-nome" name="nome" autocomplete="name" required aria-required="true" aria-describedby="e-nome"'));
+  assert.ok(html.includes('id="f-curso" name="curso" required aria-required="true" aria-describedby="e-curso"'));
+  assert.ok(html.includes('id="e-nome" role="alert"'));
+  assert.ok(html.includes('id="e-curso" role="alert"'));
+  assert.ok(!/<optgroup label="[^"]*"><\/optgroup>/.test(html));
+  assert.ok(html.includes('<a data-video="8JRL2qGIKdQ" href="https://www.youtube.com/watch?v=8JRL2qGIKdQ" target="_blank" rel="noopener">'));
   assert.ok(html.includes('class="actionbar"'));
   assert.ok(html.includes("Pausar a troca de fotos"));
   assert.ok(!html.includes("Cabelo</span><span class=\"bar\""));
@@ -114,6 +122,7 @@ test("catálogo lista os 25 cursos com filtros por área e busca", () => {
   assert.ok(html.includes('barbearia'));
   assert.ok(html.includes("quimica"));
   assert.ok(html.includes('data-area="quimica"'));
+  assert.ok(html.includes("reciclagem de corte e escova"));
   assert.ok(!/data-search="[^"]*[áéíóúãõç]/i.test(html), "busca deve ser normalizada sem acentos");
 });
 
@@ -180,6 +189,15 @@ test("regras específicas do folheto aparecem nas páginas geradas", () => {
   assert.ok(cachos.includes("R$ 120,00"));
   assert.ok(cachos.includes("à vista"));
 
+  assert.ok(!/Turma<span class="mode turma">Turma<\/span>/.test(penteado));
+  assert.ok(!/VIP<span class="mode vip">VIP<\/span>/.test(penteado));
+  const mechas = read("cursos/especializacao-em-mechas/index.html");
+  assert.ok(mechas.includes('<span class="mode turma">Turma</span>'));
+  assert.ok(!/Turma<span class="mode turma">Turma<\/span>/.test(mechas));
+  const design = read("cursos/design-de-sobrancelhas/index.html");
+  assert.ok(!/VIP<span class="mode vip">VIP<\/span>/.test(design));
+  assert.ok(design.includes('<span class="mode vip">VIP</span>'))
+
   for (const slug of ["lash-lifting", "auto-maquiagem"]) {
     const html = read(`cursos/${slug}/index.html`);
     assert.ok(html.includes("Consulte valores"));
@@ -226,6 +244,7 @@ test("todos os links e recursos internos resolvem no dist", () => {
     "https://maps.google.com/maps",
     "https://fonts.googleapis.com",
     "https://fonts.gstatic.com",
+    "https://www.youtube.com/watch?v=",
     "mailto:",
     "tel:",
     "#",
@@ -286,6 +305,8 @@ test("site não contém proibições, rastreadores, protótipo ou conteúdo fora
   const js = read("assets/js/site.js");
   assert.doesNotMatch(js, /document\.cookie|localStorage\.setItem|google-analytics|gtag\(/);
   assert.ok(!/protótipo/i.test(js));
+  assert.ok(js.includes('classList.add("js")'));
+  assert.ok(js.includes("tokens.every"));
 });
 
 test("build rejeita SITE_URL com rafaelt0 ou fora da organização e aceita subcaminho", () => {

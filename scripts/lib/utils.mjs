@@ -58,7 +58,9 @@ export function planMessage(course, plan) {
 
 export function searchText(course, areasById) {
   const labels = course.areas.map((id) => areasById[id]?.label ?? id).join(" ");
-  return normalizeText(`${course.name} ${course.summary} ${labels}`);
+  const options = (course.options ?? []).join(" ");
+  const subjects = (course.subjects ?? []).join(" ");
+  return normalizeText(`${course.name} ${course.summary} ${labels} ${options} ${subjects}`);
 }
 
 export function minInstallment(course) {

@@ -143,7 +143,6 @@ ${canonical ? `<meta property="og:url" content="${e(canonical)}">` : ""}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${css}">
-<script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js")</script>
 ${graph ? jsonLdScript(graph) : ""}
 </head>
 <body data-page="${e(page)}" data-wa="${e(data.school.whatsapp)}">
@@ -297,7 +296,7 @@ function about(data, root) {
       <div class="video">
         <div class="frame" id="video" data-reveal>
           <img src="${root}${e(story.video.poster)}" alt="${e(story.video.alt)}" loading="lazy">
-          <button type="button" data-video="${e(story.video.youtubeId)}"><span class="play">${icon("play")}</span>Assista: ${e(story.video.title)}</button>
+          <a data-video="${e(story.video.youtubeId)}" href="https://www.youtube.com/watch?v=${e(story.video.youtubeId)}" target="_blank" rel="noopener"><span class="play">${icon("play")}</span>Assista: ${e(story.video.title)}</a>
         </div>
       </div>
     </div>
@@ -334,22 +333,24 @@ function contact(data, root) {
       </div>
       <div class="cols">
         <div>
-          <noscript><div class="noscript">Para enviar sua mensagem pelo formulário, ative o JavaScript ou fale direto com a escola: <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener">WhatsApp ${e(s.whatsappDisplay)}</a> · <a href="${e(s.phones[0].href)}">${e(s.phones[0].label)}</a> · <a href="mailto:${e(s.email)}">${e(s.email)}</a>.</div></noscript>
+          <div class="noscript no-js-note">Para enviar sua mensagem pelo formulário, ative o JavaScript ou fale direto com a escola: <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener">WhatsApp ${e(s.whatsappDisplay)}</a> · <a href="${e(s.phones[0].href)}">${e(s.phones[0].label)}</a> · <a href="mailto:${e(s.email)}">${e(s.email)}</a>.</div>
           <form class="form" id="contact-form" novalidate data-reveal>
             <h3>Mande sua mensagem</h3>
             <p class="help">Ao enviar, abrimos o WhatsApp da escola com a sua mensagem pronta.</p>
-            <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name"><div class="err" id="e-nome">Digite seu nome.</div></div>
+            <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required aria-required="true" aria-describedby="e-nome"><div class="err" id="e-nome" role="alert">Digite seu nome.</div></div>
             <div class="field"><label for="f-curso">Curso de interesse</label>
-              <select id="f-curso" name="curso"><option value="">Escolha um curso</option><option>Ainda não sei</option>${data.areas
-                .map(
-                  (area) =>
-                    `<optgroup label="${e(area.label)}">${data.courses
-                      .filter((c) => c.areas[0] === area.id)
-                      .map((c) => `<option>${e(c.name)}</option>`)
-                      .join("")}</optgroup>`
-                )
+              <select id="f-curso" name="curso" required aria-required="true" aria-describedby="e-curso"><option value="">Escolha um curso</option><option>Ainda não sei</option>${data.areas
+                .map((area) => {
+                  const options = data.courses
+                    .filter((c) => c.areas[0] === area.id)
+                    .map((c) => `<option>${e(c.name)}</option>`)
+                    .join("");
+                  return options
+                    ? `<optgroup label="${e(area.label)}">${options}</optgroup>`
+                    : "";
+                })
                 .join("")}</select>
-              <div class="err" id="e-curso">Escolha um curso ou “Ainda não sei”.</div></div>
+              <div class="err" id="e-curso" role="alert">Escolha um curso ou “Ainda não sei”.</div></div>
             <div class="field"><label for="f-msg">Mensagem <small>(opcional)</small></label><textarea id="f-msg" name="mensagem" placeholder="Ex.: quero estudar à noite… tem turma aos sábados?"></textarea></div>
             <button class="btn btn-wa" type="submit">${icon("wa")}Enviar pelo WhatsApp</button>
             <div class="sent" id="sent" role="status" aria-live="polite"><b>Pronto! Abrimos o WhatsApp com a sua mensagem.</b>Se ele não abriu, <a id="sent-link" target="_blank" rel="noopener" href="${e(genericWa)}">toque aqui para abrir</a>.<pre id="sent-text"></pre></div>
@@ -417,7 +418,7 @@ function renderHome(data, ctx) {
   return layout({
     data,
     root,
-    homeHref: "index.html",
+    homeHref: "./",
     active: "",
     title,
     description: data.school.description,
@@ -458,7 +459,7 @@ function renderCatalog(data, ctx) {
 
   const body = `<section class="block" style="padding-top:64px">
     <div class="wrap">
-      <div class="crumbs"><a href="${root}index.html">Início</a> / Cursos</div>
+      <div class="crumbs"><a href="${root}">Início</a> / Cursos</div>
       <h1 style="font-size:clamp(40px,5vw,64px)" data-split data-reveal>${split("Cursos")}</h1>
       <p class="lead" style="margin-bottom:36px;--d:.12s" data-reveal>${data.courses.length} cursos de cabelo, barbearia, química, unhas, sobrancelhas, cílios, maquiagem e depilação. Toque num curso para ver planos, horários e valores.</p>
       <label class="search"><span class="sr">Buscar curso</span>${icon("search")}<input id="q" type="search" placeholder="Buscar curso (ex.: barba, unhas, química)" aria-label="Buscar curso"></label>
@@ -479,7 +480,7 @@ function renderCatalog(data, ctx) {
   return layout({
     data,
     root,
-    homeHref: `${root}index.html`,
+    homeHref: root,
     active: "cursos",
     title,
     description,
@@ -518,7 +519,7 @@ function renderCourse(data, course, ctx) {
     .map((plan, i) => {
       const label = paymentLabel(plan);
       return `<tr data-reveal style="--d:${i * 70}ms">
-          <td class="dur" data-label="Duração">${e(planLabel(plan))}${plan.mode ? `<span class="mode ${plan.mode === "VIP" ? "vip" : "turma"}">${e(plan.mode)}</span>` : ""}</td>
+          <td class="dur" data-label="Duração">${plan.mode && plan.duration === plan.mode ? "" : e(plan.duration)}${plan.mode ? `<span class="mode ${plan.mode === "VIP" ? "vip" : "turma"}">${e(plan.mode)}</span>` : ""}</td>
           <td class="num" data-label="Carga horária">${plan.workloadHours ? `${plan.workloadHours} horas` : "Consulte"}</td>
           <td data-label="Dias e horário">${e(plan.schedule)}</td>
           <td class="val num" data-label="Valor"><b>${planValue(plan)}</b>${label ? `<small>${e(label)}</small>` : ""}${plan.promo ? `<span class="promo">${e(plan.promo)}</span>` : ""}</td>
@@ -566,7 +567,7 @@ function renderCourse(data, course, ctx) {
 
   const body = `<section class="course-hero">
     <div class="wrap">
-      <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/">Cursos</a> / <a href="${root}cursos/?area=${e(area)}">${e(areaLabel)}</a></div>
+      <div class="crumbs"><a href="${root}">Início</a> / <a href="${root}cursos/">Cursos</a> / <a href="${root}cursos/?area=${e(area)}">${e(areaLabel)}</a></div>
       <div class="cols">
         <div>
           <h1 data-split>${split(course.name)}</h1>
@@ -604,7 +605,7 @@ function renderCourse(data, course, ctx) {
   return layout({
     data,
     root,
-    homeHref: `${root}index.html`,
+    homeHref: root,
     active: "cursos",
     title,
     description: course.summary,

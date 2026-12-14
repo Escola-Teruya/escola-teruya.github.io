@@ -1,4 +1,6 @@
 (() => {
+  document.documentElement.classList.remove("no-js");
+  document.documentElement.classList.add("js");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const WA = document.body.dataset.wa || "5511932806262";
   const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
@@ -19,8 +21,8 @@
   // Old prototype hash URLs (#/cursos/...) keep working if someone shares them.
   if (location.hash.startsWith("#/")) {
     const brand = document.querySelector(".brand");
-    const brandHref = brand ? brand.getAttribute("href") : "index.html";
-    const root = brandHref.endsWith("index.html") ? brandHref.slice(0, -10) : brandHref;
+    const brandHref = brand ? brand.getAttribute("href") : "./";
+    const root = brandHref;
     const [path, query = ""] = location.hash.replace(/^#/, "").split("?");
     const parts = path.split("/").filter(Boolean);
     let target = null;
@@ -181,9 +183,11 @@
     if (!buttons.length) return;
     const main = document.getElementById("g-main");
     const cap = document.getElementById("g-cap");
+    let token = 0;
     buttons.forEach((button) =>
       button.addEventListener("click", () => {
         if (button.getAttribute("aria-current") === "true") return;
+        const my = ++token;
         const src = button.dataset.src;
         const caption = button.dataset.caption;
         const alt = button.dataset.alt;
@@ -194,10 +198,13 @@
         img.decode()
           .catch(() => {})
           .then(() => {
+            if (my !== token) return;
+            const previous = [...main.querySelectorAll("img")];
             if (!RM) img.className = "wipe";
             main.appendChild(img);
             const settle = () => {
-              [...main.querySelectorAll("img")].filter((x) => x !== img).forEach((x) => x.remove());
+              if (my !== token) return;
+              previous.forEach((x) => x.remove());
               img.classList.remove("wipe");
             };
             if (RM) settle();
@@ -215,7 +222,8 @@
   function bindVideo() {
     const button = document.querySelector("[data-video]");
     if (!button) return;
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
       const frame = document.getElementById("video");
       const id = button.dataset.video;
       if (location.protocol === "file:") {
@@ -236,8 +244,12 @@
   function bindForm() {
     const form = document.getElementById("contact-form");
     if (!form) return;
-    const setInvalid = (id, invalid) =>
-      document.getElementById(id).closest(".field").toggleAttribute("data-invalid", invalid);
+    const setInvalid = (id, invalid) => {
+      const el = document.getElementById(id);
+      el.closest(".field").toggleAttribute("data-invalid", invalid);
+      if (invalid) el.setAttribute("aria-invalid", "true");
+      else el.removeAttribute("aria-invalid");
+    };
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const nome = form.nome.value.trim();
@@ -265,8 +277,12 @@
     });
     ["f-nome", "f-curso"].forEach((id) => {
       const el = document.getElementById(id);
-      el.addEventListener("input", () => el.closest(".field").removeAttribute("data-invalid"));
-      el.addEventListener("change", () => el.closest(".field").removeAttribute("data-invalid"));
+      const clear = () => {
+        el.closest(".field").removeAttribute("data-invalid");
+        el.removeAttribute("aria-invalid");
+      };
+      el.addEventListener("input", clear);
+      el.addEventListener("change", clear);
     });
   }
 
@@ -289,8 +305,10 @@
 
     const apply = (nextArea, query, animate) => {
       area = nextArea;
-      const term = norm(query);
-      const base = cards.filter((card) => !term || card.dataset.search.includes(term));
+      const tokens = norm(query).split(/\s+/).filter(Boolean);
+      const base = cards.filter(
+        (card) => !tokens.length || tokens.every((token) => card.dataset.search.includes(token))
+      );
       const counts = { todos: base.length };
       chips.forEach((chip) => {
         if (chip.dataset.area === "todos") return;
