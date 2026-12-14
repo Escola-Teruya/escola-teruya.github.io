@@ -1,6 +1,8 @@
 (() => {
+  clearTimeout(window.__siteBoot);
   document.documentElement.classList.remove("no-js");
   document.documentElement.classList.add("js");
+  try {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const WA = document.body.dataset.wa || "5511932806262";
   const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
@@ -21,8 +23,8 @@
   // Old prototype hash URLs (#/cursos/...) keep working if someone shares them.
   if (location.hash.startsWith("#/")) {
     const brand = document.querySelector(".brand");
-    const brandHref = brand ? brand.getAttribute("href") : "./";
-    const root = brandHref;
+    const brandHref = brand ? brand.getAttribute("href") : "index.html";
+    const root = brandHref.endsWith("index.html") ? brandHref.slice(0, -10) : brandHref;
     const [path, query = ""] = location.hash.replace(/^#/, "").split("?");
     const parts = path.split("/").filter(Boolean);
     let target = null;
@@ -223,6 +225,7 @@
     const button = document.querySelector("[data-video]");
     if (!button) return;
     button.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const frame = document.getElementById("video");
       const id = button.dataset.video;
@@ -399,12 +402,24 @@
     nearIO.observe(about);
   }
 
-  bindHero();
-  bindTicker();
-  bindGallery();
-  bindVideo();
-  bindForm();
-  bindCatalog();
-  bindAbout();
   observeReveals();
+  const safe = (fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  safe(bindHero);
+  safe(bindTicker);
+  safe(bindGallery);
+  safe(bindVideo);
+  safe(bindForm);
+  safe(bindCatalog);
+  safe(bindAbout);
+  } catch (err) {
+    document.documentElement.classList.remove("js");
+    document.documentElement.classList.add("no-js");
+    console.error(err);
+  }
 })();

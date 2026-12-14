@@ -88,9 +88,11 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
   assert.ok(select.includes("Barbeiro"));
   assert.ok(html.includes("no-js-note"));
   assert.ok(html.includes('<html lang="pt-BR" class="no-js">'));
-  assert.ok(!html.includes('classList.add("js")'));
-  assert.ok(html.includes('id="f-nome" name="nome" autocomplete="name" required aria-required="true" aria-describedby="e-nome"'));
-  assert.ok(html.includes('id="f-curso" name="curso" required aria-required="true" aria-describedby="e-curso"'));
+  assert.ok(html.includes("window.__siteFail"));
+  assert.ok(html.includes('id="f-nome" name="nome" autocomplete="name" aria-required="true" aria-describedby="e-nome"'));
+  assert.ok(html.includes('id="f-curso" name="curso" aria-required="true" aria-describedby="e-curso"'));
+  assert.ok(!html.includes('id="f-nome" name="nome" autocomplete="name" required'));
+  assert.ok(html.includes('onerror="window.__siteFail'));
   assert.ok(html.includes('id="e-nome" role="alert"'));
   assert.ok(html.includes('id="e-curso" role="alert"'));
   assert.ok(!/<optgroup label="[^"]*"><\/optgroup>/.test(html));
