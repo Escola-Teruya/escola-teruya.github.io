@@ -16,7 +16,8 @@ const ctx = { baseAbs, basePath };
 const data = JSON.parse(fs.readFileSync(path.join(root, "data/site.json"), "utf8"));
 validateSiteData(data, root);
 
-if (!/^escolateruya$/i.test(new URL(baseAbs).hostname.split(".")[0]) && new URL(baseAbs).hostname !== "localhost") {
+const host = new URL(baseAbs).hostname;
+if (!["escolateruya.github.io", "localhost", "127.0.0.1"].includes(host)) {
   throw new Error(
     `SITE_URL deve apontar para a organização escolateruya (recebido: ${baseAbs}).`
   );

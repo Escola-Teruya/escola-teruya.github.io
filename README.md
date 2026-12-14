@@ -56,7 +56,7 @@ Em `data/site.json`, procure o curso em `courses` pelo `slug`. Cada plano em `pl
 - `promo`: opcional, texto da promoção exibido junto ao valor.
 - Curso sem preço no folheto: deixe `"plans": []` e o site mostra “Consulte valores” com botão de WhatsApp.
 
-O folheto impresso é a fonte oficial dos valores. O arquivo com a transcrição usada na montagem fica em `.workflow/precos-folheto.md` (pasta privada, fora do site). Quando a escola mudar preços, atualize o JSON e confira com `npm test`.
+O folheto impresso é a fonte oficial dos valores. A transcrição usada na montagem inicial não é versionada no repositório. Quando a escola mudar preços, atualize o JSON e confira com `npm test`.
 
 ### Adicionar ou trocar curso
 

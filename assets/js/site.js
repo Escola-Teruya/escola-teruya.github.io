@@ -29,8 +29,8 @@
     const [path, query = ""] = location.hash.replace(/^#/, "").split("?");
     const parts = path.split("/").filter(Boolean);
     let target = null;
-    if (parts[0] === "cursos" && parts[1]) target = `${root}cursos/${parts[1]}/`;
-    else if (parts[0] === "cursos") target = `${root}cursos/${query ? `?${query}` : ""}`;
+    if (parts[0] === "cursos" && parts[1]) target = `${root}cursos/${parts[1]}/index.html`;
+    else if (parts[0] === "cursos") target = `${root}cursos/index.html${query ? `?${query}` : ""}`;
     else if (parts[0] === "sobre") target = `${brandHref}#sobre`;
     else if (parts[0] === "contato") target = `${brandHref}#contato`;
     else if (!parts[0]) target = brandHref;
@@ -384,7 +384,7 @@
     (event) => {
       const link = event.target.closest("a.card");
       if (!link || RM) return;
-      const match = link.getAttribute("href").match(/\/cursos\/([^/]+)\/?$/);
+      const match = link.getAttribute("href").match(/\/cursos\/([^/]+)\/(?:index\.html)?$/);
       const photo = link.querySelector(".ph");
       if (match && photo) photo.style.viewTransitionName = `ph-${match[1]}`;
     },

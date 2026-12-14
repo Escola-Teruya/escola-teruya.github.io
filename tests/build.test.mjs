@@ -125,6 +125,8 @@ test("catálogo lista os 25 cursos com filtros por área e busca", () => {
   assert.ok(html.includes("quimica"));
   assert.ok(html.includes('data-area="quimica"'));
   assert.ok(html.includes("reciclagem de corte e escova"));
+  assert.ok(html.includes('href="../cursos/barbeiro/index.html"'));
+  assert.ok(html.includes('href="../cursos/index.html"'));
   assert.ok(!/data-search="[^"]*[áéíóúãõç]/i.test(html), "busca deve ser normalizada sem acentos");
 });
 
@@ -160,6 +162,26 @@ test("páginas de curso têm SEO, JSON-LD, planos e botões de WhatsApp corretos
       assert.ok(!html.includes("Quero este plano"));
     }
   }
+});
+
+test("todas as 25 páginas de curso têm cursos relacionados e as imagens abaixo da dobra são lazy", () => {
+  for (const course of data.courses) {
+    const html = read(`cursos/${course.slug}/index.html`);
+    assert.ok(html.includes('class="related"'), `sem relacionados em ${course.slug}`);
+  }
+  const depilacao = read("cursos/depilacao-feminina/index.html");
+  assert.ok(depilacao.includes('class="related"'));
+  assert.ok((depilacao.match(/class="card"/g) || []).length >= 3);
+  const home = read("index.html");
+  assert.ok(/<a class="logo" href="index\.html"[^>]*><img loading="lazy"/.test(home));
+  assert.ok(/id="g-main"><img loading="lazy"/.test(home));
+  assert.equal((home.match(/aria-label="Foto \d+: [^"]*"><img loading="lazy"/g) || []).length, 3);
+  const css = read("assets/css/site.css");
+  assert.ok(css.includes(".chip .count{opacity:1;color:var(--muted)"));
+  assert.ok(css.includes(".btn-sm{padding:11px 18px;font-size:15px;min-height:44px}"));
+  assert.ok(css.includes("@media (max-width:860px){"));
+  assert.ok(css.includes("padding-bottom:calc(128px"));
+  assert.ok(css.includes(".hero::after{background:linear-gradient(0deg,rgba(22,34,74,.94)"));
 });
 
 test("regras específicas do folheto aparecem nas páginas geradas", () => {
@@ -291,7 +313,7 @@ test("404.html tem links para Início e Cursos e funciona em raiz/subcaminho", (
   const html = read("404.html");
   assert.ok(html.includes("Página não encontrada"));
   assert.ok(html.includes('href="/"'));
-  assert.ok(html.includes('href="/cursos/"'));
+  assert.ok(html.includes('href="/cursos/index.html"'));
   assert.ok(html.includes('name="robots" content="noindex"'));
 });
 
@@ -324,6 +346,11 @@ test("build rejeita SITE_URL com rafaelt0 ou fora da organização e aceita subc
     encoding: "utf8",
   });
   assert.notEqual(wrong.status, 0);
+  const wrongHost = spawnSync(process.execPath, ["scripts/build.mjs"], {
+    env: { ...process.env, SITE_URL: "https://escolateruya.example.org" },
+    encoding: "utf8",
+  });
+  assert.notEqual(wrongHost.status, 0);
 
   try {
     execFileSync(process.execPath, ["scripts/build.mjs"], {
@@ -331,13 +358,14 @@ test("build rejeita SITE_URL com rafaelt0 ou fora da organização e aceita subc
       stdio: "pipe",
     });
     const home = read("index.html");
-    assert.ok(home.includes('href="https://escolateruya.github.io/escola-teruya/cursos/barbeiro/"') === false);
+    assert.ok(home.includes('href="cursos/index.html"'));
+    assert.ok(home.includes('href="cursos/barbeiro/index.html"'));
     assert.ok(home.includes('<link rel="canonical" href="https://escolateruya.github.io/escola-teruya/">'));
     assert.ok(home.includes('content="https://escolateruya.github.io/escola-teruya/assets/img/og-escola-teruya.jpg"'));
     assert.ok(read("cursos/index.html").includes('href="../assets/css/site.css"'));
     const nf = read("404.html");
     assert.ok(nf.includes('/escola-teruya/assets/css/site.css'));
-    assert.ok(nf.includes('href="/escola-teruya/cursos/"'));
+    assert.ok(nf.includes('href="/escola-teruya/cursos/index.html"'));
     assert.ok(read("sitemap.xml").includes("https://escolateruya.github.io/escola-teruya/cursos/"));
   } finally {
     execFileSync(process.execPath, ["scripts/build.mjs"], {

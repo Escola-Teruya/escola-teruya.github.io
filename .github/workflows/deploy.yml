@@ -26,14 +26,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Configurar Pages
-        id: pages
-        uses: actions/configure-pages@v5
       - name: Testes
         run: npm test
+      - name: Definir SITE_URL
+        run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "$repo" = "escolateruya.github.io" ]; then
+            echo "SITE_URL=https://escolateruya.github.io" >> "$GITHUB_ENV"
+          else
+            echo "SITE_URL=https://escolateruya.github.io/$repo" >> "$GITHUB_ENV"
+          fi
       - name: Build
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -155,7 +155,7 @@ ${SPRITE}
       <img src="${logo}" alt="${e(data.school.name)} — ${e(data.school.tagline)}" width="439" height="40">
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="${root}cursos/" data-nav="cursos"${active === "cursos" ? ' aria-current="page"' : ""}>Cursos</a>
+      <a href="${root}cursos/index.html" data-nav="cursos"${active === "cursos" ? ' aria-current="page"' : ""}>Cursos</a>
       <a href="${e(homeHref)}#sobre" data-nav="sobre">Sobre</a>
       <a href="${e(homeHref)}#contato" data-nav="contato">Contato</a>
     </nav>
@@ -181,11 +181,11 @@ function footer(data, root, homeHref) {
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="${e(homeHref)}" aria-label="${e(s.name)}, página inicial"><img src="${root}assets/teruya-logo.png" alt="${e(s.name)} — ${e(s.tagline)}" width="417" height="38"></a>
+        <a class="logo" href="${e(homeHref)}" aria-label="${e(s.name)}, página inicial"><img loading="lazy" src="${root}assets/teruya-logo.png" alt="${e(s.name)} — ${e(s.tagline)}" width="417" height="38"></a>
         <p style="margin:16px 0 0;max-width:34ch">${e(s.address.line1)}, ${e(s.address.line2)}. ${e(s.address.reference)}.</p>
       </div>
       <nav aria-label="Rodapé">
-        <a href="${root}cursos/">Cursos</a>
+        <a href="${root}cursos/index.html">Cursos</a>
         <a href="${e(homeHref)}#sobre">Sobre</a>
         <a href="${e(homeHref)}#contato">Contato</a>
       </nav>
@@ -219,7 +219,7 @@ function card(course, index, root, data, reveal = true) {
   const meta = `${course.areas.map((a) => areas[a]?.label ?? a).join(" · ")}${
     count ? ` · ${count} ${count > 1 ? "planos" : "plano"}` : ""
   }`;
-  return `<a class="card" href="${root}cursos/${course.slug}/" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${reveal ? " data-reveal" : ""}>
+  return `<a class="card" href="${root}cursos/${course.slug}/index.html" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${reveal ? " data-reveal" : ""}>
     <div class="ph"><img loading="lazy" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"></div>
     <div class="body">
       <h3>${e(course.name)}</h3>
@@ -252,7 +252,7 @@ function hero(data, root) {
       <p class="reveal">${e(h.lead)}</p>
       <div class="ctas reveal">
         <a class="btn btn-wa" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", s.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}Falar no WhatsApp</a>
-        <a class="btn btn-outline-light" href="${root}cursos/">Ver os ${data.courses.length} cursos</a>
+        <a class="btn btn-outline-light" href="${root}cursos/index.html">Ver os ${data.courses.length} cursos</a>
       </div>
     </div>
     <button type="button" class="pp" aria-label="Pausar a troca de fotos"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -263,7 +263,7 @@ function ticker(data, root) {
   const items = data.courses
     .map(
       (c) =>
-        `<li><a href="${root}cursos/${c.slug}/">${e(c.name)}</a>${icon("scissors")}</li>`
+        `<li><a href="${root}cursos/${c.slug}/index.html">${e(c.name)}</a>${icon("scissors")}</li>`
     )
     .join("");
   const clone = items.replace(/<a /g, '<a tabindex="-1" ');
@@ -278,12 +278,12 @@ function about(data, root) {
     <div class="wrap">
       <div class="cols">
         <figure class="gallery" style="margin:0" data-reveal>
-          <div class="main" id="g-main"><img src="${root}${e(g0.image)}" alt="${e(g0.alt)}"></div>
+          <div class="main" id="g-main"><img loading="lazy" src="${root}${e(g0.image)}" alt="${e(g0.alt)}"></div>
           <figcaption id="g-cap">${e(g0.caption)}</figcaption>
           <div class="thumbs" role="group" aria-label="Fotos da escola">${story.gallery
             .map(
               (item, i) =>
-                `<button type="button" data-g="${i}" data-src="${root}${e(item.image)}" data-caption="${e(item.caption)}" data-alt="${e(item.alt)}" aria-current="${i === 0}" aria-label="Foto ${i + 1}: ${e(item.caption)}"><img src="${root}${e(item.image)}" alt="${e(item.alt)}"></button>`
+                `<button type="button" data-g="${i}" data-src="${root}${e(item.image)}" data-caption="${e(item.caption)}" data-alt="${e(item.alt)}" aria-current="${i === 0}" aria-label="Foto ${i + 1}: ${e(item.caption)}"><img loading="lazy" src="${root}${e(item.image)}" alt="${e(item.alt)}"></button>`
             )
             .join("")}</div>
         </figure>
@@ -402,12 +402,12 @@ function renderHome(data, ctx) {
     <div class="wrap">
       <div class="section-head">
         <div><h2 data-split data-reveal>${split("Nossos cursos")}</h2><p class="lead" data-reveal style="--d:.15s">Do primeiro corte à especialização. Veja planos, horários e valores de cada curso.</p></div>
-        <a class="link-arrow" href="${root}cursos/">Ver todos os ${data.courses.length} cursos${arrow}</a>
+        <a class="link-arrow" href="${root}cursos/index.html">Ver todos os ${data.courses.length} cursos${arrow}</a>
       </div>
       <div class="grid">${data.featuredSlugs
         .map((slug, i) => card(data.courses.find((c) => c.slug === slug), i, root, data))
         .join("")}</div>
-      <div class="more"><a class="btn btn-outline" href="${root}cursos/">Ver todos os cursos</a></div>
+      <div class="more"><a class="btn btn-outline" href="${root}cursos/index.html">Ver todos os cursos</a></div>
     </div>
   </section>
   ${ticker(data, root)}
@@ -512,9 +512,16 @@ function renderCourse(data, course, ctx) {
   const areas = areaMap(data);
   const area = course.areas[0];
   const areaLabel = areas[area]?.label ?? area;
-  const related = data.courses
+  const sameArea = data.courses
     .filter((other) => other.slug !== course.slug && other.areas.includes(area))
     .slice(0, 3);
+  const related = sameArea.length
+    ? sameArea
+    : data.featuredSlugs
+        .map((slug) => data.courses.find((c) => c.slug === slug))
+        .filter((c) => c && c.slug !== course.slug)
+        .slice(0, 3);
+  const relatedTitle = sameArea.length ? `Outros cursos de ${areaLabel}` : "Outros cursos";
   const courseWa = waLink(planMessage(course), data.school.whatsapp);
   const plansRows = course.plans
     .map((plan, i) => {
@@ -561,14 +568,14 @@ function renderCourse(data, course, ctx) {
     : "";
 
   const relatedSection = related.length
-    ? `<div class="related"><h2 data-split data-reveal>${split("Outros cursos de " + areaLabel)}</h2><div class="grid">${related
+    ? `<div class="related"><h2 data-split data-reveal>${split(relatedTitle)}</h2><div class="grid">${related
         .map((other, i) => card(other, i, root, data))
         .join("")}</div></div>`
     : "";
 
   const body = `<section class="course-hero">
     <div class="wrap">
-      <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/">Cursos</a> / <a href="${root}cursos/?area=${e(area)}">${e(areaLabel)}</a></div>
+      <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/index.html">Cursos</a> / <a href="${root}cursos/index.html?area=${e(area)}">${e(areaLabel)}</a></div>
       <div class="cols">
         <div>
           <h1 data-split>${split(course.name)}</h1>
@@ -643,7 +650,7 @@ function renderNotFound(data, ctx) {
       <div class="empty" style="margin-top:24px">
         <h1 style="font-size:clamp(36px,5vw,56px);margin-bottom:10px">Página não encontrada</h1>
         <p>O endereço que você abriu não corresponde a nenhuma página do site. Ele pode ter mudado de nome.</p>
-        <div class="ctas"><a class="btn btn-outline" href="${root}">Ir para a página inicial</a><a class="btn btn-wa" href="${root}cursos/">Ver todos os cursos</a></div>
+        <div class="ctas"><a class="btn btn-outline" href="${root}">Ir para a página inicial</a><a class="btn btn-wa" href="${root}cursos/index.html">Ver todos os cursos</a></div>
       </div>
     </div>
   </section>`;
