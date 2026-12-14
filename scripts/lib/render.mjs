@@ -143,7 +143,7 @@ ${canonical ? `<meta property="og:url" content="${e(canonical)}">` : ""}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${css}">
-<script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");window.__siteFail=function(){document.documentElement.classList.remove("js");document.documentElement.classList.add("no-js")};window.__siteBoot=setTimeout(window.__siteFail,4000)</script>
+<script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");window.__siteFailed=false;window.__siteFail=function(){if(window.__siteFailed)return;window.__siteFailed=true;document.documentElement.classList.remove("js","anim");document.documentElement.classList.add("no-js")};window.__siteBoot=setTimeout(window.__siteFail,4000)</script>
 ${graph ? jsonLdScript(graph) : ""}
 </head>
 <body data-page="${e(page)}" data-wa="${e(data.school.whatsapp)}">

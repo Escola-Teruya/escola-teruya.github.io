@@ -1,4 +1,5 @@
 (() => {
+  if (window.__siteFailed) return;
   clearTimeout(window.__siteBoot);
   document.documentElement.classList.remove("no-js");
   document.documentElement.classList.add("js");
@@ -402,6 +403,7 @@
     nearIO.observe(about);
   }
 
+  document.documentElement.classList.add("anim");
   observeReveals();
   const safe = (fn) => {
     try {
@@ -418,8 +420,11 @@
   safe(bindCatalog);
   safe(bindAbout);
   } catch (err) {
-    document.documentElement.classList.remove("js");
-    document.documentElement.classList.add("no-js");
+    if (window.__siteFail) window.__siteFail();
+    else {
+      document.documentElement.classList.remove("js", "anim");
+      document.documentElement.classList.add("no-js");
+    }
     console.error(err);
   }
 })();

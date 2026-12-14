@@ -118,31 +118,31 @@ a:hover>.arr,.card:hover .arr{transform:translateX(4px)}
 @media (max-width:860px){.proof ul{grid-template-columns:1fr 1fr;row-gap:18px}.proof li:nth-child(3){padding-left:0}.proof li:nth-child(3)::before{display:none}}
 
 /* ---- reveals: one material idea, the clean cut ---- */
-html.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
-html.js [data-reveal].in{opacity:1;transform:none}
-html.js .proof li[data-reveal]::before{transform:scaleY(0);transition:transform 1s var(--ease-cut) calc(var(--d,0s) + .1s)}
-html.js .proof li[data-reveal].in::before{transform:scaleY(1)}
+html.anim [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+html.anim [data-reveal].in{opacity:1;transform:none}
+html.anim .proof li[data-reveal]::before{transform:scaleY(0);transition:transform 1s var(--ease-cut) calc(var(--d,0s) + .1s)}
+html.anim .proof li[data-reveal].in::before{transform:scaleY(1)}
 /* cards: the photo is cut open from the bottom edge, the text follows */
-html.js .card[data-reveal]{opacity:1;transform:none}
-html.js .card[data-reveal] .ph img{clip-path:inset(100% 0 0 0);transform:scale(1.14);transition:clip-path 1.05s var(--ease-cut) var(--d,0s),transform 1.4s var(--ease) var(--d,0s)}
-html.js .card[data-reveal].in .ph img{clip-path:inset(0);transform:none}
-html.js .card[data-reveal] .body{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease) calc(var(--d,0s) + .3s),transform .8s var(--ease) calc(var(--d,0s) + .3s)}
-html.js .card[data-reveal].in .body{opacity:1;transform:none}
+html.anim .card[data-reveal]{opacity:1;transform:none}
+html.anim .card[data-reveal] .ph img{clip-path:inset(100% 0 0 0);transform:scale(1.14);transition:clip-path 1.05s var(--ease-cut) var(--d,0s),transform 1.4s var(--ease) var(--d,0s)}
+html.anim .card[data-reveal].in .ph img{clip-path:inset(0);transform:none}
+html.anim .card[data-reveal] .body{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease) calc(var(--d,0s) + .3s),transform .8s var(--ease) calc(var(--d,0s) + .3s)}
+html.anim .card[data-reveal].in .body{opacity:1;transform:none}
 /* display headings rise out of a mask line */
-html.js [data-split][data-reveal]{opacity:1;transform:none}
-html.js [data-split][data-reveal] .w>span{transform:translateY(112%);transition:transform 1s var(--ease) calc(var(--d,0s) + var(--i) * 45ms)}
-html.js [data-split][data-reveal].in .w>span{transform:none}
+html.anim [data-split][data-reveal]{opacity:1;transform:none}
+html.anim [data-split][data-reveal] .w>span{transform:translateY(112%);transition:transform 1s var(--ease) calc(var(--d,0s) + var(--i) * 45ms)}
+html.anim [data-split][data-reveal].in .w>span{transform:none}
 /* a square photo tile cut open from the top */
-html.js .tile[data-reveal]{opacity:1;transform:none}
-html.js .tile[data-reveal] img{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease-cut) var(--d,0s)}
-html.js .tile[data-reveal].in img{clip-path:inset(0)}
+html.anim .tile[data-reveal]{opacity:1;transform:none}
+html.anim .tile[data-reveal] img{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease-cut) var(--d,0s)}
+html.anim .tile[data-reveal].in img{clip-path:inset(0)}
 @media (prefers-reduced-motion:reduce){
-  html.js [data-reveal],html.js .card[data-reveal] .body{transform:none!important;transition:opacity .4s ease!important}
-  html.js .card[data-reveal] .ph img,html.js .tile[data-reveal] img{clip-path:none!important;transform:none!important}
-  html.js [data-split][data-reveal]{opacity:0}
-  html.js [data-split][data-reveal].in{opacity:1}
-  html.js [data-split][data-reveal] .w>span{transform:none!important}
-  html.js .proof li[data-reveal]::before{transform:none!important}
+  html.anim [data-reveal],html.anim .card[data-reveal] .body{transform:none!important;transition:opacity .4s ease!important}
+  html.anim .card[data-reveal] .ph img,html.anim .tile[data-reveal] img{clip-path:none!important;transform:none!important}
+  html.anim [data-split][data-reveal]{opacity:0}
+  html.anim [data-split][data-reveal].in{opacity:1}
+  html.anim [data-split][data-reveal] .w>span{transform:none!important}
+  html.anim .proof li[data-reveal]::before{transform:none!important}
 }
 
 section.block{padding:104px 0}
@@ -211,11 +211,11 @@ section.block{padding:104px 0}
 .video .frame{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:var(--shadow);max-width:960px;margin:0 auto}
 .video .frame img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform 1.4s var(--ease)}
 /* the frame opens like a screen being uncovered */
-html.js .video .frame[data-reveal]{opacity:1;transform:none;clip-path:inset(7% 9% round 6px);transition:clip-path 1.3s var(--ease-cut)}
-html.js .video .frame[data-reveal] img{transform:scale(1.1)}
-html.js .video .frame[data-reveal].in{clip-path:inset(0 round 6px)}
-html.js .video .frame[data-reveal].in img{transform:none}
-@media (prefers-reduced-motion:reduce){html.js .video .frame[data-reveal]{clip-path:none!important}html.js .video .frame[data-reveal] img{transform:none!important}}
+html.anim .video .frame[data-reveal]{opacity:1;transform:none;clip-path:inset(7% 9% round 6px);transition:clip-path 1.3s var(--ease-cut)}
+html.anim .video .frame[data-reveal] img{transform:scale(1.1)}
+html.anim .video .frame[data-reveal].in{clip-path:inset(0 round 6px)}
+html.anim .video .frame[data-reveal].in img{transform:none}
+@media (prefers-reduced-motion:reduce){html.anim .video .frame[data-reveal]{clip-path:none!important}html.anim .video .frame[data-reveal] img{transform:none!important}}
 .vnote{position:absolute;inset:auto 16px 16px 16px;z-index:2;background:#fff;color:var(--ink);border-radius:var(--radius);padding:16px 18px;font-size:15px;line-height:1.5;box-shadow:var(--shadow);animation:rise .5s var(--ease) both}
 .vnote b{display:block;margin-bottom:2px}
 .video .frame [data-video]{position:absolute;inset:0;text-decoration:none;width:100%;border:0;background:radial-gradient(ellipse at center,rgba(22,34,74,.55),rgba(22,34,74,.2) 70%);text-shadow:0 1px 8px rgba(0,0,0,.6);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font:600 18px var(--sans)}
@@ -291,8 +291,8 @@ html.js .video .frame[data-reveal].in img{transform:none}
 footer{background:var(--navy);color:rgba(255,255,255,.82);padding:64px 0 120px;font-size:15px;position:relative;overflow:hidden}
 footer .mark::before{content:"Teruya"}
 footer .mark{font:italic 400 clamp(120px,24vw,340px)/.78 var(--serif);letter-spacing:-.045em;color:rgba(255,255,255,.07);white-space:nowrap;text-align:center;margin:56px 0 -.06em;user-select:none;pointer-events:none}
-html.js footer .mark[data-reveal]{transform:translateY(40%);transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
-html.js footer .mark[data-reveal].in{transform:none}
+html.anim footer .mark[data-reveal]{transform:translateY(40%);transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
+html.anim footer .mark[data-reveal].in{transform:none}
 footer .cols{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
 footer .logo{background:#fff;border-radius:var(--radius);padding:8px 12px;display:inline-block}
 footer .logo img{height:38px;width:auto;display:block}
