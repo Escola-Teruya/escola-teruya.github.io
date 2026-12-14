@@ -21,7 +21,8 @@ Outros comandos:
 
 ```bash
 npm run build   # gera dist/ com SITE_URL=https://escolateruya.github.io
-npm test        # build + testes de dados, HTML, links, imagens, SEO e trava de domínio
+npm test            # build + testes de estrutura, HTML, links, imagens, SEO e trava de domínio
+npm run test:conteudo  # conferência histórica do folheto inicial (25 cursos e preços de 2026)
 ```
 
 Para testar um subcaminho de projeto:
@@ -56,7 +57,7 @@ Em `data/site.json`, procure o curso em `courses` pelo `slug`. Cada plano em `pl
 - `promo`: opcional, texto da promoção exibido junto ao valor.
 - Curso sem preço no folheto: deixe `"plans": []` e o site mostra “Consulte valores” com botão de WhatsApp.
 
-O folheto impresso é a fonte oficial dos valores. A transcrição usada na montagem inicial não é versionada no repositório. Quando a escola mudar preços, atualize o JSON e confira com `npm test`.
+O folheto impresso é a fonte oficial dos valores. A transcrição usada na montagem inicial não é versionada no repositório. Quando a escola mudar preços ou cursos, atualize o JSON e rode `npm test`; os testes padrão não fixam preços nem a lista de cursos, então o deploy automático continua funcionando só com a edição de `data/site.json`. O comando opcional `npm run test:conteudo` confere o retrato do folheto inicial de 2026 e serve como referência histórica.
 
 ### Adicionar ou trocar curso
 
@@ -93,7 +94,7 @@ O deploy é feito por GitHub Actions (`.github/workflows/deploy.yml`) e só roda
 2. Crie o repositório `escolateruya/escola-teruya` (ou `escolateruya.github.io` para o endereço na raiz).
 3. Envie o código para a branch `main`.
 4. Em **Settings → Pages**, escolha **GitHub Actions** como fonte.
-5. Faça push na `main` ou rode o workflow manualmente. O `SITE_URL` é preenchido automaticamente pelo `base_url` do Pages, então funciona tanto em `escolateruya.github.io` quanto em `escolateruya.github.io/escola-teruya`.
+5. Faça push na `main` ou rode o workflow manualmente. O `SITE_URL` é calculado pelo nome do repositório: `https://escolateruya.github.io` para o repositório `escolateruya.github.io` e `https://escolateruya.github.io/<repositório>` nos demais casos, então funciona tanto na raiz quanto em subcaminho.
 
 O workflow executa os testes antes do build final e recusa qualquer repositório cujo dono não seja `escolateruya`.
 

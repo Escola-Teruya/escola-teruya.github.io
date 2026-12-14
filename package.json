@@ -8,6 +8,7 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "test": "node scripts/build.mjs && node --test --test-concurrency=1 tests/*.test.mjs",
-    "check": "npm run build && npm test"
+    "check": "npm run build && npm test",
+    "test:conteudo": "node scripts/build.mjs && node tests/folheto-inicial.mjs"
   }
 }

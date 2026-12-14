@@ -81,7 +81,7 @@ a:hover>.arr,.card:hover .arr{transform:translateX(4px)}
 .hero.intro .slide.on img{animation:push calc(var(--dur) + 1.2s) linear both,fadein 1.6s var(--ease) both}
 @keyframes fadein{from{opacity:0}}
 .slide.on.fade{animation:fadein .45s ease both}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(22,34,74,.94) 0%,rgba(22,34,74,.76) 36%,rgba(22,34,74,.14) 72%),linear-gradient(0deg,rgba(22,34,74,.7),transparent 42%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(22,34,74,.94) 0%,rgba(22,34,74,.88) 65%,rgba(22,34,74,.62) 100%),linear-gradient(0deg,rgba(22,34,74,.72),transparent 42%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:40px}
 .hero h1{font-size:clamp(42px,5.2vw,78px);max-width:17ch;font-weight:500;line-height:1.04}
 .hero p{font-size:20px;max-width:44ch;margin:24px 0 34px;color:rgba(255,255,255,.88)}

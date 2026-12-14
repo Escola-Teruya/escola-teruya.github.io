@@ -53,6 +53,6 @@ Fotos da seção Instagram (`assets/img/insta/`): 1570807, 3738359, 361754, 5128
 
 ## Textos e dados
 
-- Preços e planos: folheto oficial da escola (transcrição em `.workflow/precos-folheto.md`).
+- Preços e planos: folheto oficial da escola (transcrição usada na montagem inicial, não versionada neste repositório).
 - Descrições, disciplinas e lista de materiais: textos dos PDFs antigos dos cursos, revisados e incorporados ao protótipo aprovado.
 - História, prêmio e endereço: conteúdo do site antigo da escola, corrigido conforme confirmado pela escola/usuário.
