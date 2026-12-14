@@ -1,0 +1,694 @@
+import { SPRITE } from "./icons.mjs";
+import {
+  brl,
+  escapeHtml,
+  minInstallment,
+  normalizeText,
+  paymentLabel,
+  planLabel,
+  planMessage,
+  planValue,
+  searchText,
+  waLink,
+} from "./utils.mjs";
+
+const e = escapeHtml;
+const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const arrow = `<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+
+const areaMap = (data) => Object.fromEntries(data.areas.map((a) => [a.id, a]));
+
+function split(text, offset = 0) {
+  return String(text)
+    .split(" ")
+    .map(
+      (word, i) =>
+        `<span class="w"><span style="--i:${i + offset}">${e(word)}</span></span>`
+    )
+    .join(" ");
+}
+
+function lines(list) {
+  let offset = 0;
+  return list
+    .map((line) => {
+      const html = `<span class="ln">${split(line, offset)}</span>`;
+      offset += line.split(" ").length;
+      return html;
+    })
+    .join(" ");
+}
+
+function jsonLdScript(obj) {
+  return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+}
+
+function organizationLd(data, baseAbs) {
+  const s = data.school;
+  return {
+    "@type": "EducationalOrganization",
+    "@id": `${baseAbs}/#escola`,
+    name: s.name,
+    alternateName: `${s.name} — ${s.unit}`,
+    description: s.description,
+    url: `${baseAbs}/`,
+    logo: `${baseAbs}/assets/teruya-logo.png`,
+    image: `${baseAbs}/${data.defaultOgImage}`,
+    telephone: s.phones[0]?.href.replace("tel:", "") || undefined,
+    email: s.email,
+    foundingDate: String(s.foundingYear),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: s.address.line1,
+      addressLocality: "São Paulo",
+      addressRegion: "SP",
+      postalCode: "01205-000",
+      addressCountry: "BR",
+    },
+    areaServed: "São Paulo",
+    sameAs: [s.instagram.url, s.facebookUrl],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "17:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday"],
+        opens: "09:00",
+        closes: "13:00",
+      },
+    ],
+  };
+}
+
+function breadcrumbLd(items) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function layout({
+  data,
+  root,
+  homeHref,
+  active = "",
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogType = "website",
+  body,
+  jsonLd,
+  page,
+  noindex = false,
+}) {
+  const css = `${root}assets/css/site.css`;
+  const js = `${root}assets/js/site.js`;
+  const logo = `${root}assets/teruya-logo.png`;
+  const graph = jsonLd ? { "@context": "https://schema.org", "@graph": jsonLd } : null;
+  return `<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(title)}</title>
+<meta name="description" content="${e(description)}">
+<meta name="theme-color" content="#16224A">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${e(canonical)}">`}
+<meta property="og:type" content="${e(ogType)}">
+<meta property="og:site_name" content="${e(data.school.name)} — ${e(data.school.unit)}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="${e(title)}">
+<meta property="og:description" content="${e(description)}">
+${canonical ? `<meta property="og:url" content="${e(canonical)}">` : ""}
+<meta property="og:image" content="${e(ogImage)}">
+<meta property="og:image:alt" content="${e(data.school.name)} — ${e(data.school.unit)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${e(title)}">
+<meta name="twitter:description" content="${e(description)}">
+<meta name="twitter:image" content="${e(ogImage)}">
+<link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="${root}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${css}">
+<script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js")</script>
+${graph ? jsonLdScript(graph) : ""}
+</head>
+<body data-page="${e(page)}" data-wa="${e(data.school.whatsapp)}">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+${SPRITE}
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="${e(homeHref)}" aria-label="${e(data.school.name)}, página inicial">
+      <img src="${logo}" alt="${e(data.school.name)} — ${e(data.school.tagline)}" width="439" height="40">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="${root}cursos/" data-nav="cursos"${active === "cursos" ? ' aria-current="page"' : ""}>Cursos</a>
+      <a href="${e(homeHref)}#sobre" data-nav="sobre">Sobre</a>
+      <a href="${e(homeHref)}#contato" data-nav="contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", data.school.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}WhatsApp</a>
+  </div>
+</header>
+
+<main id="main">
+${body}
+</main>
+
+${footer(data, root, homeHref)}
+${actionbar(data)}
+<script src="${js}" defer></script>
+</body>
+</html>
+`;
+}
+
+function footer(data, root, homeHref) {
+  const s = data.school;
+  return `<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="${e(homeHref)}" aria-label="${e(s.name)}, página inicial"><img src="${root}assets/teruya-logo.png" alt="${e(s.name)} — ${e(s.tagline)}" width="417" height="38"></a>
+        <p style="margin:16px 0 0;max-width:34ch">${e(s.address.line1)}, ${e(s.address.line2)}. ${e(s.address.reference)}.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="${root}cursos/">Cursos</a>
+        <a href="${e(homeHref)}#sobre">Sobre</a>
+        <a href="${e(homeHref)}#contato">Contato</a>
+      </nav>
+      <div class="social">
+        <a href="${e(s.instagram.url)}" target="_blank" rel="noopener" aria-label="Instagram">${icon("ig")}</a>
+        <a href="${e(s.facebookUrl)}" target="_blank" rel="noopener" aria-label="Facebook">${icon("fb")}</a>
+        <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("wa")}</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>${e(s.copyright)}</span>
+      <span>Valores sujeitos a alteração. Confirme pelo WhatsApp.</span>
+    </div>
+  </div>
+  <div class="mark" aria-hidden="true" data-reveal></div>
+</footer>`;
+}
+
+function actionbar(data) {
+  const s = data.school;
+  return `<div class="actionbar">
+  <a class="btn btn-outline" href="${e(s.phones[0].href)}" aria-label="Ligar para a escola">${icon("phone")}</a>
+  <a class="btn btn-wa" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", s.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}Falar no WhatsApp</a>
+</div>`;
+}
+
+function card(course, index, root, data, reveal = true) {
+  const areas = areaMap(data);
+  const min = minInstallment(course);
+  const count = course.plans.length;
+  const meta = `${course.areas.map((a) => areas[a]?.label ?? a).join(" · ")}${
+    count ? ` · ${count} ${count > 1 ? "planos" : "plano"}` : ""
+  }`;
+  return `<a class="card" href="${root}cursos/${course.slug}/" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${reveal ? " data-reveal" : ""}>
+    <div class="ph"><img loading="lazy" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"></div>
+    <div class="body">
+      <h3>${e(course.name)}</h3>
+      <div class="meta">${e(meta)}</div>
+      <div class="price">${
+        min !== null
+          ? `<span>Parcelas a partir de <b class="num">R$ ${brl(min)}</b></span>`
+          : "<span>Consulte valores</span>"
+      }<span class="go">Ver curso${arrow}</span></div>
+    </div>
+  </a>`;
+}
+
+function hero(data, root) {
+  const s = data.school;
+  const h = data.hero;
+  return `<section class="hero intro" aria-label="Apresentação">
+    <div class="slides">${h.slides
+      .map(
+        (slide, i) =>
+          `<figure class="slide${i === 0 ? " on" : ""}"><img ${
+            i === 0 ? "src" : "data-src"
+          }="${root}${e(slide.image)}" alt="${e(slide.alt)}" style="object-position:${e(slide.position)}"${
+            i === 0 ? "" : " loading=\"lazy\""
+          }></figure>`
+      )
+      .join("")}<div class="blade" aria-hidden="true"></div></div>
+    <div class="wrap">
+      <h1 class="split">${lines(h.headlineLines)}</h1>
+      <p class="reveal">${e(h.lead)}</p>
+      <div class="ctas reveal">
+        <a class="btn btn-wa" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", s.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}Falar no WhatsApp</a>
+        <a class="btn btn-outline-light" href="${root}cursos/">Ver os ${data.courses.length} cursos</a>
+      </div>
+    </div>
+    <button type="button" class="pp" aria-label="Pausar a troca de fotos"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+  </section>`;
+}
+
+function ticker(data, root) {
+  const items = data.courses
+    .map(
+      (c) =>
+        `<li><a href="${root}cursos/${c.slug}/">${e(c.name)}</a>${icon("scissors")}</li>`
+    )
+    .join("");
+  const clone = items.replace(/<a /g, '<a tabindex="-1" ');
+  return `<section class="ticker" aria-label="Todos os cursos"><div class="track"><ul>${items}</ul><ul aria-hidden="true">${clone}</ul></div><button type="button" class="pp" aria-label="Pausar a faixa de cursos"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button></section>`;
+}
+
+function about(data, root) {
+  const story = data.story;
+  const g0 = story.gallery[0];
+  return `<section class="block about" id="sobre">
+    <div class="year" aria-hidden="true">${e(story.year)}</div>
+    <div class="wrap">
+      <div class="cols">
+        <figure class="gallery" style="margin:0" data-reveal>
+          <div class="main" id="g-main"><img src="${root}${e(g0.image)}" alt="${e(g0.alt)}"></div>
+          <figcaption id="g-cap">${e(g0.caption)}</figcaption>
+          <div class="thumbs" role="group" aria-label="Fotos da escola">${story.gallery
+            .map(
+              (item, i) =>
+                `<button type="button" data-g="${i}" data-src="${root}${e(item.image)}" data-caption="${e(item.caption)}" data-alt="${e(item.alt)}" aria-current="${i === 0}" aria-label="Foto ${i + 1}: ${e(item.caption)}"><img src="${root}${e(item.image)}" alt="${e(item.alt)}"></button>`
+            )
+            .join("")}</div>
+        </figure>
+        <div class="story" data-reveal style="--d:.12s">
+          <h2 style="margin-bottom:28px" data-split data-reveal>${split(story.title)}</h2>
+          ${story.paragraphs
+            .map((p, i) => `<p${i === 0 ? ' class="first"' : ""}>${e(p)}</p>`)
+            .join("\n          ")}
+        </div>
+      </div>
+      <div class="video">
+        <div class="frame" id="video" data-reveal>
+          <img src="${root}${e(story.video.poster)}" alt="${e(story.video.alt)}" loading="lazy">
+          <button type="button" data-video="${e(story.video.youtubeId)}"><span class="play">${icon("play")}</span>Assista: ${e(story.video.title)}</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function insta(data, root) {
+  const s = data.school;
+  const instaData = data.instagramSection;
+  return `<section class="block insta">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 data-split data-reveal>${split(instaData.title)}</h2><p class="lead" data-reveal style="--d:.15s">${e(instaData.lead)}</p></div>
+        <a class="btn btn-outline" href="${e(s.instagram.url)}" target="_blank" rel="noopener">${icon("ig")}${e(s.instagram.handle)}</a>
+      </div>
+      <div class="row">${instaData.items
+        .map(
+          (item, i) =>
+            `<a class="tile" data-reveal style="--d:${i * 70}ms" href="${e(s.instagram.url)}" target="_blank" rel="noopener" aria-label="Abrir Instagram da escola"><img loading="lazy" src="${root}${e(item.image)}" alt="${e(item.alt)}">${icon("ig")}</a>`
+        )
+        .join("")}</div>
+    </div>
+  </section>`;
+}
+
+function contact(data, root) {
+  const s = data.school;
+  const areas = areaMap(data);
+  const genericWa = waLink("Olá! Vim pelo site.", s.whatsapp);
+  return `<section class="block contact" id="contato" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 data-split data-reveal>${split("Vamos conversar")}</h2><p class="lead" data-reveal style="--d:.15s">Tire suas dúvidas sobre cursos, horários e valores. A gente responde pelo WhatsApp.</p></div>
+      </div>
+      <div class="cols">
+        <div>
+          <noscript><div class="noscript">Para enviar sua mensagem pelo formulário, ative o JavaScript ou fale direto com a escola: <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener">WhatsApp ${e(s.whatsappDisplay)}</a> · <a href="${e(s.phones[0].href)}">${e(s.phones[0].label)}</a> · <a href="mailto:${e(s.email)}">${e(s.email)}</a>.</div></noscript>
+          <form class="form" id="contact-form" novalidate data-reveal>
+            <h3>Mande sua mensagem</h3>
+            <p class="help">Ao enviar, abrimos o WhatsApp da escola com a sua mensagem pronta.</p>
+            <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name"><div class="err" id="e-nome">Digite seu nome.</div></div>
+            <div class="field"><label for="f-curso">Curso de interesse</label>
+              <select id="f-curso" name="curso"><option value="">Escolha um curso</option><option>Ainda não sei</option>${data.areas
+                .map(
+                  (area) =>
+                    `<optgroup label="${e(area.label)}">${data.courses
+                      .filter((c) => c.areas[0] === area.id)
+                      .map((c) => `<option>${e(c.name)}</option>`)
+                      .join("")}</optgroup>`
+                )
+                .join("")}</select>
+              <div class="err" id="e-curso">Escolha um curso ou “Ainda não sei”.</div></div>
+            <div class="field"><label for="f-msg">Mensagem <small>(opcional)</small></label><textarea id="f-msg" name="mensagem" placeholder="Ex.: quero estudar à noite… tem turma aos sábados?"></textarea></div>
+            <button class="btn btn-wa" type="submit">${icon("wa")}Enviar pelo WhatsApp</button>
+            <div class="sent" id="sent" role="status" aria-live="polite"><b>Pronto! Abrimos o WhatsApp com a sua mensagem.</b>Se ele não abriu, <a id="sent-link" target="_blank" rel="noopener" href="${e(genericWa)}">toque aqui para abrir</a>.<pre id="sent-text"></pre></div>
+          </form>
+        </div>
+        <div class="info" data-reveal style="--d:.12s">
+          <dl>
+            <div><dt>${icon("pin")}Endereço</dt><dd>${e(s.address.line1)}<br>${e(s.address.line2)}<br><span style="color:var(--muted)">${e(s.address.reference)}</span><br><a class="link-arrow" href="${e(s.mapsUrl)}" target="_blank" rel="noopener">Como chegar${arrow}</a></dd></div>
+            <div><dt>${icon("clock")}Horário</dt><dd class="hours num">${s.hours
+              .map((h) => `<span>${e(h.days)}</span><span>${e(h.time)}</span>`)
+              .join("")}</dd></div>
+            <div><dt>${icon("phone")}Telefones</dt><dd class="num">${s.phones
+              .map((p) => `<a href="${e(p.href)}">${e(p.label)}</a>`)
+              .join(" · ")}<br>WhatsApp <a href="${e(genericWa)}" target="_blank" rel="noopener">${e(s.whatsappDisplay)}</a></dd></div>
+            <div><dt>${icon("mail")}E-mail</dt><dd><a href="mailto:${e(s.email)}">${e(s.email)}</a></dd></div>
+          </dl>
+          <div class="map"><iframe title="Mapa: ${e(s.address.line1)}, ${e(s.address.line2)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${e(s.mapsEmbedUrl)}"></iframe></div>
+        </div>
+      </div>
+      <div class="units" data-reveal>
+        <h3>Outras unidades</h3>
+        <div class="list">
+          ${s.otherUnits
+            .map(
+              (u) =>
+                `<article><b>${e(u.title)}</b>${e(u.body)}<br>${e(u.contact)}</article>`
+            )
+            .join("\n          ")}
+          <article><b>Todas as unidades</b>Conheça a rede Teruya no portal <a class="link-arrow" href="${e(s.portalUrl)}" target="_blank" rel="noopener">escolateruya.com.br${arrow}</a></article>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderHome(data, ctx) {
+  const root = "";
+  const body = `${hero(data, root)}
+  <section class="proof" aria-label="Por que a Teruya">
+    <div class="wrap"><ul>${data.proof
+      .map(
+        ([highlight, label], i) =>
+          `<li data-reveal style="--d:${i * 90}ms"><b class="num">${e(highlight)}</b><span>${e(label)}</span></li>`
+      )
+      .join("")}</ul></div>
+  </section>
+  <section class="block" id="cursos">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 data-split data-reveal>${split("Nossos cursos")}</h2><p class="lead" data-reveal style="--d:.15s">Do primeiro corte à especialização. Veja planos, horários e valores de cada curso.</p></div>
+        <a class="link-arrow" href="${root}cursos/">Ver todos os ${data.courses.length} cursos${arrow}</a>
+      </div>
+      <div class="grid">${data.featuredSlugs
+        .map((slug, i) => card(data.courses.find((c) => c.slug === slug), i, root, data))
+        .join("")}</div>
+      <div class="more"><a class="btn btn-outline" href="${root}cursos/">Ver todos os cursos</a></div>
+    </div>
+  </section>
+  ${ticker(data, root)}
+  ${about(data, root)}
+  ${insta(data, root)}
+  ${contact(data, root)}`;
+
+  const title = `${data.school.name} · ${data.school.unit} — Cursos de cabeleireiro e beleza em São Paulo`;
+  return layout({
+    data,
+    root,
+    homeHref: "index.html",
+    active: "",
+    title,
+    description: data.school.description,
+    canonical: `${ctx.baseAbs}/`,
+    ogImage: `${ctx.baseAbs}/${data.defaultOgImage}`,
+    body,
+    page: "home",
+    jsonLd: [
+      organizationLd(data, ctx.baseAbs),
+      {
+        "@type": "WebSite",
+        "@id": `${ctx.baseAbs}/#site`,
+        url: `${ctx.baseAbs}/`,
+        name: `${data.school.name} — ${data.school.unit}`,
+        inLanguage: "pt-BR",
+        publisher: { "@id": `${ctx.baseAbs}/#escola` },
+      },
+    ],
+  });
+}
+
+function renderCatalog(data, ctx) {
+  const root = "../";
+  const areas = areaMap(data);
+  const counts = { todos: data.courses.length };
+  for (const area of data.areas) {
+    counts[area.id] = data.courses.filter((c) => c.areas.includes(area.id)).length;
+  }
+  const chips = [
+    { id: "todos", label: "Todos" },
+    ...data.areas.map((a) => ({ id: a.id, label: a.label })),
+  ]
+    .map(
+      (chip) =>
+        `<button class="chip" type="button" data-area="${chip.id}" aria-pressed="${chip.id === "todos"}">${e(chip.label)}<span class="count num">${counts[chip.id]}</span></button>`
+    )
+    .join("");
+
+  const body = `<section class="block" style="padding-top:64px">
+    <div class="wrap">
+      <div class="crumbs"><a href="${root}index.html">Início</a> / Cursos</div>
+      <h1 style="font-size:clamp(40px,5vw,64px)" data-split data-reveal>${split("Cursos")}</h1>
+      <p class="lead" style="margin-bottom:36px;--d:.12s" data-reveal>${data.courses.length} cursos de cabelo, barbearia, química, unhas, sobrancelhas, cílios, maquiagem e depilação. Toque num curso para ver planos, horários e valores.</p>
+      <label class="search"><span class="sr">Buscar curso</span>${icon("search")}<input id="q" type="search" placeholder="Buscar curso (ex.: barba, unhas, química)" aria-label="Buscar curso"></label>
+      <div id="filters" class="filters" role="group" aria-label="Filtrar por área">${chips}</div>
+      <div class="grid" id="results">${data.courses
+        .map((c, i) => card(c, i, root, data))
+        .join("")}</div>
+      <div class="empty" id="empty" hidden>
+        <h3 id="empty-title">Nenhum curso encontrado</h3>
+        <p id="empty-text">Tente outra palavra ou veja todos os cursos. Se preferir, pergunte direto para a escola.</p>
+        <div class="ctas"><button class="btn btn-outline" type="button" id="clear">Limpar busca</button><a class="btn btn-wa" id="ask-wa" href="${e(waLink("Olá! Procurei no site um curso e não encontrei. Vocês têm?", data.school.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}Perguntar no WhatsApp</a></div>
+      </div>
+    </div>
+  </section>`;
+
+  const title = `Cursos · ${data.school.name} ${data.school.unit}`;
+  const description = `Conheça os ${data.courses.length} cursos da ${data.school.name} ${data.school.unit}: cabelo, barbearia, química, unhas, sobrancelhas, cílios, maquiagem e depilação, com planos e valores.`;
+  return layout({
+    data,
+    root,
+    homeHref: `${root}index.html`,
+    active: "cursos",
+    title,
+    description,
+    canonical: `${ctx.baseAbs}/cursos/`,
+    ogImage: `${ctx.baseAbs}/${data.defaultOgImage}`,
+    body,
+    page: "catalog",
+    jsonLd: [
+      organizationLd(data, ctx.baseAbs),
+      {
+        "@type": "CollectionPage",
+        name: title,
+        description,
+        url: `${ctx.baseAbs}/cursos/`,
+        inLanguage: "pt-BR",
+        isPartOf: { "@id": `${ctx.baseAbs}/#site` },
+      },
+      breadcrumbLd([
+        { name: "Início", url: `${ctx.baseAbs}/` },
+        { name: "Cursos", url: `${ctx.baseAbs}/cursos/` },
+      ]),
+    ],
+  });
+}
+
+function renderCourse(data, course, ctx) {
+  const root = "../../";
+  const areas = areaMap(data);
+  const area = course.areas[0];
+  const areaLabel = areas[area]?.label ?? area;
+  const related = data.courses
+    .filter((other) => other.slug !== course.slug && other.areas.includes(area))
+    .slice(0, 3);
+  const courseWa = waLink(planMessage(course), data.school.whatsapp);
+  const plansRows = course.plans
+    .map((plan, i) => {
+      const label = paymentLabel(plan);
+      return `<tr data-reveal style="--d:${i * 70}ms">
+          <td class="dur" data-label="Duração">${e(planLabel(plan))}${plan.mode ? `<span class="mode ${plan.mode === "VIP" ? "vip" : "turma"}">${e(plan.mode)}</span>` : ""}</td>
+          <td class="num" data-label="Carga horária">${plan.workloadHours ? `${plan.workloadHours} horas` : "Consulte"}</td>
+          <td data-label="Dias e horário">${e(plan.schedule)}</td>
+          <td class="val num" data-label="Valor"><b>${planValue(plan)}</b>${label ? `<small>${e(label)}</small>` : ""}${plan.promo ? `<span class="promo">${e(plan.promo)}</span>` : ""}</td>
+          <td class="act"><a class="btn btn-outline btn-sm" href="${e(waLink(planMessage(course, plan), data.school.whatsapp))}" target="_blank" rel="noopener">Quero este plano</a></td>
+        </tr>`;
+    })
+    .join("");
+
+  const notice = `<p class="notice">${icon("info")}<span>${e(data.school.priceNotice)}${course.materialFromSchool ? " Material utilizado da escola." : ""}</span></p>`;
+  const plansSection = course.plans.length
+    ? `<div class="plans"><table>
+        <caption class="sr">Planos e valores do curso ${e(course.name)}</caption>
+        <thead><tr><th scope="col">Duração</th><th scope="col">Carga horária</th><th scope="col">Dias e horário</th><th scope="col">Valor</th><th scope="col"><span class="sr">Ação</span></th></tr></thead>
+        <tbody>${plansRows}</tbody>
+      </table></div>
+      ${notice}`
+    : `<div class="consult"><div><strong>Consulte valores</strong><p>Os valores e horários deste curso são passados pela equipe da escola. Chame no WhatsApp e pergunte sobre a próxima turma.</p></div><a class="btn btn-wa" href="${e(courseWa)}" target="_blank" rel="noopener">${icon("wa")}Consultar valores</a></div>
+      ${notice}`;
+
+  const optionsSection = course.options?.length
+    ? `<div class="options"><b>Opções deste curso</b><ul>${course.options
+        .map((o) => `<li>${e(o)}</li>`)
+        .join("")}</ul></div>`
+    : "";
+
+  const subjectsSection = course.subjects?.length
+    ? `<div class="subjects">
+        <div><h2 style="font-size:clamp(28px,3.4vw,40px)" data-split data-reveal>${split("O que você vai aprender")}</h2><p class="lead">Disciplinas teóricas e práticas.</p></div>
+        <div><ul>${course.subjects.map((s) => `<li>${e(s)}</li>`).join("")}</ul>
+        ${
+          course.materials?.length
+            ? `<details class="materials"><summary>Lista de materiais do aluno</summary><ul>${course.materials
+                .map((m) => `<li>${e(m)}</li>`)
+                .join("")}</ul></details>`
+            : ""
+        }</div>
+      </div>`
+    : "";
+
+  const relatedSection = related.length
+    ? `<div class="related"><h2 data-split data-reveal>${split("Outros cursos de " + areaLabel)}</h2><div class="grid">${related
+        .map((other, i) => card(other, i, root, data))
+        .join("")}</div></div>`
+    : "";
+
+  const body = `<section class="course-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/">Cursos</a> / <a href="${root}cursos/?area=${e(area)}">${e(areaLabel)}</a></div>
+      <div class="cols">
+        <div>
+          <h1 data-split>${split(course.name)}</h1>
+          <p class="summary">${e(course.summary)}</p>
+          <div class="tags">${course.areas
+            .map((a) => `<span class="tag">${e(areas[a]?.label ?? a)}</span>`)
+            .join("")}${
+            course.plans.length
+              ? `<span class="tag num">${course.plans.length} ${course.plans.length > 1 ? "planos" : "plano"}</span>`
+              : ""
+          }<span class="tag">Diploma ou certificado</span>${
+            course.materialFromSchool ? '<span class="tag">Material da escola</span>' : ""
+          }</div>
+          <div class="ctas">
+            <a class="btn btn-wa" href="${e(courseWa)}" target="_blank" rel="noopener">${icon("wa")}Quero esse curso</a>
+            <a class="btn btn-outline" href="${e(data.school.phones[0].href)}">${icon("phone")}${e(data.school.phones[0].label)}</a>
+          </div>
+        </div>
+        <div class="ph" style="view-transition-name:ph-${e(course.slug)}"><img src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"></div>
+      </div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:80px">
+    <div class="wrap">
+      <h2 style="margin-bottom:28px" data-split data-reveal>${split("Planos e valores")}</h2>
+      ${optionsSection}
+      ${plansSection}
+      ${subjectsSection}
+      ${relatedSection}
+    </div>
+  </section>`;
+
+  const url = `${ctx.baseAbs}/cursos/${course.slug}/`;
+  const title = `${course.name} · ${data.school.name} Centro`;
+  return layout({
+    data,
+    root,
+    homeHref: `${root}index.html`,
+    active: "cursos",
+    title,
+    description: course.summary,
+    canonical: url,
+    ogImage: `${ctx.baseAbs}/${course.photo}`,
+    ogType: "article",
+    body,
+    page: "course",
+    jsonLd: [
+      organizationLd(data, ctx.baseAbs),
+      {
+        "@type": "Course",
+        name: course.name,
+        description: course.summary,
+        url,
+        image: `${ctx.baseAbs}/${course.photo}`,
+        inLanguage: "pt-BR",
+        provider: { "@id": `${ctx.baseAbs}/#escola` },
+      },
+      breadcrumbLd([
+        { name: "Início", url: `${ctx.baseAbs}/` },
+        { name: "Cursos", url: `${ctx.baseAbs}/cursos/` },
+        { name: course.name, url },
+      ]),
+    ],
+  });
+}
+
+function renderNotFound(data, ctx) {
+  const root = ctx.basePath;
+  const body = `<section class="block">
+    <div class="wrap">
+      <div class="crumbs"><a href="${root}">Início</a> / Página não encontrada</div>
+      <div class="empty" style="margin-top:24px">
+        <h1 style="font-size:clamp(36px,5vw,56px);margin-bottom:10px">Página não encontrada</h1>
+        <p>O endereço que você abriu não corresponde a nenhuma página do site. Ele pode ter mudado de nome.</p>
+        <div class="ctas"><a class="btn btn-outline" href="${root}">Ir para a página inicial</a><a class="btn btn-wa" href="${root}cursos/">Ver todos os cursos</a></div>
+      </div>
+    </div>
+  </section>`;
+  return layout({
+    data,
+    root,
+    homeHref: root,
+    title: `Página não encontrada · ${data.school.name} Centro`,
+    description: "O endereço que você abriu não corresponde a nenhuma página do site da Escola Teruya Unidade Centro.",
+    canonical: null,
+    ogImage: `${ctx.baseAbs}/${data.defaultOgImage}`,
+    body,
+    page: "404",
+    noindex: true,
+    jsonLd: [organizationLd(data, ctx.baseAbs)],
+  });
+}
+
+export function renderSite(data, ctx) {
+  const pages = [];
+  pages.push({ path: "index.html", html: renderHome(data, ctx) });
+  pages.push({ path: "cursos/index.html", html: renderCatalog(data, ctx) });
+  for (const course of data.courses) {
+    pages.push({
+      path: `cursos/${course.slug}/index.html`,
+      html: renderCourse(data, course, ctx),
+    });
+  }
+  pages.push({ path: "404.html", html: renderNotFound(data, ctx) });
+  return pages;
+}
+
+export function renderSitemap(data, ctx) {
+  const urls = [
+    `${ctx.baseAbs}/`,
+    `${ctx.baseAbs}/cursos/`,
+    ...data.courses.map((c) => `${ctx.baseAbs}/cursos/${c.slug}/`),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `  <url><loc>${e(url)}</loc></url>`).join("\n")}
+</urlset>
+`;
+}
+
+export function renderRobots(ctx) {
+  return `User-agent: *\nAllow: /\nSitemap: ${ctx.baseAbs}/sitemap.xml\n`;
+}
+
+export { normalizeText };

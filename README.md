@@ -1,5 +1,112 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# Escola Teruya — Unidade Centro
 
-# escola-teruya
+Site estático do site da Escola Teruya, Unidade Centro (Av. Rio Branco, 99 — Campos Elíseos, São Paulo). Feito para o GitHub Pages, sem Wix, sem backend e sem cookies/analytics.
 
-Created in [T3 Code](https://t3.codes).
+- **Endereço oficial:** `https://escolateruya.github.io` (ou `https://escolateruya.github.io/escola-teruya` se o repositório se chamar `escola-teruya`).
+- **Publicação proibida no perfil pessoal:** o site nunca deve ser publicado em `rafaelt0.github.io`. O build e o workflow do GitHub Actions bloqueiam isso.
+- **Fonte única de dados:** `data/site.json`.
+- **Site gerado:** `dist/` (criado pelo build, não versionado).
+
+## Rodar localmente
+
+Requer Node.js 20 ou mais novo. Não há dependências para instalar.
+
+```bash
+npm run dev
+```
+
+O comando gera `dist/` e serve em `http://localhost:47820/`. Para abrir no celular conectado ao mesmo Wi‑Fi, use `http://<IP-do-computador>:47820/` (o servidor escuta em `0.0.0.0`). Para usar outra porta: `PORT=8080 npm run dev`.
+
+Outros comandos:
+
+```bash
+npm run build   # gera dist/ com SITE_URL=https://escolateruya.github.io
+npm test        # build + testes de dados, HTML, links, imagens, SEO e trava de domínio
+```
+
+Para testar um subcaminho de projeto:
+
+```bash
+SITE_URL="https://escolateruya.github.io/escola-teruya" npm run build
+```
+
+## Como atualizar o site
+
+Todo o conteúdo fica em **`data/site.json`**. Edite o arquivo, rode `npm test` para conferir e envie para o GitHub; o workflow `.github/workflows/deploy.yml` gera e publica o site sozinho.
+
+### Preços e planos de um curso
+
+Em `data/site.json`, procure o curso em `courses` pelo `slug`. Cada plano em `plans` tem:
+
+```json
+{
+  "duration": "3 meses",
+  "workloadHours": 420,
+  "schedule": "Seg. a sex., 09h–17h",
+  "installments": 3,
+  "price": 850,
+  "paymentType": "mensal"
+}
+```
+
+- `workloadHours`: use `null` quando o folheto não informar carga horária (aparece “Consulte”).
+- `installments`: número de parcelas. Se for `1`, o site mostra o valor à vista.
+- `paymentType`: `"cartão"` (mostra “no cartão”), `"mensal"` (“mensalidade”) ou `"à vista"`.
+- `mode`: opcional (`"Turma"` ou `"VIP"`), aparece como etiqueta ao lado da duração.
+- `promo`: opcional, texto da promoção exibido junto ao valor.
+- Curso sem preço no folheto: deixe `"plans": []` e o site mostra “Consulte valores” com botão de WhatsApp.
+
+O folheto impresso é a fonte oficial dos valores. O arquivo com a transcrição usada na montagem fica em `.workflow/precos-folheto.md` (pasta privada, fora do site). Quando a escola mudar preços, atualize o JSON e confira com `npm test`.
+
+### Adicionar ou trocar curso
+
+1. Copie um bloco de curso em `courses` e ajuste `slug` (só letras minúsculas, números e hífen), `name`, `areas`, `summary`, `photo`, `photoAlt`, `plans`, `subjects`, `materials` e `options`.
+2. `areas` aceita: `cabelo`, `barbearia`, `quimica`, `unhas`, `olhar`, `maquiagem`, `depilacao` (mais de uma separada por vírgula).
+3. Se o curso for destaque na página inicial, coloque o slug em `featuredSlugs`.
+4. Rode `npm test`.
+
+### Textos, contato e horários
+
+- Dados da escola (WhatsApp, telefones, e-mail, endereço, horários, redes, portal, aviso de preços): objeto `school`.
+- História, galeria e vídeo: objeto `story`.
+- Textos da abertura e fotos do carrossel: `hero`; prova de tradição: `proof`; Instagram: `instagramSection`.
+- Outras unidades: `school.otherUnits`.
+- A barra fixa do celular usa o primeiro telefone em `school.phones`.
+
+### Fotos e logo
+
+- Logo: `assets/teruya-logo.png` (versão horizontal com fundo transparente).
+- Fotos dos cursos e abertura: `assets/img/cursos/`.
+- Fotos da história (prêmio e salão) e capa do vídeo: `assets/img/escola/`.
+- Fotos da seção Instagram: `assets/img/insta/`.
+- Imagem de compartilhamento (1200×630): `assets/img/og-escola-teruya.jpg`.
+
+Para trocar uma foto, substitua o arquivo mantendo o mesmo nome ou atualize o caminho no JSON. Prefira JPEG de até ~1400 px de largura (hero) e ~900 px (cartões). O crédito e a origem de cada imagem devem ser atualizados em `CREDITS.md`.
+
+> **Observação:** a tentativa de baixar fotos públicas do Instagram `@escolateruyacentro` encontrou a tela de login do Instagram, então as fotos atuais da seção Instagram são imagens de licença livre do Pexels já usadas no protótipo. Para usar fotos reais do Instagram, salve as imagens manualmente no celular/computador, coloque em `assets/img/insta/` e troque os nomes em `data/site.json`.
+
+## Publicação no GitHub Pages
+
+O deploy é feito por GitHub Actions (`.github/workflows/deploy.yml`) e só roda na organização **`escolateruya`**.
+
+1. Crie a organização gratuita `escolateruya` em <https://github.com/account/organizations/new?plan=free>.
+2. Crie o repositório `escolateruya/escola-teruya` (ou `escolateruya.github.io` para o endereço na raiz).
+3. Envie o código para a branch `main`.
+4. Em **Settings → Pages**, escolha **GitHub Actions** como fonte.
+5. Faça push na `main` ou rode o workflow manualmente. O `SITE_URL` é preenchido automaticamente pelo `base_url` do Pages, então funciona tanto em `escolateruya.github.io` quanto em `escolateruya.github.io/escola-teruya`.
+
+O workflow executa os testes antes do build final e recusa qualquer repositório cujo dono não seja `escolateruya`.
+
+## Estrutura
+
+```text
+data/site.json              conteúdo editável (cursos, preços, textos, contato)
+assets/                     logo, favicons, CSS, JS e imagens locais
+scripts/build.mjs           gerador estático (Node puro, sem dependências)
+scripts/lib/                validação do JSON, templates HTML e utilitários
+scripts/serve.mjs           servidor local de dist/
+tests/                      testes de dados e do site gerado
+.github/workflows/deploy.yml
+```
+
+O site gerado tem: página inicial, catálogo em `/cursos/`, uma página própria em `/cursos/<slug>/` para cada curso, `404.html`, `sitemap.xml`, `robots.txt` e metadados Open Graph/Twitter + JSON-LD em todas as páginas.

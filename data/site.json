@@ -1,0 +1,1136 @@
+{
+  "school": {
+    "name": "Escola Teruya",
+    "shortName": "Teruya",
+    "unit": "Unidade Centro",
+    "tagline": "Centro de Atualização e Formação de Cabeleireiros",
+    "description": "Cursos de cabeleireiro, barbearia, unhas, sobrancelhas, cílios, maquiagem e depilação no centro de São Paulo, desde 1965.",
+    "foundingYear": 1965,
+    "whatsapp": "5511932806262",
+    "whatsappDisplay": "(11) 93280-6262",
+    "phones": [
+      {
+        "label": "(11) 3333-3308",
+        "href": "tel:+551133333308"
+      },
+      {
+        "label": "(11) 3229-8418",
+        "href": "tel:+551132298418"
+      }
+    ],
+    "email": "escolateruya.centro@gmail.com",
+    "address": {
+      "line1": "Av. Rio Branco, 99, Campos Elíseos",
+      "line2": "São Paulo, SP, 01205-000",
+      "reference": "Esquina com a Av. Ipiranga, perto do metrô República"
+    },
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Av.+Rio+Branco,+99,+S%C3%A3o+Paulo,+SP",
+    "mapsEmbedUrl": "https://maps.google.com/maps?q=Av.%20Rio%20Branco%2C%2099%2C%20S%C3%A3o%20Paulo%2C%20SP&z=16&output=embed",
+    "hours": [
+      {
+        "days": "Seg. a sex.",
+        "time": "09h–17h"
+      },
+      {
+        "days": "Sábado",
+        "time": "09h–13h"
+      }
+    ],
+    "instagram": {
+      "handle": "@escolateruyacentro",
+      "url": "https://www.instagram.com/escolateruyacentro"
+    },
+    "facebookUrl": "https://www.facebook.com/escolateruya/",
+    "portalUrl": "https://www.escolateruya.com.br",
+    "copyright": "© 2026 Escola Teruya · Unidade Centro",
+    "priceNotice": "Valores sujeitos a alteração. Confirme pelo WhatsApp antes de se matricular.",
+    "otherUnits": [
+      {
+        "title": "Penha",
+        "body": "Rua Capitão Avelino Carneiro, 240/246, São Paulo, SP. Paralela à Av. Penha de França.",
+        "contact": "WhatsApp (11) 99278-1296 · penha@escolateruya.com.br"
+      },
+      {
+        "title": "Santo André",
+        "body": "Rua Catequese, 14/18, esquina com a Av. Industrial, 117, Centro.",
+        "contact": "(11) 4436-6469 · (11) 4432-4241 · WhatsApp (11) 96935-5931"
+      }
+    ]
+  },
+  "proof": [
+    [
+      "Desde 1965",
+      "formando profissionais da beleza"
+    ],
+    [
+      "45 mil",
+      "especialistas formados"
+    ],
+    [
+      "Prêmio 2015",
+      "Best Continental Academy, Intercoiffure Mondial"
+    ],
+    [
+      "Diploma",
+      "ou certificado em todos os cursos"
+    ]
+  ],
+  "hero": {
+    "headlineLines": [
+      "Mais de meio século",
+      "transformando vidas,",
+      "um profissional por vez."
+    ],
+    "lead": "Cursos de cabeleireiro, barbearia, unhas, sobrancelhas, cílios e maquiagem no centro de São Paulo, perto do metrô República.",
+    "slides": [
+      {
+        "area": "Cabelo",
+        "image": "assets/img/cursos/14615063.jpg",
+        "alt": "Escova modelada com secador e escova redonda",
+        "position": "60% 45%"
+      },
+      {
+        "area": "Barbearia",
+        "image": "assets/img/cursos/1453005.jpg",
+        "alt": "Barbeiro cortando cabelo com tesoura e pente",
+        "position": "70% 30%"
+      },
+      {
+        "area": "Unhas",
+        "image": "assets/img/cursos/361754.jpg",
+        "alt": "Manicure decorando unhas com pincel",
+        "position": "62% 50%"
+      },
+      {
+        "area": "Sobrancelhas e cílios",
+        "image": "assets/img/cursos/8826403.jpg",
+        "alt": "Profissional desenhando o traço de uma sobrancelha",
+        "position": "40% 45%"
+      },
+      {
+        "area": "Maquiagem",
+        "image": "assets/img/cursos/4721532.jpg",
+        "alt": "Maquiadora preparando produtos na bancada",
+        "position": "60% 50%"
+      }
+    ]
+  },
+  "areas": [
+    {
+      "id": "cabelo",
+      "label": "Cabelo"
+    },
+    {
+      "id": "barbearia",
+      "label": "Barbearia"
+    },
+    {
+      "id": "quimica",
+      "label": "Química"
+    },
+    {
+      "id": "unhas",
+      "label": "Unhas"
+    },
+    {
+      "id": "olhar",
+      "label": "Sobrancelhas e cílios"
+    },
+    {
+      "id": "maquiagem",
+      "label": "Maquiagem"
+    },
+    {
+      "id": "depilacao",
+      "label": "Depilação"
+    }
+  ],
+  "featuredSlugs": [
+    "cabeleireiro-feminino",
+    "barbeiro",
+    "manicure-e-pedicure",
+    "design-de-sobrancelhas",
+    "maquiagem",
+    "mega-hair-ou-trancas-afro"
+  ],
+  "courses": [
+    {
+      "slug": "cabeleireiro-feminino",
+      "name": "Cabeleireiro Feminino",
+      "areas": [
+        "cabelo"
+      ],
+      "summary": "Prepara para o atendimento de cabeleireiro ao público feminino, com aulas teóricas e práticas: corte, escova, penteado e química capilar.",
+      "photo": "assets/img/cursos/3738359.jpg",
+      "photoAlt": "Foto ilustrativa do curso de cabeleireiro feminino",
+      "plans": [
+        {
+          "duration": "3 meses",
+          "workloadHours": 420,
+          "schedule": "Seg. a sex., 09h–17h",
+          "installments": 3,
+          "price": 850,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "5 meses",
+          "workloadHours": 500,
+          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "installments": 5,
+          "price": 500,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "7 meses",
+          "workloadHours": 420,
+          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "installments": 7,
+          "price": 350,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "9 meses",
+          "workloadHours": 324,
+          "schedule": "3x por semana, 09h–12h ou 14h–17h",
+          "installments": 9,
+          "price": 260,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "10 meses",
+          "workloadHours": 280,
+          "schedule": "1x por semana, 09h–17h",
+          "installments": 10,
+          "price": 230,
+          "paymentType": "mensal"
+        }
+      ],
+      "subjects": [
+        "Psicologia do cabeleireiro",
+        "Regras de higiene",
+        "Anatomia do cabelo",
+        "Estrutura do cabelo",
+        "Sintomas de calvície",
+        "Anatomia da pele",
+        "Enrolamento de bobies",
+        "Enrolamento de bigudins",
+        "Penteados simples",
+        "Manuseio do secador",
+        "Escovas e cortes (treinamento)",
+        "Cortes diversos",
+        "Diagnóstico dos processos de química",
+        "Técnicas de aplicação",
+        "Coloração",
+        "Descoloração",
+        "Pré-pigmentação",
+        "Decapagem",
+        "Clareamento natural",
+        "Luzes",
+        "Reflexos",
+        "Balayagem",
+        "Tonalizantes",
+        "Ondulação",
+        "Relaxamento",
+        "Botox",
+        "Alisamento",
+        "Hidratação"
+      ]
+    },
+    {
+      "slug": "cabeleireiro-feminino-e-barbeiro",
+      "name": "Cabeleireiro Feminino e Barbeiro",
+      "areas": [
+        "cabelo",
+        "barbearia"
+      ],
+      "summary": "Formação completa nos dois atendimentos: cabeleireiro feminino e barbearia, num só curso.",
+      "photo": "assets/img/cursos/1805600.jpg",
+      "photoAlt": "Foto ilustrativa de cabeleireiro feminino e barbeiro",
+      "plans": [
+        {
+          "duration": "3 meses",
+          "workloadHours": 420,
+          "schedule": "Seg. a sex., 09h–17h",
+          "installments": 3,
+          "price": 998,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "5 meses",
+          "workloadHours": 500,
+          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "installments": 5,
+          "price": 550,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "8 meses",
+          "workloadHours": 480,
+          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "installments": 8,
+          "price": 340,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "10 meses",
+          "workloadHours": 360,
+          "schedule": "3x por semana, 09h–12h ou 14h–17h",
+          "installments": 10,
+          "price": 260,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "10 meses",
+          "workloadHours": 280,
+          "schedule": "1x por semana, 09h–17h",
+          "installments": 10,
+          "price": 255,
+          "paymentType": "mensal"
+        }
+      ]
+    },
+    {
+      "slug": "barbeiro",
+      "name": "Barbeiro",
+      "areas": [
+        "barbearia"
+      ],
+      "summary": "Prepara para o atendimento de barbearia ao público masculino, com aulas teóricas e práticas: cortes com máquina, navalha e tesoura, e barba.",
+      "photo": "assets/img/cursos/1570807.jpg",
+      "photoAlt": "Foto ilustrativa do curso de barbeiro",
+      "plans": [
+        {
+          "duration": "1 mês e 15 dias",
+          "workloadHours": 180,
+          "schedule": "Seg. a sex., 09h–16h",
+          "installments": 3,
+          "price": 400,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "2 meses",
+          "workloadHours": 240,
+          "schedule": "Seg. a sex., 09h–16h",
+          "installments": 3,
+          "price": 450,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "3 meses",
+          "workloadHours": 180,
+          "schedule": "Seg. a sex., 09h–12h ou 13h–16h",
+          "installments": 3,
+          "price": 380,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "4 meses",
+          "workloadHours": 144,
+          "schedule": "3x por semana, 09h–12h ou 13h–16h",
+          "installments": 4,
+          "price": 275,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "4 meses",
+          "workloadHours": 96,
+          "schedule": "1x por semana, 09h–16h",
+          "installments": 4,
+          "price": 263,
+          "paymentType": "mensal"
+        }
+      ],
+      "subjects": [
+        "Psicologia do cabeleireiro",
+        "Regras de higiene",
+        "Cabelo: definição, características, divisão, estrutura, alopecia",
+        "Corte masculino: máquina, navalha e tesoura",
+        "Anatomia da pele",
+        "Cortes clássicos diversos",
+        "Barba: material, diagnóstico da pele, creme de barbear, execução, posição e movimentos",
+        "Lavagem e massagem do cabelo",
+        "Psicologia dos clientes"
+      ],
+      "materials": [
+        "2 borrifadores",
+        "1 pente sem cabo",
+        "4 toalhas de rosto",
+        "1 cuba média",
+        "1 creme de barbear",
+        "1 pincel de barbear",
+        "1 cartela de lâminas",
+        "1 tesoura dentada",
+        "1 tesoura 6 polegadas",
+        "1 máquina de acabamento",
+        "1 caixa de luvas descartáveis",
+        "1 pacote de máscaras descartáveis",
+        "1 garfo para cabelo crespo",
+        "1 capa de corte adulto",
+        "1 álcool 70°",
+        "1 espanadeira",
+        "1 talco",
+        "1 pedra ume em spray",
+        "1 loção de barbear",
+        "1 rolo de papel higiênico",
+        "1 navalhete",
+        "1 máquina de corte",
+        "1 rolo de gola higiênica descartável",
+        "Avental e sapato fechado são obrigatórios"
+      ]
+    },
+    {
+      "slug": "reciclagem-em-barbearia",
+      "name": "Reciclagem em Barbearia",
+      "areas": [
+        "barbearia"
+      ],
+      "summary": "Para quem já corta e quer se atualizar em técnicas de barbearia.",
+      "photo": "assets/img/cursos/1319459.jpg",
+      "photoAlt": "Foto ilustrativa de reciclagem em barbearia",
+      "plans": [
+        {
+          "duration": "2 meses",
+          "workloadHours": 120,
+          "schedule": "Seg. a sex., 09h–12h ou 13h–16h",
+          "installments": 3,
+          "price": 235,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "15 aulas",
+          "workloadHours": 90,
+          "schedule": "Durante a semana, 09h–16h",
+          "installments": 3,
+          "price": 235,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "3 meses",
+          "workloadHours": 108,
+          "schedule": "3x por semana, 09h–12h ou 13h–16h",
+          "installments": 3,
+          "price": 212,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "1 mês",
+          "workloadHours": 100,
+          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "installments": 2,
+          "price": 288,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "10 aulas",
+          "workloadHours": 60,
+          "schedule": "Durante a semana, 09h–16h",
+          "installments": 2,
+          "price": 275,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "8 aulas",
+          "workloadHours": 48,
+          "schedule": "Durante a semana, 09h–16h",
+          "installments": 2,
+          "price": 260,
+          "paymentType": "cartão"
+        }
+      ]
+    },
+    {
+      "slug": "iniciante-corte-e-escova-ou-quimica",
+      "name": "Iniciante: Corte e Escova ou Química",
+      "areas": [
+        "cabelo",
+        "quimica"
+      ],
+      "summary": "Para quem está começando: escolha entre corte e escova ou química capilar.",
+      "photo": "assets/img/cursos/14615063.jpg",
+      "photoAlt": "Foto ilustrativa de iniciante: corte e escova ou química",
+      "plans": [
+        {
+          "duration": "2 meses",
+          "workloadHours": 200,
+          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "installments": 3,
+          "price": 460,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "3 meses",
+          "workloadHours": 180,
+          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "installments": 3,
+          "price": 447,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "4 meses",
+          "workloadHours": 112,
+          "schedule": "1x por semana, 09h–17h",
+          "installments": 4,
+          "price": 319,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "3 meses",
+          "workloadHours": 108,
+          "schedule": "3x por semana, 09h–12h ou 14h–17h",
+          "installments": 4,
+          "price": 315,
+          "paymentType": "cartão"
+        }
+      ]
+    },
+    {
+      "slug": "reciclagem-corte-escova-quimica-escovista",
+      "name": "Reciclagem: Corte e Escova, Química ou Escovista",
+      "areas": [
+        "cabelo",
+        "quimica"
+      ],
+      "summary": "Reciclagem de corte e escova, química ou escovista, para iniciantes ou para quem quer se atualizar.",
+      "photo": "assets/img/cursos/973402.jpg",
+      "photoAlt": "Foto ilustrativa de reciclagem: corte e escova, química ou escovista",
+      "plans": [
+        {
+          "duration": "2 meses",
+          "workloadHours": 120,
+          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "installments": 2,
+          "price": 275,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "15 aulas",
+          "workloadHours": 105,
+          "schedule": "Durante a semana, 09h–17h",
+          "installments": 2,
+          "price": 275,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "3 meses",
+          "workloadHours": 108,
+          "schedule": "3x por semana, 09h–12h ou 14h–17h",
+          "installments": 3,
+          "price": 174,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "1 mês",
+          "workloadHours": 100,
+          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "installments": 2,
+          "price": 250,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "10 aulas",
+          "workloadHours": 70,
+          "schedule": "Durante a semana, 09h–17h",
+          "installments": 2,
+          "price": 255,
+          "paymentType": "cartão"
+        }
+      ],
+      "options": [
+        "Reciclagem de Corte e Escova",
+        "Química ou Escovista (iniciante ou reciclagem)"
+      ]
+    },
+    {
+      "slug": "quimica-avancada",
+      "name": "Química Avançada",
+      "areas": [
+        "cabelo",
+        "quimica"
+      ],
+      "summary": "Aprofundamento em química capilar, em 4 aulas.",
+      "photo": "assets/img/cursos/3993292.jpg",
+      "photoAlt": "Foto ilustrativa de química avançada",
+      "plans": [
+        {
+          "duration": "4 aulas",
+          "workloadHours": 30,
+          "schedule": "09h–17h",
+          "installments": 3,
+          "price": 350,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "4 aulas",
+          "workloadHours": 24,
+          "schedule": "09h–16h",
+          "installments": 3,
+          "price": 434,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ]
+    },
+    {
+      "slug": "especializacao-em-mechas",
+      "name": "Especialização em Mechas",
+      "areas": [
+        "cabelo",
+        "quimica"
+      ],
+      "summary": "Especialização em técnicas de mechas.",
+      "photo": "assets/img/cursos/2291452.jpg",
+      "photoAlt": "Foto ilustrativa de especialização em mechas",
+      "plans": [
+        {
+          "duration": "Turma",
+          "workloadHours": 14,
+          "schedule": "Segunda, 09h–17h",
+          "installments": 3,
+          "price": 260,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        }
+      ]
+    },
+    {
+      "slug": "estrutura-do-corte",
+      "name": "Estrutura do Corte",
+      "areas": [
+        "cabelo"
+      ],
+      "summary": "Linhas de corte trabalhadas em manequim.",
+      "photo": "assets/img/cursos/1453005.jpg",
+      "photoAlt": "Foto ilustrativa de estrutura do corte",
+      "plans": [
+        {
+          "duration": "Turma",
+          "workloadHours": 14,
+          "schedule": "A combinar",
+          "installments": 3,
+          "price": 280,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "VIP",
+          "workloadHours": 14,
+          "schedule": "A combinar",
+          "installments": 3,
+          "price": 334,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ]
+    },
+    {
+      "slug": "penteados",
+      "name": "Penteados",
+      "areas": [
+        "cabelo"
+      ],
+      "summary": "Penteados em 6 aulas.",
+      "photo": "assets/img/cursos/3356151.jpg",
+      "photoAlt": "Foto ilustrativa de penteados",
+      "plans": [
+        {
+          "duration": "6 aulas",
+          "workloadHours": 33,
+          "schedule": "10h–16h30",
+          "installments": 3,
+          "price": 234,
+          "paymentType": "cartão",
+          "mode": "Turma",
+          "promo": "Promoção: 10% de desconto, R$ 631,00 à vista"
+        },
+        {
+          "duration": "VIP",
+          "workloadHours": null,
+          "schedule": "A combinar",
+          "installments": 3,
+          "price": 334,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ]
+    },
+    {
+      "slug": "penteados-avancado",
+      "name": "Penteados Avançado",
+      "areas": [
+        "cabelo"
+      ],
+      "summary": "Penteados em nível avançado, em 6 aulas.",
+      "photo": "assets/img/cursos/3356151.jpg",
+      "photoAlt": "Foto ilustrativa de penteados avançado",
+      "plans": [
+        {
+          "duration": "6 aulas",
+          "workloadHours": 33,
+          "schedule": "10h–16h30",
+          "installments": 3,
+          "price": 234,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "VIP",
+          "workloadHours": null,
+          "schedule": "A combinar",
+          "installments": 3,
+          "price": 334,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ]
+    },
+    {
+      "slug": "curso-de-cachos",
+      "name": "Curso de Cachos",
+      "areas": [
+        "cabelo"
+      ],
+      "summary": "Ondas hollywoodianas, cachos fitados e beach waves.",
+      "photo": "assets/img/cursos/2291452.jpg",
+      "photoAlt": "Foto ilustrativa de curso de cachos",
+      "plans": [
+        {
+          "duration": "1 aula",
+          "workloadHours": 6,
+          "schedule": "A combinar",
+          "installments": 1,
+          "price": 120,
+          "paymentType": "à vista",
+          "mode": "Turma"
+        }
+      ]
+    },
+    {
+      "slug": "mega-hair-ou-trancas-afro",
+      "name": "Mega Hair ou Tranças Afro",
+      "areas": [
+        "cabelo"
+      ],
+      "summary": "Escolha entre mega hair ou tranças afro.",
+      "photo": "assets/img/cursos/14993242.jpg",
+      "photoAlt": "Foto ilustrativa de mega hair ou tranças afro",
+      "plans": [
+        {
+          "duration": "5 aulas",
+          "workloadHours": 25,
+          "schedule": "10h–16h",
+          "installments": 3,
+          "price": 200,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "3 aulas",
+          "workloadHours": 15,
+          "schedule": "10h–16h",
+          "installments": 3,
+          "price": 234,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ]
+    },
+    {
+      "slug": "pacote-mega-hair-e-trancas-afro",
+      "name": "Pacote Mega Hair + Tranças Afro",
+      "areas": [
+        "cabelo"
+      ],
+      "summary": "Os dois cursos num só pacote.",
+      "photo": "assets/img/cursos/14993242.jpg",
+      "photoAlt": "Foto ilustrativa de pacote mega hair + tranças afro",
+      "plans": [
+        {
+          "duration": "10 aulas",
+          "workloadHours": 50,
+          "schedule": "A combinar",
+          "installments": 4,
+          "price": 250,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "6 aulas",
+          "workloadHours": 30,
+          "schedule": "A combinar",
+          "installments": 4,
+          "price": 300,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ]
+    },
+    {
+      "slug": "manicure-e-pedicure",
+      "name": "Manicure e Pedicure",
+      "areas": [
+        "unhas"
+      ],
+      "summary": "Formação em manicure e pedicure, com aulas teóricas e práticas.",
+      "photo": "assets/img/cursos/361754.jpg",
+      "photoAlt": "Foto ilustrativa de manicure e pedicure",
+      "plans": [
+        {
+          "duration": "5 meses",
+          "workloadHours": 180,
+          "schedule": "3x por semana (exceto segunda), 09h–12h ou 13h–16h",
+          "installments": 5,
+          "price": 160,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "3 meses",
+          "workloadHours": 144,
+          "schedule": "Ter. a sex., 09h–12h ou 13h–16h",
+          "installments": 3,
+          "price": 240,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "5 meses",
+          "workloadHours": 120,
+          "schedule": "1x por semana (exceto segunda), 09h–16h",
+          "installments": 5,
+          "price": 143,
+          "paymentType": "mensal"
+        },
+        {
+          "duration": "1 mês",
+          "workloadHours": 96,
+          "schedule": "Ter. a sex., 09h–16h",
+          "installments": 2,
+          "price": 360,
+          "paymentType": "cartão"
+        }
+      ]
+    },
+    {
+      "slug": "reciclagem-manicure-e-pedicure",
+      "name": "Reciclagem Manicure e Pedicure",
+      "areas": [
+        "unhas"
+      ],
+      "summary": "Aperfeiçoamento para quem já atua como manicure e pedicure.",
+      "photo": "assets/img/cursos/10182680.jpg",
+      "photoAlt": "Foto ilustrativa de reciclagem manicure e pedicure",
+      "plans": [
+        {
+          "duration": "2 meses",
+          "workloadHours": 96,
+          "schedule": "Ter. a sex., 09h–12h ou 13h–16h",
+          "installments": 2,
+          "price": 225,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "1 mês",
+          "workloadHours": 48,
+          "schedule": "Ter. a sex., 09h–12h ou 13h–16h",
+          "installments": 2,
+          "price": 200,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "8 aulas",
+          "workloadHours": 48,
+          "schedule": "Durante a semana (exceto segunda), 09h–16h",
+          "installments": 2,
+          "price": 220,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "5 aulas",
+          "workloadHours": 30,
+          "schedule": "Durante a semana (exceto segunda), 09h–16h",
+          "installments": 2,
+          "price": 180,
+          "paymentType": "cartão"
+        },
+        {
+          "duration": "4 aulas",
+          "workloadHours": 24,
+          "schedule": "Durante a semana (exceto segunda), 09h–16h",
+          "installments": 2,
+          "price": 160,
+          "paymentType": "cartão"
+        }
+      ]
+    },
+    {
+      "slug": "alongamento-de-unhas",
+      "name": "Alongamento de Unhas",
+      "areas": [
+        "unhas"
+      ],
+      "summary": "Pacotes de alongamento: fibra de vidro e molde F1, ou gel moldada, gel tips e fibra de vidro.",
+      "photo": "assets/img/cursos/10182680.jpg",
+      "photoAlt": "Foto ilustrativa de alongamento de unhas",
+      "plans": [
+        {
+          "duration": "4 aulas",
+          "workloadHours": 24,
+          "schedule": "09h30–16h30 · Fibra de vidro + Molde F1",
+          "installments": 4,
+          "price": 300,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "8 aulas",
+          "workloadHours": 32,
+          "schedule": "09h30–13h30 · Gel moldada + Gel tips + Fibra de vidro",
+          "installments": 5,
+          "price": 300,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ],
+      "materialFromSchool": true
+    },
+    {
+      "slug": "esmaltacao-em-gel",
+      "name": "Esmaltação em Gel",
+      "areas": [
+        "unhas"
+      ],
+      "summary": "Esmaltação em gel em 1 aula de 7 horas.",
+      "photo": "assets/img/cursos/361754.jpg",
+      "photoAlt": "Foto ilustrativa de esmaltação em gel",
+      "plans": [
+        {
+          "duration": "1 aula",
+          "workloadHours": 7,
+          "schedule": "09h–17h",
+          "installments": 2,
+          "price": 250,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "1 aula",
+          "workloadHours": 7,
+          "schedule": "09h–17h",
+          "installments": 3,
+          "price": 200,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ],
+      "materialFromSchool": true
+    },
+    {
+      "slug": "design-de-sobrancelhas",
+      "name": "Design de Sobrancelhas",
+      "areas": [
+        "olhar"
+      ],
+      "summary": "Design de sobrancelhas, em turma ou VIP.",
+      "photo": "assets/img/cursos/5128259.jpg",
+      "photoAlt": "Foto ilustrativa de design de sobrancelhas",
+      "plans": [
+        {
+          "duration": "Turma",
+          "workloadHours": 12,
+          "schedule": "Durante a semana",
+          "installments": 3,
+          "price": 234,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "VIP",
+          "workloadHours": 6,
+          "schedule": "Durante a semana",
+          "installments": 3,
+          "price": 267,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ],
+      "materialFromSchool": true
+    },
+    {
+      "slug": "microblading",
+      "name": "Microblading",
+      "areas": [
+        "olhar"
+      ],
+      "summary": "Microblading em 2 aulas.",
+      "photo": "assets/img/cursos/8826403.jpg",
+      "photoAlt": "Foto ilustrativa de microblading",
+      "plans": [
+        {
+          "duration": "2 aulas",
+          "workloadHours": 6,
+          "schedule": "A combinar",
+          "installments": 4,
+          "price": 350,
+          "paymentType": "cartão"
+        }
+      ]
+    },
+    {
+      "slug": "alongamento-de-cilios",
+      "name": "Alongamento de Cílios",
+      "areas": [
+        "olhar"
+      ],
+      "summary": "Fio a fio, volume brasileiro, volume híbrido e russo. Não precisa comprar material: você ganha o kit.",
+      "photo": "assets/img/cursos/4721532.jpg",
+      "photoAlt": "Foto ilustrativa de alongamento de cílios",
+      "plans": [
+        {
+          "duration": "2 aulas",
+          "workloadHours": 12,
+          "schedule": "A combinar",
+          "installments": 3,
+          "price": 267,
+          "paymentType": "cartão"
+        }
+      ]
+    },
+    {
+      "slug": "lash-lifting",
+      "name": "Lash Lifting",
+      "areas": [
+        "olhar"
+      ],
+      "summary": "Permanente de cílios.",
+      "photo": "assets/img/cursos/3762663.jpg",
+      "photoAlt": "Foto ilustrativa de lash lifting",
+      "plans": []
+    },
+    {
+      "slug": "maquiagem",
+      "name": "Maquiagem",
+      "areas": [
+        "maquiagem"
+      ],
+      "summary": "Curso de maquiagem, em turma ou VIP.",
+      "photo": "assets/img/cursos/1115128.jpg",
+      "photoAlt": "Foto ilustrativa de maquiagem",
+      "plans": [
+        {
+          "duration": "Turma",
+          "workloadHours": 30,
+          "schedule": "09h30–16h30",
+          "installments": 4,
+          "price": 200,
+          "paymentType": "cartão",
+          "mode": "Turma"
+        },
+        {
+          "duration": "VIP",
+          "workloadHours": 24,
+          "schedule": "09h30–16h30",
+          "installments": 4,
+          "price": 325,
+          "paymentType": "cartão",
+          "mode": "VIP"
+        }
+      ],
+      "materialFromSchool": true
+    },
+    {
+      "slug": "auto-maquiagem",
+      "name": "Auto Maquiagem",
+      "areas": [
+        "maquiagem"
+      ],
+      "summary": "Aprenda a se maquiar.",
+      "photo": "assets/img/cursos/3762663.jpg",
+      "photoAlt": "Foto ilustrativa de auto maquiagem",
+      "plans": []
+    },
+    {
+      "slug": "depilacao-feminina",
+      "name": "Depilação Feminina",
+      "areas": [
+        "depilacao"
+      ],
+      "summary": "Depilação feminina em 4 aulas, às segundas-feiras.",
+      "photo": "assets/img/cursos/5563665.jpg",
+      "photoAlt": "Foto ilustrativa de depilação feminina",
+      "plans": [
+        {
+          "duration": "4 aulas",
+          "workloadHours": 24,
+          "schedule": "Somente às segundas, 09h–16h",
+          "installments": 2,
+          "price": 250,
+          "paymentType": "cartão"
+        }
+      ]
+    }
+  ],
+  "story": {
+    "year": "1965",
+    "title": "Nossa história",
+    "paragraphs": [
+      "Ao longo de mais de meio século, a Escola Teruya consolidou-se como um dos mais renomados cursos de cabeleireiro do Brasil.",
+      "Desde 1965, oferecemos formação e atualização de profissionais na área da beleza, e já preparamos mais de 45 mil especialistas. Todos os cursos contam com diploma ou certificado.",
+      "Em 2015, recebemos o prêmio “Best Continental Academy”, promovido pela Intercoiffure Mondial, a primeira organização internacional de cabeleireiros de alta qualidade, fundada em 1925 e sediada em Paris. Esse reconhecimento foi a coroação de uma trajetória pioneira e bem-sucedida.",
+      "Além de parcerias com ONGs, realizamos um trabalho junto às comunidades carentes, oferecendo tratamentos de beleza gratuitos, como forma de retribuir a confiança que recebemos durante toda a nossa trajetória.",
+      "Hoje a Teruya tem unidades em São Paulo e em Santo André."
+    ],
+    "gallery": [
+      {
+        "image": "assets/img/escola/premio-2015.jpg",
+        "caption": "Entrega do prêmio Best Continental Academy, da Intercoiffure Mondial, em 2015.",
+        "alt": "Entrega do prêmio Best Continental Academy, da Intercoiffure Mondial, em 2015."
+      },
+      {
+        "image": "assets/img/escola/aula-pratica.jpg",
+        "caption": "Aula prática no salão da escola, com alunos atendendo modelos.",
+        "alt": "Aula prática no salão da escola, com alunos atendendo modelos."
+      },
+      {
+        "image": "assets/img/escola/salao-aulas.jpg",
+        "caption": "Salão de aulas práticas da escola.",
+        "alt": "Salão de aulas práticas da escola."
+      }
+    ],
+    "video": {
+      "youtubeId": "8JRL2qGIKdQ",
+      "title": "Há 50 anos formando cabeleireiros",
+      "poster": "assets/img/escola/video-poster.jpg",
+      "alt": "Capa do vídeo Há 50 anos formando cabeleireiros"
+    }
+  },
+  "instagramSection": {
+    "title": "Siga a escola",
+    "lead": "Turmas, trabalhos de alunos e novidades no Instagram.",
+    "items": [
+      {
+        "image": "assets/img/insta/1570807.jpg",
+        "alt": "Barbeiro cortando o cabelo de um cliente com tesoura e pente"
+      },
+      {
+        "image": "assets/img/insta/3738359.jpg",
+        "alt": "Cabeleireira finalizando um penteado em uma cliente"
+      },
+      {
+        "image": "assets/img/insta/361754.jpg",
+        "alt": "Manicure decorando unhas com pincel"
+      },
+      {
+        "image": "assets/img/insta/5128259.jpg",
+        "alt": "Profissional desenhando sobrancelhas de uma cliente"
+      },
+      {
+        "image": "assets/img/insta/1115128.jpg",
+        "alt": "Maquiadora finalizando a maquiagem de uma cliente"
+      },
+      {
+        "image": "assets/img/insta/14993242.jpg",
+        "alt": "Cabelo com tranças afro finalizadas"
+      }
+    ]
+  },
+  "defaultOgImage": "assets/img/og-escola-teruya.jpg"
+}

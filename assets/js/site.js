@@ -1,0 +1,392 @@
+(() => {
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const WA = document.body.dataset.wa || "5511932806262";
+  const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  const norm = (value) =>
+    String(value)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Old prototype hash URLs (#/cursos/...) keep working if someone shares them.
+  if (location.hash.startsWith("#/")) {
+    const brand = document.querySelector(".brand");
+    const brandHref = brand ? brand.getAttribute("href") : "index.html";
+    const root = brandHref.endsWith("index.html") ? brandHref.slice(0, -10) : brandHref;
+    const [path, query = ""] = location.hash.replace(/^#/, "").split("?");
+    const parts = path.split("/").filter(Boolean);
+    let target = null;
+    if (parts[0] === "cursos" && parts[1]) target = `${root}cursos/${parts[1]}/`;
+    else if (parts[0] === "cursos") target = `${root}cursos/${query ? `?${query}` : ""}`;
+    else if (parts[0] === "sobre") target = `${brandHref}#sobre`;
+    else if (parts[0] === "contato") target = `${brandHref}#contato`;
+    else if (!parts[0]) target = brandHref;
+    if (target) location.replace(target);
+  }
+
+  /* ---------- reveal on first sight ---------- */
+  let revealIO = null;
+  let revealPending = new Set();
+  let revealCheck = null;
+  function revealElement(el) {
+    if (!revealPending.delete(el)) return;
+    revealIO && revealIO.unobserve(el);
+    el.classList.add("in");
+    const raw = el.style.getPropertyValue("--d").trim();
+    const d = parseFloat(raw) || 0;
+    const ms = /ms$/.test(raw) ? d : d * 1000;
+    setTimeout(() => {
+      el.removeAttribute("data-reveal");
+      el.classList.remove("in");
+    }, 1800 + ms);
+  }
+  function observeReveals() {
+    const elements = [...document.querySelectorAll("[data-reveal]")];
+    if (!elements.length) return;
+    revealPending = new Set(elements);
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((el) => {
+        el.classList.add("in");
+        el.removeAttribute("data-reveal");
+      });
+      return;
+    }
+    revealIO && revealIO.disconnect();
+    revealIO = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) revealElement(entry.target);
+        }),
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.1 }
+    );
+    elements.forEach((el) => revealIO.observe(el));
+    const check = () => {
+      const vh = innerHeight || document.documentElement.clientHeight;
+      [...revealPending].forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh * 0.94 && r.height > 0) revealElement(el);
+      });
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        check();
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll, { passive: true });
+    revealCheck = check;
+    check();
+  }
+
+  /* ---------- hero slideshow ---------- */
+  let heroIO = null;
+  function bindHero() {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+    const slides = [...hero.querySelectorAll(".slide")];
+    const blade = hero.querySelector(".blade");
+    const pp = hero.querySelector(".pp");
+    const DUR = 6500;
+    let cur = 0;
+    let timer = null;
+
+    const load = (index) => {
+      const img = slides[index].querySelector("img");
+      if (!img.getAttribute("src")) img.src = img.dataset.src;
+    };
+    const play = () => {
+      clearTimeout(timer);
+      timer = null;
+      if (hero.classList.contains("paused") || hero.classList.contains("offscreen")) return;
+      timer = setTimeout(() => show((cur + 1) % slides.length), DUR);
+    };
+    function show(index) {
+      if (index === cur) return;
+      hero.classList.remove("intro");
+      load(index);
+      slides.forEach((slide, i) => {
+        if (i !== cur) slide.classList.remove("on", "prev", "cut", "fade");
+      });
+      slides[cur].classList.remove("on", "cut", "fade");
+      slides[cur].classList.add("prev");
+      const slide = slides[index];
+      slide.classList.remove("tap");
+      void slide.offsetWidth;
+      slide.classList.add("on", RM ? "fade" : "cut");
+      if (!RM) {
+        blade.classList.remove("go", "tap");
+        void blade.offsetWidth;
+        blade.classList.add("go");
+      }
+      cur = index;
+      load((index + 1) % slides.length);
+      play();
+    }
+
+    if (RM) {
+      hero.classList.add("paused");
+      pp.setAttribute("aria-label", "Iniciar a troca de fotos");
+    }
+    load(1);
+    pp.addEventListener("click", () => {
+      const paused = hero.classList.toggle("paused");
+      pp.setAttribute("aria-label", paused ? "Continuar a troca de fotos" : "Pausar a troca de fotos");
+      play();
+    });
+    if ("IntersectionObserver" in window) {
+      heroIO = new IntersectionObserver(([entry]) => {
+        hero.classList.toggle("offscreen", !entry.isIntersecting);
+        play();
+      });
+      heroIO.observe(hero);
+    }
+    play();
+  }
+
+  /* ---------- course names ticker ---------- */
+  let tapeIO = null;
+  function bindTicker() {
+    const ticker = document.querySelector(".ticker");
+    if (!ticker) return;
+    const list = ticker.querySelector("ul");
+    ticker.style.setProperty("--tape", (list.scrollWidth / 48).toFixed(1) + "s");
+    if ("IntersectionObserver" in window) {
+      tapeIO = new IntersectionObserver(([entry]) =>
+        ticker.classList.toggle("offscreen", !entry.isIntersecting)
+      );
+      tapeIO.observe(ticker);
+    }
+    const pp = ticker.querySelector(".pp");
+    pp.addEventListener("click", () => {
+      const paused = ticker.classList.toggle("paused");
+      pp.setAttribute("aria-label", paused ? "Continuar a faixa de cursos" : "Pausar a faixa de cursos");
+    });
+  }
+
+  /* ---------- story gallery ---------- */
+  function bindGallery() {
+    const buttons = [...document.querySelectorAll("[data-g]")];
+    if (!buttons.length) return;
+    const main = document.getElementById("g-main");
+    const cap = document.getElementById("g-cap");
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-current") === "true") return;
+        const src = button.dataset.src;
+        const caption = button.dataset.caption;
+        const alt = button.dataset.alt;
+        buttons.forEach((b) => b.setAttribute("aria-current", String(b === button)));
+        const img = new Image();
+        img.src = src;
+        img.alt = alt;
+        img.decode()
+          .catch(() => {})
+          .then(() => {
+            if (!RM) img.className = "wipe";
+            main.appendChild(img);
+            const settle = () => {
+              [...main.querySelectorAll("img")].filter((x) => x !== img).forEach((x) => x.remove());
+              img.classList.remove("wipe");
+            };
+            if (RM) settle();
+            else img.addEventListener("animationend", settle, { once: true });
+            cap.textContent = caption;
+            cap.classList.remove("swap");
+            void cap.offsetWidth;
+            cap.classList.add("swap");
+          });
+      })
+    );
+  }
+
+  /* ---------- YouTube: load the player only on click ---------- */
+  function bindVideo() {
+    const button = document.querySelector("[data-video]");
+    if (!button) return;
+    button.addEventListener("click", () => {
+      const frame = document.getElementById("video");
+      const id = button.dataset.video;
+      if (location.protocol === "file:") {
+        if (!frame.querySelector(".vnote")) {
+          frame.insertAdjacentHTML(
+            "beforeend",
+            `<div class="vnote" role="status"><b>O YouTube não toca vídeos numa página aberta direto do computador.</b>No site publicado o vídeo toca aqui mesmo. Para assistir agora, <a class="link-arrow" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">assista no YouTube</a>.</div>`
+          );
+        }
+        return;
+      }
+      const title = button.textContent.trim().replace(/^Assista:\s*/, "") || "Vídeo da Escola Teruya";
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${title.replace(/"/g, "&quot;")}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    });
+  }
+
+  /* ---------- contact form: validate, then open WhatsApp ---------- */
+  function bindForm() {
+    const form = document.getElementById("contact-form");
+    if (!form) return;
+    const setInvalid = (id, invalid) =>
+      document.getElementById(id).closest(".field").toggleAttribute("data-invalid", invalid);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nome = form.nome.value.trim();
+      const curso = form.curso.value;
+      const mensagem = form.mensagem.value.trim();
+      setInvalid("f-nome", !nome);
+      setInvalid("f-curso", !curso);
+      if (!nome) {
+        form.nome.focus();
+        return;
+      }
+      if (!curso) {
+        form.curso.focus();
+        return;
+      }
+      const text = `Olá! Meu nome é ${nome}.\nCurso de interesse: ${curso}.${mensagem ? `\n${mensagem}` : ""}`;
+      const url = waLink(text);
+      window.open(url, "_blank", "noopener");
+      document.getElementById("sent-link").href = url;
+      document.getElementById("sent-text").textContent = text;
+      const sent = document.getElementById("sent");
+      sent.classList.remove("show");
+      void sent.offsetWidth;
+      sent.classList.add("show");
+    });
+    ["f-nome", "f-curso"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => el.closest(".field").removeAttribute("data-invalid"));
+      el.addEventListener("change", () => el.closest(".field").removeAttribute("data-invalid"));
+    });
+  }
+
+  /* ---------- catalog: search + area filters ---------- */
+  function bindCatalog() {
+    const results = document.getElementById("results");
+    if (!results) return;
+    const input = document.getElementById("q");
+    const filters = document.getElementById("filters");
+    const chips = [...filters.querySelectorAll(".chip")];
+    const cards = [...results.querySelectorAll(".card")];
+    const empty = document.getElementById("empty");
+    const emptyTitle = document.getElementById("empty-title");
+    const emptyText = document.getElementById("empty-text");
+    const askWa = document.getElementById("ask-wa");
+    const clear = document.getElementById("clear");
+    const validAreas = new Set(chips.map((chip) => chip.dataset.area));
+    const initialArea = new URLSearchParams(location.search).get("area");
+    let area = validAreas.has(initialArea) ? initialArea : "todos";
+
+    const apply = (nextArea, query, animate) => {
+      area = nextArea;
+      const term = norm(query);
+      const base = cards.filter((card) => !term || card.dataset.search.includes(term));
+      const counts = { todos: base.length };
+      chips.forEach((chip) => {
+        if (chip.dataset.area === "todos") return;
+        counts[chip.dataset.area] = base.filter((card) =>
+          card.dataset.areas.split(" ").includes(chip.dataset.area)
+        ).length;
+      });
+      const update = () => {
+        chips.forEach((chip) => {
+          const active = chip.dataset.area === area;
+          chip.setAttribute("aria-pressed", String(active));
+          chip.querySelector(".count").textContent = counts[chip.dataset.area] ?? 0;
+        });
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchesArea =
+            area === "todos" || card.dataset.areas.split(" ").includes(area);
+          const show = base.includes(card) && matchesArea;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        empty.hidden = visible !== 0;
+        if (!visible) {
+          const clean = query.trim();
+          emptyTitle.textContent = `Nenhum curso encontrado${clean ? ` para “${clean}”` : ""}`;
+          emptyText.textContent =
+            "Tente outra palavra ou veja todos os cursos. Se preferir, pergunte direto para a escola.";
+          askWa.href = waLink(
+            clean
+              ? `Olá! Procurei no site um curso de ${clean} e não encontrei. Vocês têm?`
+              : "Olá! Procurei no site um curso e não encontrei. Vocês têm?"
+          );
+        }
+        revealCheck && revealCheck();
+      };
+      if (animate && document.startViewTransition && !RM) {
+        document.documentElement.dataset.vt = "filter";
+        const transition = document.startViewTransition(update);
+        transition.finished
+          .catch(() => {})
+          .finally(() => delete document.documentElement.dataset.vt);
+      } else {
+        update();
+      }
+      const params = new URLSearchParams(location.search);
+      if (area === "todos") params.delete("area");
+      else params.set("area", area);
+      const qs = params.toString();
+      history.replaceState(null, "", location.pathname + (qs ? `?${qs}` : ""));
+    };
+
+    filters.addEventListener("click", (event) => {
+      const chip = event.target.closest(".chip");
+      if (!chip) return;
+      apply(chip.dataset.area, input.value, true);
+    });
+    input.addEventListener("input", () => apply(area, input.value, false));
+    clear.addEventListener("click", () => {
+      input.value = "";
+      apply("todos", "", true);
+      input.focus();
+    });
+    apply(area, input.value, false);
+  }
+
+  /* ---------- card photo travels into the course page ---------- */
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link = event.target.closest("a.card");
+      if (!link || RM) return;
+      const match = link.getAttribute("href").match(/\/cursos\/([^/]+)\/?$/);
+      const photo = link.querySelector(".ph");
+      if (match && photo) photo.style.viewTransitionName = `ph-${match[1]}`;
+    },
+    true
+  );
+
+  /* ---------- about year drift only near the viewport ---------- */
+  let nearIO = null;
+  function bindAbout() {
+    const about = document.querySelector(".about");
+    if (!about || !("IntersectionObserver" in window)) return;
+    nearIO = new IntersectionObserver(
+      ([entry]) => about.classList.toggle("near", entry.isIntersecting),
+      { rootMargin: "200px 0px" }
+    );
+    nearIO.observe(about);
+  }
+
+  bindHero();
+  bindTicker();
+  bindGallery();
+  bindVideo();
+  bindForm();
+  bindCatalog();
+  bindAbout();
+  observeReveals();
+})();
