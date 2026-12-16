@@ -19,9 +19,42 @@
       .trim();
 
   const header = document.querySelector(".site-header");
+  const heroArt = document.querySelector(".hero-art");
   if (header) {
-    const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+    let curScroll = 0;
+    let tgtScroll = 0;
+    let curHeroY = 0;
+    let tgtHeroY = 0;
+    let rafId = 0;
+    const step = () => {
+      rafId = 0;
+      const lerp = RM ? 1 : 0.14;
+      curScroll += (tgtScroll - curScroll) * lerp;
+      curHeroY += (tgtHeroY - curHeroY) * lerp;
+      document.documentElement.style.setProperty("--scroll", curScroll.toFixed(4));
+      if (heroArt && !RM && innerWidth > 760) {
+        heroArt.style.setProperty("--hero-y", `${curHeroY.toFixed(2)}px`);
+      }
+      if (Math.abs(tgtScroll - curScroll) > 0.0004 || Math.abs(tgtHeroY - curHeroY) > 0.08) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        curScroll = tgtScroll;
+        curHeroY = tgtHeroY;
+        document.documentElement.style.setProperty("--scroll", curScroll.toFixed(4));
+        if (heroArt && !RM && innerWidth > 760) {
+          heroArt.style.setProperty("--hero-y", `${curHeroY.toFixed(2)}px`);
+        }
+      }
+    };
+    const onScroll = () => {
+      header.classList.toggle("scrolled", scrollY > 8);
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      tgtScroll = Math.min(1, Math.max(0, scrollY / max));
+      tgtHeroY = Math.min(36, Math.max(0, scrollY * 0.07));
+      if (!rafId) rafId = requestAnimationFrame(step);
+    };
     addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll, { passive: true });
     onScroll();
   }
 
@@ -180,6 +213,31 @@
       });
       heroIO.observe(hero);
     }
+    const seal = hero.querySelector(".school-seal");
+    if (seal && !RM && matchMedia("(pointer: fine)").matches) {
+      let sx = 0, sy = 0, tx = 0, ty = 0, sRaf = 0;
+      const tickSeal = () => {
+        sRaf = 0;
+        sx += (tx - sx) * 0.1;
+        sy += (ty - sy) * 0.1;
+        seal.style.setProperty("--seal-x", `${sx.toFixed(2)}px`);
+        seal.style.setProperty("--seal-y", `${sy.toFixed(2)}px`);
+        if (Math.abs(tx - sx) > 0.05 || Math.abs(ty - sy) > 0.05) {
+          sRaf = requestAnimationFrame(tickSeal);
+        }
+      };
+      hero.addEventListener("pointermove", (ev) => {
+        const rect = hero.getBoundingClientRect();
+        tx = ((ev.clientX - rect.left) / rect.width - 0.5) * 18;
+        ty = ((ev.clientY - rect.top) / rect.height - 0.5) * 14;
+        if (!sRaf) sRaf = requestAnimationFrame(tickSeal);
+      });
+      hero.addEventListener("pointerleave", () => {
+        tx = 0;
+        ty = 0;
+        if (!sRaf) sRaf = requestAnimationFrame(tickSeal);
+      });
+    }
     play();
   }
 
@@ -253,9 +311,16 @@
     if (!form) return;
     const setInvalid = (id, invalid) => {
       const el = document.getElementById(id);
-      el.closest(".field").toggleAttribute("data-invalid", invalid);
-      if (invalid) el.setAttribute("aria-invalid", "true");
-      else el.removeAttribute("aria-invalid");
+      const field = el.closest(".field");
+      if (invalid) {
+        field.removeAttribute("data-invalid");
+        void field.offsetWidth;
+        field.setAttribute("data-invalid", "");
+        el.setAttribute("aria-invalid", "true");
+      } else {
+        field.removeAttribute("data-invalid");
+        el.removeAttribute("aria-invalid");
+      }
     };
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -631,16 +696,101 @@
     }
   }
 
+  /* ---------- proof strip gentle number count-up ---------- */
+  function bindProofCounters() {
+    if (RM || !("IntersectionObserver" in window)) return;
+    const proof = document.querySelector(".proof");
+    if (!proof) return;
+    const items = [...proof.querySelectorAll("b")]
+      .map((el) => {
+        const text = el.textContent;
+        const m = text.match(/^(.*?)(\d+)(.*)$/);
+        if (!m) return null;
+        const target = parseInt(m[2], 10);
+        const start = target > 1000 ? target - 40 : 1;
+        return { el, pre: m[1], target, start, post: m[3] };
+      })
+      .filter(Boolean);
+    if (!items.length) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const dur = 950;
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          for (const item of items) {
+            const val = Math.round(item.start + (item.target - item.start) * ease);
+            item.el.textContent = `${item.pre}${val}${item.post}`;
+          }
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(proof);
+  }
+
+  /* ---------- subtle magnetic pull on primary CTAs ---------- */
+  function bindMagneticButtons() {
+    if (RM || !matchMedia("(pointer: fine)").matches) return;
+    document.querySelectorAll(".course-link, .btn-wa").forEach((btn) => {
+      btn.addEventListener("pointermove", (ev) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((ev.clientX - r.left) / r.width - 0.5) * 7;
+        const dy = ((ev.clientY - r.top) / r.height - 0.5) * 5;
+        btn.style.setProperty("--mx", `${dx.toFixed(2)}px`);
+        btn.style.setProperty("--my", `${dy.toFixed(2)}px`);
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.setProperty("--mx", "0px");
+        btn.style.setProperty("--my", "0px");
+      });
+    });
+  }
+
   /* ---------- about year drift only near the viewport ---------- */
   let nearIO = null;
   function bindAbout() {
     const about = document.querySelector(".about");
     if (!about || !("IntersectionObserver" in window)) return;
+    const supportsViewTimeline =
+      typeof CSS !== "undefined" && CSS.supports && CSS.supports("animation-timeline", "view()");
+    const year = about.querySelector(".year");
+    let active = false;
+    let curY = 0;
+    let tgtY = 0;
+    let yRaf = 0;
+    const stepYear = () => {
+      yRaf = 0;
+      if (!year) return;
+      curY += (tgtY - curY) * 0.12;
+      year.style.setProperty("--year-y", `${curY.toFixed(2)}px`);
+      if (Math.abs(tgtY - curY) > 0.1) yRaf = requestAnimationFrame(stepYear);
+    };
+    const syncYear = () => {
+      if (!active || !year) return;
+      const r = about.getBoundingClientRect();
+      const vh = innerHeight || 1;
+      const progress = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      tgtY = 70 - progress * 160;
+      if (!yRaf) yRaf = requestAnimationFrame(stepYear);
+    };
     nearIO = new IntersectionObserver(
-      ([entry]) => about.classList.toggle("near", entry.isIntersecting),
+      ([entry]) => {
+        active = entry.isIntersecting;
+        about.classList.toggle("near", active);
+        if (active && !RM && !supportsViewTimeline) syncYear();
+      },
       { rootMargin: "200px 0px" }
     );
     nearIO.observe(about);
+    if (!RM && !supportsViewTimeline) {
+      addEventListener("scroll", syncYear, { passive: true });
+    }
   }
 
   document.documentElement.classList.add("anim");
@@ -653,6 +803,8 @@
     }
   };
   safe(bindHero);
+  safe(bindProofCounters);
+  safe(bindMagneticButtons);
   safe(bindGallery);
   safe(bindVideo);
   safe(bindForm);

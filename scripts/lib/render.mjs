@@ -267,7 +267,7 @@ function card(course, index, root, data, featured = false) {
     min !== null
       ? `${course.name} na Escola Teruya (parcelas a partir de R$ ${brl(min)}). Veja os planos:`
       : `${course.name} na Escola Teruya. Veja horários e informações:`;
-  return `<article class="card" style="--d:${(index % 3) * 55}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${featured ? "" : " data-reveal"}>
+  return `<article class="card" style="--d:${(index % 3) * 55}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}" data-reveal>
     <a class="card-main" href="${courseHref}">
       <div class="ph"><img loading="lazy" decoding="async" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"><span class="reel-tag">${e(areaLabel)}${course.materialHighlight ? " · Ganha kit de material" : course.materialFromSchool ? " · Material da escola" : ""}</span></div>
       <div class="body">
@@ -300,9 +300,9 @@ function storiesStrip(data, root) {
     depilacao: "assets/img/cursos/nb-depilacao.jpg",
   };
   return `<nav class="stories" aria-label="Explorar cursos por área">${data.areas
-    .map((area) => {
+    .map((area, i) => {
       const thumb = areaThumbs[area.id] || "assets/img/insta/nb-cabeleireiro.jpg";
-      return `<a class="story-ring" href="${root}cursos/index.html?area=${e(area.id)}#filters"><span class="ring"><img loading="lazy" decoding="async" src="${root}${thumb}" alt="Cursos de ${e(area.label)}" aria-hidden="true"></span><span>${e(area.label)}</span></a>`;
+      return `<a class="story-ring" data-reveal style="--d:${i * 45}ms" href="${root}cursos/index.html?area=${e(area.id)}#filters"><span class="ring"><img loading="lazy" decoding="async" src="${root}${thumb}" alt="Cursos de ${e(area.label)}" aria-hidden="true"></span><span>${e(area.label)}</span></a>`;
     })
     .join("")}<a class="all-areas link-arrow" href="${root}cursos/index.html">Ver todos${arrow}</a></nav>`;
 }
@@ -329,16 +329,20 @@ function hero(data, root) {
             <path id="seal-top" d="M17 60a43 43 0 0 1 86 0"/>
             <path id="seal-bottom" d="M9 60a51 51 0 0 0 102 0"/>
           </defs>
-          <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" color="var(--navy)" stroke-width=".8"/>
-          <text><textPath href="#seal-top" startOffset="50%">ESCOLA TERUYA</textPath></text>
-          <text><textPath href="#seal-bottom" startOffset="50%">DESDE ${s.foundingYear}</textPath></text>
-          <path d="m13 57 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" id="seal-star"/>
-          <use href="#seal-star" x="94"/>
-          <g transform="rotate(36 60 60)">
-            <circle cx="49" cy="78" r="6.7" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
-            <circle cx="71" cy="78" r="6.7" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
-            <path d="M52 72 73 32Q74 41 63 61L54 74ZM68 72 47 32Q46 41 57 61L66 74ZM75 83q5 8 12 4l-1-2q-5 2-9-4"/>
-            <circle cx="60" cy="59" r="1.3" fill="var(--peach)"/>
+          <g class="seal-ring">
+            <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" color="var(--navy)" stroke-width=".8"/>
+            <text><textPath href="#seal-top" startOffset="50%">ESCOLA TERUYA</textPath></text>
+            <text><textPath href="#seal-bottom" startOffset="50%">DESDE ${s.foundingYear}</textPath></text>
+            <path d="m13 57 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" id="seal-star"/>
+            <use href="#seal-star" x="94"/>
+          </g>
+          <g class="seal-scissors">
+            <g transform="rotate(36 60 60)">
+              <circle cx="49" cy="78" r="6.7" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
+              <circle cx="71" cy="78" r="6.7" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
+              <path d="M52 72 73 32Q74 41 63 61L54 74ZM68 72 47 32Q46 41 57 61L66 74ZM75 83q5 8 12 4l-1-2q-5 2-9-4"/>
+              <circle cx="60" cy="59" r="1.3" fill="var(--peach)"/>
+            </g>
           </g>
         </g>
       </svg>
@@ -348,7 +352,7 @@ function hero(data, root) {
       </div>
     </div>
     <div class="wrap">
-      <h1>${h.headlineLines.map(line => `<span>${e(line)}</span>`).join(" ")}</h1>
+      <h1>${h.headlineLines.map((line, i) => `<span class="hl-line" style="--i:${i}"><span>${e(line)}</span></span>`).join(" ")}</h1>
       <p>${e(h.lead)}</p>
       <a class="btn course-link" href="${root}cursos/index.html">Ver os ${data.courses.length} cursos e valores${arrow}</a>
       <a class="location" href="#contato">${icon("pin")}Centro de SP · Perto do metrô República</a>
@@ -385,7 +389,7 @@ function about(data, root) {
         </div>
       </div>
       <div class="coverage">
-        <section id="premio" aria-labelledby="award-title">
+        <section id="premio" aria-labelledby="award-title" data-reveal style="--d:.05s">
           <h3 id="award-title">Prêmio internacional</h3>
           <p>Em ${award.year}, a ${e(award.organization)} concedeu à Escola Teruya o prêmio <strong>${e(award.name)}</strong>.</p>
           <figure>
@@ -397,7 +401,7 @@ function about(data, root) {
             <a class="link-arrow" href="${e(award.source)}" target="_blank" rel="noopener">Fonte da escola${arrow}</a>
           </div>
         </section>
-        <section class="video" id="reportagem" aria-labelledby="news-title">
+        <section class="video" id="reportagem" aria-labelledby="news-title" data-reveal style="--d:.14s">
           <h3 id="news-title">A Teruya no ${e(video.publisher)}</h3>
           <p>${e(video.description)}</p>
           <div class="frame" id="video">
@@ -482,12 +486,12 @@ function insta(data, root) {
   const instaData = data.instagramSection;
   return `<section class="block insta">
     <div class="wrap">
-      <div>
+      <div data-reveal>
         <h2>${e(instaData.title)}</h2>
         <a class="link-arrow" href="${e(s.instagram.url)}" target="_blank" rel="noopener">${icon("ig")}${e(s.instagram.handle)}</a>
       </div>
-      <div class="row">${instaData.items.map(item => `
-        <a class="tile" href="${e(item.url)}" target="_blank" rel="noopener">
+      <div class="row">${instaData.items.map((item, i) => `
+        <a class="tile" data-reveal style="--d:${i * 110}ms" href="${e(item.url)}" target="_blank" rel="noopener">
           <img loading="lazy" src="${root}${e(item.image)}" alt="${e(item.alt)}">
           <b>${e(item.caption)}</b><small>${e(item.author)}</small>
         </a>`).join("")}</div>
@@ -567,8 +571,8 @@ function renderHome(data, ctx) {
   const root = "";
   const body = `${hero(data, root)}
   <nav class="proof" aria-label="História e reconhecimento da Teruya">
-    <div class="wrap">${data.proof.map(([highlight, label, target]) =>
-      `<a href="#${e(target)}"><b>${e(highlight)}</b><span>${e(label)}${target === "sobre" ? "" : arrow}</span></a>`
+    <div class="wrap">${data.proof.map(([highlight, label, target], i) =>
+      `<a href="#${e(target)}" data-reveal style="--d:${i * 65}ms"><b>${e(highlight)}</b><span>${e(label)}${target === "sobre" ? "" : arrow}</span></a>`
     ).join("")}</div>
   </nav>
   <section class="block" id="cursos">
