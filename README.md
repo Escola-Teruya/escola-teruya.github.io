@@ -2,7 +2,7 @@
 
 Site estático do site da Escola Teruya, Unidade Centro (Av. Rio Branco, 99 — Campos Elíseos, São Paulo). Feito para o GitHub Pages, sem Wix, sem backend e sem cookies/analytics.
 
-- **Endereço oficial:** `https://escolateruya.github.io` (ou `https://escolateruya.github.io/escola-teruya` se o repositório se chamar `escola-teruya`).
+- **Endereço oficial:** `https://escola-teruya.github.io` (ou `https://escola-teruya.github.io/escola-teruya` se o repositório se chamar `escola-teruya`).
 - **Publicação proibida no perfil pessoal:** o site nunca deve ser publicado em `rafaelt0.github.io`. O build e o workflow do GitHub Actions bloqueiam isso.
 - **Fonte única de dados:** `data/site.json`.
 - **Site gerado:** `dist/` (criado pelo build, não versionado).
@@ -20,7 +20,7 @@ O comando gera `dist/` e serve em `http://localhost:47820/`. Para abrir no celul
 Outros comandos:
 
 ```bash
-npm run build   # gera dist/ com SITE_URL=https://escolateruya.github.io
+npm run build   # gera dist/ com SITE_URL=https://escola-teruya.github.io
 npm test            # build + testes de estrutura, HTML, links, imagens, SEO e trava de domínio
 npm run test:conteudo  # conferência histórica do folheto inicial (25 cursos e preços de 2026)
 ```
@@ -28,7 +28,7 @@ npm run test:conteudo  # conferência histórica do folheto inicial (25 cursos e
 Para testar um subcaminho de projeto:
 
 ```bash
-SITE_URL="https://escolateruya.github.io/escola-teruya" npm run build
+SITE_URL="https://escola-teruya.github.io/escola-teruya" npm run build
 ```
 
 ## Como atualizar o site
@@ -90,15 +90,15 @@ A seção “A Teruya no Instagram” usa publicações reais com crédito e lin
 
 ## Publicação no GitHub Pages
 
-O deploy é feito por GitHub Actions (`.github/workflows/deploy.yml`) e só roda na organização **`escolateruya`**.
+O deploy é feito por GitHub Actions (`.github/workflows/deploy.yml`) e só roda na organização **`Escola-Teruya`**.
 
-1. Crie a organização gratuita `escolateruya` em <https://github.com/account/organizations/new?plan=free>.
-2. Crie o repositório `escolateruya/escola-teruya` (ou `escolateruya.github.io` para o endereço na raiz).
+1. Crie a organização gratuita `Escola-Teruya` em <https://github.com/account/organizations/new?plan=free>.
+2. Crie o repositório `Escola-Teruya/escola-teruya.github.io` (ou `Escola-Teruya/escola-teruya` para subcaminho).
 3. Envie o código para a branch `main`.
 4. Em **Settings → Pages**, escolha **GitHub Actions** como fonte.
-5. Faça push na `main` ou rode o workflow manualmente. O `SITE_URL` é calculado pelo nome do repositório: `https://escolateruya.github.io` para o repositório `escolateruya.github.io` e `https://escolateruya.github.io/<repositório>` nos demais casos, então funciona tanto na raiz quanto em subcaminho.
+5. Faça push na `main` ou rode o workflow manualmente. O `SITE_URL` é calculado pelo nome do repositório: `https://escola-teruya.github.io` para o repositório `escola-teruya.github.io` e `https://escola-teruya.github.io/<repositório>` nos demais casos, então funciona tanto na raiz quanto em subcaminho.
 
-O workflow executa os testes antes do build final e recusa qualquer repositório cujo dono não seja `escolateruya`.
+O workflow executa os testes antes do build final e recusa qualquer repositório cujo dono não seja `Escola-Teruya`.
 
 ## Estrutura
 

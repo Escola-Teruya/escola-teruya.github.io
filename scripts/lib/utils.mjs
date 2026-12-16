@@ -78,7 +78,7 @@ export function absoluteBase(siteUrl) {
   }
   if (/rafaelt0/i.test(trimmed)) {
     throw new Error(
-      "SITE_URL não pode conter o usuário pessoal rafaelt0; use a organização escolateruya."
+      "SITE_URL não pode conter o usuário pessoal rafaelt0; use a organização Escola-Teruya."
     );
   }
   return trimmed;

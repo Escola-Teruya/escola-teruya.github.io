@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-const ROOT_URL = "https://escolateruya.github.io";
+const ROOT_URL = "https://escola-teruya.github.io";
 const dist = path.resolve("dist");
 const data = JSON.parse(fs.readFileSync("data/site.json", "utf8"));
 const firstSlug = data.courses[0].slug;
@@ -44,7 +44,7 @@ test("build gera todas as páginas e arquivos de publicação", () => {
   const sitemap = read("sitemap.xml");
   assert.equal((sitemap.match(/<loc>/g) || []).length, data.courses.length + 2);
   assert.ok(sitemap.includes(`${ROOT_URL}/cursos/${firstSlug}/`));
-  assert.match(read("robots.txt"), /Sitemap: https:\/\/escolateruya\.github\.io\/sitemap\.xml/);
+  assert.match(read("robots.txt"), /Sitemap: https:\/\/escola-teruya\.github\.io\/sitemap\.xml/);
 });
 
 test("home tem a ordem das seções, marca, contato e formulário completos", () => {
@@ -291,11 +291,11 @@ test("site não contém proibições, rastreadores, protótipo ou conteúdo fora
   assert.ok(js.includes("/(?:^|\\/)cursos\\/([^/]+)\\/(?:index\\.html)?$/"));
 });
 
-test("build rejeita hosts fora de escolateruya.github.io e aceita subcaminho", () => {
+test("build rejeita hosts fora de escola-teruya.github.io e aceita subcaminho", () => {
   for (const url of [
     "https://rafaelt0.github.io/escola-teruya",
     "https://example.org/escola-teruya",
-    "https://escolateruya.example.org",
+    "https://escola-teruya.example.org",
     "http://localhost:8080",
   ]) {
     const bad = spawnSync(process.execPath, ["scripts/build.mjs"], {
@@ -305,7 +305,7 @@ test("build rejeita hosts fora de escolateruya.github.io e aceita subcaminho", (
     assert.notEqual(bad.status, 0, `deveria rejeitar ${url}`);
   }
 
-  const subpath = "https://escolateruya.github.io/escola-teruya";
+  const subpath = "https://escola-teruya.github.io/escola-teruya";
   try {
     execFileSync(process.execPath, ["scripts/build.mjs"], {
       env: { ...process.env, SITE_URL: subpath },

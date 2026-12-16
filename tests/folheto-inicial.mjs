@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT_URL = "https://escolateruya.github.io";
+const ROOT_URL = "https://escola-teruya.github.io";
 execFileSync(process.execPath, ["scripts/build.mjs"], {
   env: { ...process.env, SITE_URL: ROOT_URL },
   stdio: "pipe",

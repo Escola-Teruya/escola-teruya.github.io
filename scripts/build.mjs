@@ -7,7 +7,7 @@ import { absoluteBase, basePathOf } from "./lib/utils.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
-const siteUrl = process.env.SITE_URL || "https://escolateruya.github.io";
+const siteUrl = process.env.SITE_URL || "https://escola-teruya.github.io";
 
 const baseAbs = absoluteBase(siteUrl);
 const basePath = basePathOf(siteUrl);
@@ -17,9 +17,9 @@ const data = JSON.parse(fs.readFileSync(path.join(root, "data/site.json"), "utf8
 validateSiteData(data, root);
 
 const host = new URL(baseAbs).hostname;
-if (host !== "escolateruya.github.io") {
+if (host !== "escola-teruya.github.io") {
   throw new Error(
-    `SITE_URL deve apontar para a organização escolateruya (recebido: ${baseAbs}).`
+    `SITE_URL deve apontar para a organização Escola-Teruya (recebido: ${baseAbs}).`
   );
 }
 

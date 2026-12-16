@@ -16,10 +16,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Confirmar organização escolateruya
+      - name: Confirmar organização Escola-Teruya
         run: |
-          if [ "${GITHUB_REPOSITORY_OWNER}" != "escolateruya" ]; then
-            echo "Publicação bloqueada: o site só pode ser publicado na organização escolateruya (dono atual: ${GITHUB_REPOSITORY_OWNER})." >&2
+          if [ "${GITHUB_REPOSITORY_OWNER,,}" != "escola-teruya" ]; then
+            echo "Publicação bloqueada: o site só pode ser publicado na organização Escola-Teruya (dono atual: ${GITHUB_REPOSITORY_OWNER})." >&2
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -31,10 +31,10 @@ jobs:
       - name: Definir SITE_URL
         run: |
           repo="${GITHUB_REPOSITORY#*/}"
-          if [ "$repo" = "escolateruya.github.io" ]; then
-            echo "SITE_URL=https://escolateruya.github.io" >> "$GITHUB_ENV"
+          if [ "${repo,,}" = "escola-teruya.github.io" ]; then
+            echo "SITE_URL=https://escola-teruya.github.io" >> "$GITHUB_ENV"
           else
-            echo "SITE_URL=https://escolateruya.github.io/$repo" >> "$GITHUB_ENV"
+            echo "SITE_URL=https://escola-teruya.github.io/$repo" >> "$GITHUB_ENV"
           fi
       - name: Build
         run: npm run build
