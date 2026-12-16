@@ -163,7 +163,7 @@ export function validateSiteData(data, root = process.cwd()) {
   }
 
   const forbiddenNames = data.courses.filter((c) =>
-    /alongamento afro|micropigmenta|aperfeiçoamento manicure/i.test(c.name)
+    /alongamento afro|micropigmenta|aperfeiçoamento manicure|microblading|auto[- ]?maquiagem/i.test(c.name)
   );
   if (forbiddenNames.length) {
     fail(`curso fora do escopo presente: ${forbiddenNames.map((c) => c.name).join(", ")}`);

@@ -16,6 +16,9 @@ test("cursos fora do escopo do site não podem ser adicionados", () => {
   assert.doesNotMatch(names, /alongamento afro/);
   assert.doesNotMatch(names, /micropigmenta/);
   assert.doesNotMatch(names, /aperfeiçoamento manicure/);
+  assert.doesNotMatch(names, /microblading/);
+  assert.doesNotMatch(names, /auto[- ]?maquiagem/);
+  assert.ok(!data.school.hours.some((h) => /s[aá]bado/i.test(h.days)));
 });
 
 test("todas as imagens de produção são locais e existem no repositório", () => {

@@ -74,12 +74,6 @@ function organizationLd(data, baseAbs) {
         opens: "09:00",
         closes: "17:00",
       },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday"],
-        opens: "09:00",
-        closes: "13:00",
-      },
     ],
   };
 }
@@ -94,6 +88,10 @@ function breadcrumbLd(items) {
       item: item.url,
     })),
   };
+}
+
+function hoursSummary(s) {
+  return s.hours.map((h) => `${h.days}, ${h.time}`).join(" · ");
 }
 
 function layout({
@@ -141,7 +139,7 @@ ${canonical ? `<meta property="og:url" content="${e(canonical)}">` : ""}
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${css}">
 <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");window.__siteFailed=false;window.__siteFail=function(){if(window.__siteFailed)return;window.__siteFailed=true;document.documentElement.classList.remove("js","anim");document.documentElement.classList.add("no-js")};window.__siteBoot=setTimeout(window.__siteFail,4000)</script>
 ${graph ? jsonLdScript(graph) : ""}
@@ -149,6 +147,11 @@ ${graph ? jsonLdScript(graph) : ""}
 <body data-page="${e(page)}" data-wa="${e(data.school.whatsapp)}">
 <a class="skip" href="#main">Pular para o conteúdo</a>
 ${SPRITE}
+<div class="hours-bar">
+  <div class="wrap">
+    <a class="hours-pill" href="${e(homeHref)}#contato">${icon("clock")}<span><b>Funcionamento:</b> <span class="num">${e(hoursSummary(data.school))}</span>${data.school.hoursNote ? ` <strong class="hours-closed">${e(data.school.hoursNote)}</strong>` : ""}</span><span class="hours-loc"> · ${e(data.school.address.line1)}</span></a>
+  </div>
+</div>
 <header class="site-header" id="top">
   <div class="wrap">
     <a class="brand" href="${e(homeHref)}" aria-label="${e(data.school.name)}, página inicial">
@@ -169,6 +172,7 @@ ${body}
 
 ${footer(data, root, homeHref)}
 ${actionbar(data)}
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="${js}" defer onerror="window.__siteFail&&window.__siteFail()"></script>
 </body>
 </html>
@@ -183,6 +187,7 @@ function footer(data, root, homeHref) {
       <div>
         <a class="logo" href="${e(homeHref)}" aria-label="${e(s.name)}, página inicial"><img loading="lazy" src="${root}assets/teruya-logo.png" alt="${e(s.name)} — ${e(s.tagline)}" width="417" height="38"></a>
         <p style="margin:16px 0 0;max-width:34ch">${e(s.address.line1)}, ${e(s.address.line2)}. ${e(s.address.reference)}.</p>
+        <p class="footer-hours num">${icon("clock")}<span><b>Funcionamento:</b> ${e(hoursSummary(s))}${s.hoursNote ? ` <strong class="hours-closed">${e(s.hoursNote)}</strong>` : ""}</span></p>
       </div>
       <nav aria-label="Rodapé">
         <a href="${root}cursos/index.html">Cursos</a>
@@ -207,7 +212,7 @@ function footer(data, root, homeHref) {
 function actionbar(data) {
   const s = data.school;
   return `<div class="actionbar">
-  <a class="btn btn-outline" href="${e(s.phones[0].href)}" aria-label="Ligar para a escola">${icon("phone")}</a>
+  <a class="btn btn-outline" href="${e(s.phones[0].href)}" aria-label="Ligar para a escola">${icon("phone")}<span>Ligar</span></a>
   <a class="btn btn-wa" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", s.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}Falar no WhatsApp</a>
 </div>`;
 }
@@ -216,21 +221,53 @@ function card(course, index, root, data, reveal = true) {
   const areas = areaMap(data);
   const min = minInstallment(course);
   const count = course.plans.length;
+  const areaLabel = areas[course.areas[0]]?.label ?? course.areas[0];
   const meta = `${course.areas.map((a) => areas[a]?.label ?? a).join(" · ")}${
     count ? ` · ${count} ${count > 1 ? "planos" : "plano"}` : ""
-  }`;
-  return `<a class="card" href="${root}cursos/${course.slug}/index.html" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${reveal ? " data-reveal" : ""}>
-    <div class="ph"><img loading="lazy" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"></div>
-    <div class="body">
-      <h3>${e(course.name)}</h3>
-      <div class="meta">${e(meta)}</div>
-      <div class="price">${
-        min !== null
-          ? `<span>Parcelas a partir de <b class="num">R$ ${brl(min)}</b></span>`
-          : "<span>Consulte valores</span>"
-      }<span class="go">Ver curso${arrow}</span></div>
+  }${course.materialFromSchool ? " · Material da escola" : ""}`;
+  const courseHref = `${root}cursos/${course.slug}/index.html`;
+  const courseWa = waLink(planMessage(course), data.school.whatsapp);
+  const shareText =
+    min !== null
+      ? `${course.name} na Escola Teruya (parcelas a partir de R$ ${brl(min)}). Veja os planos:`
+      : `${course.name} na Escola Teruya. Veja horários e informações:`;
+  return `<article class="card" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${reveal ? " data-reveal" : ""}>
+    <a class="card-main" href="${courseHref}">
+      <div class="ph"><img loading="lazy" decoding="async" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"><span class="reel-tag">${e(areaLabel)}${course.materialFromSchool ? " · Material incluso" : ""}</span></div>
+      <div class="body">
+        <h3>${e(course.name)}</h3>
+        <p class="card-summary">${e(course.summary)}</p>
+        <div class="meta">${e(meta)}</div>
+        <div class="price">${
+          min !== null
+            ? `<span>Parcelas a partir de <b class="num">R$ ${brl(min)}</b></span>`
+            : "<span>Consulte valores</span>"
+        }<span class="go">Ver curso${arrow}</span></div>
+      </div>
+    </a>
+    <div class="reel-rail" aria-label="Ações rápidas para ${e(course.name)}">
+      <a class="rail-btn rail-wa" href="${e(courseWa)}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre ${e(course.name)}">${icon("wa")}<span>WhatsApp</span></a>
+      <button class="rail-btn rail-share" type="button" data-share-title="${e(course.name)}" data-share-text="${e(shareText)}" data-share-url="${courseHref}" aria-label="Compartilhar ${e(course.name)}">${icon("share")}<span>Enviar</span></button>
     </div>
-  </a>`;
+  </article>`;
+}
+
+function storiesStrip(data, root) {
+  const areaThumbs = {
+    cabelo: "assets/img/insta/nb-cabeleireiro.jpg",
+    barbearia: "assets/img/insta/nb-barbeiro.jpg",
+    quimica: "assets/img/cursos/nb-quimica.jpg",
+    unhas: "assets/img/insta/nb-manicure.jpg",
+    olhar: "assets/img/insta/nb-sobrancelhas.jpg",
+    maquiagem: "assets/img/insta/nb-maquiagem.jpg",
+    depilacao: "assets/img/cursos/nb-depilacao.jpg",
+  };
+  return `<nav class="stories" aria-label="Explorar cursos por área">${data.areas
+    .map((area) => {
+      const thumb = areaThumbs[area.id] || "assets/img/insta/nb-cabeleireiro.jpg";
+      return `<a class="story-ring" href="${root}cursos/index.html?area=${e(area.id)}"><span class="ring"><img loading="lazy" decoding="async" src="${root}${thumb}" alt="Cursos de ${e(area.label)}"></span><span>${e(area.label)}</span></a>`;
+    })
+    .join("")}</nav>`;
 }
 
 function hero(data, root) {
@@ -242,8 +279,8 @@ function hero(data, root) {
         (slide, i) =>
           `<figure class="slide${i === 0 ? " on" : ""}"><img ${
             i === 0 ? "src" : "data-src"
-          }="${root}${e(slide.image)}" alt="${e(slide.alt)}" style="object-position:${e(slide.position)}"${
-            i === 0 ? "" : " loading=\"lazy\""
+          }="${root}${e(slide.image)}" alt="${e(slide.alt)}" style="object-position:${e(slide.position)}" decoding="async"${
+            i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'
           }></figure>`
       )
       .join("")}<div class="blade" aria-hidden="true"></div></div>
@@ -352,17 +389,17 @@ function contact(data, root) {
                 })
                 .join("")}</select>
               <div class="err" id="e-curso" role="alert">Escolha um curso ou “Ainda não sei”.</div></div>
-            <div class="field"><label for="f-msg">Mensagem <small>(opcional)</small></label><textarea id="f-msg" name="mensagem" placeholder="Ex.: quero estudar à noite… tem turma aos sábados?"></textarea></div>
+            <div class="field"><label for="f-msg">Mensagem <small>(opcional)</small></label><textarea id="f-msg" name="mensagem" placeholder="Ex.: quero saber quando começa a próxima turma…"></textarea></div>
             <button class="btn btn-wa" type="submit">${icon("wa")}Enviar pelo WhatsApp</button>
             <div class="sent" id="sent" role="status" aria-live="polite"><b>Pronto! Abrimos o WhatsApp com a sua mensagem.</b>Se ele não abriu, <a id="sent-link" target="_blank" rel="noopener" href="${e(genericWa)}">toque aqui para abrir</a>.<pre id="sent-text"></pre></div>
           </form>
         </div>
         <div class="info" data-reveal style="--d:.12s">
           <dl>
-            <div><dt>${icon("pin")}Endereço</dt><dd>${e(s.address.line1)}<br>${e(s.address.line2)}<br><span style="color:var(--muted)">${e(s.address.reference)}</span><br><a class="link-arrow" href="${e(s.mapsUrl)}" target="_blank" rel="noopener">Como chegar${arrow}</a></dd></div>
-            <div><dt>${icon("clock")}Horário</dt><dd class="hours num">${s.hours
+            <div class="hours-box"><dt>${icon("clock")}Horário de funcionamento</dt><dd class="hours num">${s.hours
               .map((h) => `<span>${e(h.days)}</span><span>${e(h.time)}</span>`)
-              .join("")}</dd></div>
+              .join("")}</dd>${s.hoursNote ? `<p class="hours-closed-note">${e(s.hoursNote)}</p>` : ""}</div>
+            <div><dt>${icon("pin")}Endereço</dt><dd>${e(s.address.line1)}<br>${e(s.address.line2)}<br><span style="color:var(--muted)">${e(s.address.reference)}</span><br><a class="link-arrow" href="${e(s.mapsUrl)}" target="_blank" rel="noopener">Como chegar${arrow}</a></dd></div>
             <div><dt>${icon("phone")}Telefones</dt><dd class="num">${s.phones
               .map((p) => `<a href="${e(p.href)}">${e(p.label)}</a>`)
               .join(" · ")}<br>WhatsApp <a href="${e(genericWa)}" target="_blank" rel="noopener">${e(s.whatsappDisplay)}</a></dd></div>
@@ -404,10 +441,17 @@ function renderHome(data, ctx) {
         <div><h2 data-split data-reveal>${split("Nossos cursos")}</h2><p class="lead" data-reveal style="--d:.15s">Do primeiro corte à especialização. Veja planos, horários e valores de cada curso.</p></div>
         <a class="link-arrow" href="${root}cursos/index.html">Ver todos os ${data.courses.length} cursos${arrow}</a>
       </div>
-      <div class="grid">${data.featuredSlugs
+      ${storiesStrip(data, root)}
+      <div class="grid deck" data-reel-deck>${data.featuredSlugs
         .map((slug, i) => card(data.courses.find((c) => c.slug === slug), i, root, data))
         .join("")}</div>
-      <div class="more"><a class="btn btn-outline" href="${root}cursos/index.html">Ver todos os cursos</a></div>
+      <div class="deck-hint" aria-hidden="true"><div class="deck-dots">${data.featuredSlugs
+        .map((_, i) => `<span${i === 0 ? ' class="on"' : ""}></span>`)
+        .join("")}</div><span>Deslize para ver mais cursos</span></div>
+      <div class="more">
+        <a class="btn btn-outline" href="${root}cursos/index.html">Ver todos os ${data.courses.length} cursos</a>
+        <a class="btn btn-reels-launch" href="${root}cursos/index.html?view=reels">${icon("reels")}Explorar no Modo Reels</a>
+      </div>
     </div>
   </section>
   ${ticker(data, root)}
@@ -465,6 +509,14 @@ function renderCatalog(data, ctx) {
       <p class="lead" style="margin-bottom:36px;--d:.12s" data-reveal>${data.courses.length} cursos de cabelo, barbearia, química, unhas, sobrancelhas, cílios, maquiagem e depilação. Toque num curso para ver planos, horários e valores.</p>
       <label class="search"><span class="sr">Buscar curso</span>${icon("search")}<input id="q" type="search" placeholder="Buscar curso (ex.: barba, unhas, química)" aria-label="Buscar curso"></label>
       <div id="filters" class="filters" role="group" aria-label="Filtrar por área">${chips}</div>
+      <div class="view-bar" role="group" aria-label="Modo de visualização">
+        <button class="view-btn" type="button" data-view="grid" aria-pressed="true">${icon("grid")}Lista</button>
+        <button class="view-btn" type="button" data-view="reels" aria-pressed="false">${icon("reels")}Modo Reels</button>
+      </div>
+      <div class="reels-hud" id="reels-hud" hidden>
+        <button class="reels-exit" type="button" id="reels-exit">← Voltar à lista</button>
+        <span class="reels-pos num" id="reels-pos">1 / ${data.courses.length}</span>
+      </div>
       <div class="grid" id="results">${data.courses
         .map((c, i) => card(c, i, root, data))
         .join("")}</div>
@@ -573,6 +625,7 @@ function renderCourse(data, course, ctx) {
         .join("")}</div></div>`
     : "";
 
+  const min = minInstallment(course);
   const body = `<section class="course-hero">
     <div class="wrap">
       <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/index.html">Cursos</a> / <a href="${root}cursos/index.html?area=${e(area)}">${e(areaLabel)}</a></div>
@@ -580,7 +633,11 @@ function renderCourse(data, course, ctx) {
         <div>
           <h1 data-split>${split(course.name)}</h1>
           <p class="summary">${e(course.summary)}</p>
-          <div class="tags">${course.areas
+          <div class="tags">${
+            min !== null
+              ? `<span class="tag tag-price num">Parcelas a partir de R$ ${brl(min)}</span>`
+              : ""
+          }${course.areas
             .map((a) => `<span class="tag">${e(areas[a]?.label ?? a)}</span>`)
             .join("")}${
             course.plans.length
@@ -591,14 +648,15 @@ function renderCourse(data, course, ctx) {
           }</div>
           <div class="ctas">
             <a class="btn btn-wa" href="${e(courseWa)}" target="_blank" rel="noopener">${icon("wa")}Quero esse curso</a>
-            <a class="btn btn-outline" href="${e(data.school.phones[0].href)}">${icon("phone")}${e(data.school.phones[0].label)}</a>
+            <a class="btn btn-outline" href="#planos">Ver planos e valores</a>
+            <button class="btn btn-outline btn-share" type="button" data-share-title="${e(course.name)} · Escola Teruya" data-share-text="${e(min !== null ? `${course.name} na Escola Teruya (parcelas a partir de R$ ${brl(min)}). Veja os planos:` : `${course.name} na Escola Teruya. Veja horários e valores:`)}" data-share-url="" aria-label="Compartilhar este curso">${icon("share")}Enviar</button>
           </div>
         </div>
-        <div class="ph" style="view-transition-name:ph-${e(course.slug)}"><img src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"></div>
+        <div class="ph" style="view-transition-name:ph-${e(course.slug)}"><img src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}" fetchpriority="high" decoding="async"></div>
       </div>
     </div>
   </section>
-  <section class="block" style="padding-top:80px">
+  <section class="block" id="planos" style="padding-top:64px">
     <div class="wrap">
       <h2 style="margin-bottom:28px" data-split data-reveal>${split("Planos e valores")}</h2>
       ${optionsSection}

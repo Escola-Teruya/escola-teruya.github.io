@@ -1,4 +1,4 @@
-// Conferência histórica do folheto inicial (25 cursos e preços de 2026).
+// Conferência histórica do folheto inicial (23 cursos e preços de 2026).
 // Rode com `npm run test:conteudo`; não faz parte do deploy automático para
 // que o mantenedor possa atualizar preços/cursos apenas em data/site.json.
 import assert from "node:assert/strict";
@@ -29,8 +29,8 @@ const check = (name, fn) => {
   }
 };
 
-check("25 cursos oficiais do folheto, sem duplicatas", () => {
-  assert.equal(data.courses.length, 25);
+check("23 cursos oficiais do folheto, sem duplicatas", () => {
+  assert.equal(data.courses.length, 23);
   const expectedSlugs = [
     "cabeleireiro-feminino",
     "cabeleireiro-feminino-e-barbeiro",
@@ -51,11 +51,9 @@ check("25 cursos oficiais do folheto, sem duplicatas", () => {
     "alongamento-de-unhas",
     "esmaltacao-em-gel",
     "design-de-sobrancelhas",
-    "microblading",
     "alongamento-de-cilios",
     "lash-lifting",
     "maquiagem",
-    "auto-maquiagem",
     "depilacao-feminina",
   ];
   assert.deepEqual(data.courses.map((c) => c.slug).sort(), expectedSlugs.sort());
@@ -102,7 +100,6 @@ check("VIP de Penteados/Avançado sem carga horária e promoção de Penteados",
 
 check("cursos sem preço no folheto têm lista de planos vazia", () => {
   assert.equal(bySlug["lash-lifting"].plans.length, 0);
-  assert.equal(bySlug["auto-maquiagem"].plans.length, 0);
 });
 
 check("preços e condições principais batem com o folheto", () => {
@@ -127,7 +124,6 @@ check("preços e condições principais batem com o folheto", () => {
   has("quimica-avancada", "4 aulas", 24, 3, 434, "cartão");
   has("curso-de-cachos", "1 aula", 6, 1, 120, "à vista");
   has("esmaltacao-em-gel", "1 aula", 7, 3, 200, "cartão");
-  has("microblading", "2 aulas", 6, 4, 350, "cartão");
   has("maquiagem", "VIP", 24, 4, 325, "cartão");
   has("depilacao-feminina", "4 aulas", 24, 2, 250, "cartão");
   has("alongamento-de-unhas", "8 aulas", 32, 5, 300, "cartão");
@@ -146,8 +142,9 @@ check("história, contato e unidades seguem o combinado", () => {
   assert.doesNotMatch(allText, /Secretaria de Educação/i);
   assert.equal(data.school.whatsapp, "5511932806262");
   assert.equal(data.school.email, "escolateruya.centro@gmail.com");
-  assert.ok(data.school.hours.some((h) => h.days === "Sábado" && h.time === "09h–13h"));
-  assert.ok(data.school.hours.some((h) => h.days === "Seg. a sex." && h.time === "09h–17h"));
+  assert.ok(!data.school.hours.some((h) => /s[aá]bado/i.test(h.days)));
+  assert.ok(data.school.hours.some((h) => h.days === "Segunda a sexta" && h.time === "09h–17h"));
+  assert.equal(data.school.hoursNote, "Não abre aos sábados");
   assert.match(data.school.address.reference, /metrô República/);
   assert.equal(data.school.otherUnits.length, 2);
   assert.equal(data.school.copyright, "© 2026 Escola Teruya · Unidade Centro");
@@ -193,7 +190,7 @@ check("páginas geradas refletem as regras do folheto", () => {
   assert.ok(cachos.includes("R$ 120,00"));
   assert.ok(cachos.includes("à vista"));
 
-  for (const slug of ["lash-lifting", "auto-maquiagem"]) {
+  for (const slug of ["lash-lifting"]) {
     const html = read(`cursos/${slug}/index.html`);
     assert.ok(html.includes("Consulte valores"));
     assert.ok(html.includes("Consultar valores"));

@@ -28,14 +28,11 @@
     "mapsEmbedUrl": "https://maps.google.com/maps?q=Av.%20Rio%20Branco%2C%2099%2C%20S%C3%A3o%20Paulo%2C%20SP&z=16&output=embed",
     "hours": [
       {
-        "days": "Seg. a sex.",
+        "days": "Segunda a sexta",
         "time": "09h–17h"
-      },
-      {
-        "days": "Sábado",
-        "time": "09h–13h"
       }
     ],
+    "hoursNote": "Não abre aos sábados",
     "instagram": {
       "handle": "@escolateruyacentro",
       "url": "https://www.instagram.com/escolateruyacentro"
@@ -85,31 +82,31 @@
     "slides": [
       {
         "area": "Cabelo",
-        "image": "assets/img/cursos/14615063.jpg",
+        "image": "assets/img/cursos/nb-cabeleireiro.jpg",
         "alt": "Escova modelada com secador e escova redonda",
         "position": "60% 45%"
       },
       {
         "area": "Barbearia",
-        "image": "assets/img/cursos/1453005.jpg",
+        "image": "assets/img/cursos/nb-barbeiro.jpg",
         "alt": "Barbeiro cortando cabelo com tesoura e pente",
         "position": "70% 30%"
       },
       {
         "area": "Unhas",
-        "image": "assets/img/cursos/361754.jpg",
+        "image": "assets/img/cursos/nb-manicure.jpg",
         "alt": "Manicure decorando unhas com pincel",
         "position": "62% 50%"
       },
       {
         "area": "Sobrancelhas e cílios",
-        "image": "assets/img/cursos/8826403.jpg",
+        "image": "assets/img/cursos/nb-sobrancelhas.jpg",
         "alt": "Profissional desenhando o traço de uma sobrancelha",
         "position": "40% 45%"
       },
       {
         "area": "Maquiagem",
-        "image": "assets/img/cursos/4721532.jpg",
+        "image": "assets/img/cursos/nb-maquiagem.jpg",
         "alt": "Maquiadora preparando produtos na bancada",
         "position": "60% 50%"
       }
@@ -161,13 +158,13 @@
         "cabelo"
       ],
       "summary": "Prepara para o atendimento de cabeleireiro ao público feminino, com aulas teóricas e práticas: corte, escova, penteado e química capilar.",
-      "photo": "assets/img/cursos/3738359.jpg",
+      "photo": "assets/img/cursos/nb-cabeleireiro.jpg",
       "photoAlt": "Foto ilustrativa do curso de cabeleireiro feminino",
       "plans": [
         {
           "duration": "3 meses",
           "workloadHours": 420,
-          "schedule": "Seg. a sex., 09h–17h",
+          "schedule": "Segunda a sexta, 09h–17h",
           "installments": 3,
           "price": 850,
           "paymentType": "mensal"
@@ -175,7 +172,7 @@
         {
           "duration": "5 meses",
           "workloadHours": 500,
-          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "schedule": "Segunda a sexta, 5 horas por dia, horário a combinar",
           "installments": 5,
           "price": 500,
           "paymentType": "mensal"
@@ -183,7 +180,7 @@
         {
           "duration": "7 meses",
           "workloadHours": 420,
-          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "schedule": "Segunda a sexta, 09h–12h ou 14h–17h",
           "installments": 7,
           "price": 350,
           "paymentType": "mensal"
@@ -244,13 +241,13 @@
         "barbearia"
       ],
       "summary": "Formação completa nos dois atendimentos: cabeleireiro feminino e barbearia, num só curso.",
-      "photo": "assets/img/cursos/1805600.jpg",
+      "photo": "assets/img/cursos/nb-barbeiro.jpg",
       "photoAlt": "Foto ilustrativa de cabeleireiro feminino e barbeiro",
       "plans": [
         {
           "duration": "3 meses",
           "workloadHours": 420,
-          "schedule": "Seg. a sex., 09h–17h",
+          "schedule": "Segunda a sexta, 09h–17h",
           "installments": 3,
           "price": 998,
           "paymentType": "mensal"
@@ -258,7 +255,7 @@
         {
           "duration": "5 meses",
           "workloadHours": 500,
-          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "schedule": "Segunda a sexta, 5 horas por dia, horário a combinar",
           "installments": 5,
           "price": 550,
           "paymentType": "mensal"
@@ -266,7 +263,7 @@
         {
           "duration": "8 meses",
           "workloadHours": 480,
-          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "schedule": "Segunda a sexta, 09h–12h ou 14h–17h",
           "installments": 8,
           "price": 340,
           "paymentType": "mensal"
@@ -296,13 +293,13 @@
         "barbearia"
       ],
       "summary": "Prepara para o atendimento de barbearia ao público masculino, com aulas teóricas e práticas: cortes com máquina, navalha e tesoura, e barba.",
-      "photo": "assets/img/cursos/1570807.jpg",
+      "photo": "assets/img/cursos/nb-barbeiro.jpg",
       "photoAlt": "Foto ilustrativa do curso de barbeiro",
       "plans": [
         {
           "duration": "1 mês e 15 dias",
           "workloadHours": 180,
-          "schedule": "Seg. a sex., 09h–16h",
+          "schedule": "Segunda a sexta, 09h–16h",
           "installments": 3,
           "price": 400,
           "paymentType": "cartão"
@@ -310,7 +307,7 @@
         {
           "duration": "2 meses",
           "workloadHours": 240,
-          "schedule": "Seg. a sex., 09h–16h",
+          "schedule": "Segunda a sexta, 09h–16h",
           "installments": 3,
           "price": 450,
           "paymentType": "cartão"
@@ -318,7 +315,7 @@
         {
           "duration": "3 meses",
           "workloadHours": 180,
-          "schedule": "Seg. a sex., 09h–12h ou 13h–16h",
+          "schedule": "Segunda a sexta, 09h–12h ou 13h–16h",
           "installments": 3,
           "price": 380,
           "paymentType": "mensal"
@@ -385,13 +382,13 @@
         "barbearia"
       ],
       "summary": "Para quem já corta e quer se atualizar em técnicas de barbearia.",
-      "photo": "assets/img/cursos/1319459.jpg",
+      "photo": "assets/img/cursos/nb-barbeiro.jpg",
       "photoAlt": "Foto ilustrativa de reciclagem em barbearia",
       "plans": [
         {
           "duration": "2 meses",
           "workloadHours": 120,
-          "schedule": "Seg. a sex., 09h–12h ou 13h–16h",
+          "schedule": "Segunda a sexta, 09h–12h ou 13h–16h",
           "installments": 3,
           "price": 235,
           "paymentType": "cartão"
@@ -415,7 +412,7 @@
         {
           "duration": "1 mês",
           "workloadHours": 100,
-          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "schedule": "Segunda a sexta, 5 horas por dia, horário a combinar",
           "installments": 2,
           "price": 288,
           "paymentType": "cartão"
@@ -446,13 +443,13 @@
         "quimica"
       ],
       "summary": "Para quem está começando: escolha entre corte e escova ou química capilar.",
-      "photo": "assets/img/cursos/14615063.jpg",
+      "photo": "assets/img/cursos/nb-cabeleireiro.jpg",
       "photoAlt": "Foto ilustrativa de iniciante: corte e escova ou química",
       "plans": [
         {
           "duration": "2 meses",
           "workloadHours": 200,
-          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "schedule": "Segunda a sexta, 5 horas por dia, horário a combinar",
           "installments": 3,
           "price": 460,
           "paymentType": "cartão"
@@ -460,7 +457,7 @@
         {
           "duration": "3 meses",
           "workloadHours": 180,
-          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "schedule": "Segunda a sexta, 09h–12h ou 14h–17h",
           "installments": 3,
           "price": 447,
           "paymentType": "cartão"
@@ -491,13 +488,13 @@
         "quimica"
       ],
       "summary": "Reciclagem de corte e escova, química ou escovista, para iniciantes ou para quem quer se atualizar.",
-      "photo": "assets/img/cursos/973402.jpg",
+      "photo": "assets/img/cursos/nb-quimica.jpg",
       "photoAlt": "Foto ilustrativa de reciclagem: corte e escova, química ou escovista",
       "plans": [
         {
           "duration": "2 meses",
           "workloadHours": 120,
-          "schedule": "Seg. a sex., 09h–12h ou 14h–17h",
+          "schedule": "Segunda a sexta, 09h–12h ou 14h–17h",
           "installments": 2,
           "price": 275,
           "paymentType": "cartão"
@@ -521,7 +518,7 @@
         {
           "duration": "1 mês",
           "workloadHours": 100,
-          "schedule": "Seg. a sex., 5 horas por dia, horário a combinar",
+          "schedule": "Segunda a sexta, 5 horas por dia, horário a combinar",
           "installments": 2,
           "price": 250,
           "paymentType": "cartão"
@@ -548,7 +545,7 @@
         "quimica"
       ],
       "summary": "Aprofundamento em química capilar, em 4 aulas.",
-      "photo": "assets/img/cursos/3993292.jpg",
+      "photo": "assets/img/cursos/nb-quimica.jpg",
       "photoAlt": "Foto ilustrativa de química avançada",
       "plans": [
         {
@@ -579,7 +576,7 @@
         "quimica"
       ],
       "summary": "Especialização em técnicas de mechas.",
-      "photo": "assets/img/cursos/2291452.jpg",
+      "photo": "assets/img/cursos/nb-quimica.jpg",
       "photoAlt": "Foto ilustrativa de especialização em mechas",
       "plans": [
         {
@@ -600,7 +597,7 @@
         "cabelo"
       ],
       "summary": "Linhas de corte trabalhadas em manequim.",
-      "photo": "assets/img/cursos/1453005.jpg",
+      "photo": "assets/img/cursos/nb-cabeleireiro.jpg",
       "photoAlt": "Foto ilustrativa de estrutura do corte",
       "plans": [
         {
@@ -630,7 +627,7 @@
         "cabelo"
       ],
       "summary": "Penteados em 6 aulas.",
-      "photo": "assets/img/cursos/3356151.jpg",
+      "photo": "assets/img/cursos/nb-penteados.jpg",
       "photoAlt": "Foto ilustrativa de penteados",
       "plans": [
         {
@@ -661,7 +658,7 @@
         "cabelo"
       ],
       "summary": "Penteados em nível avançado, em 6 aulas.",
-      "photo": "assets/img/cursos/3356151.jpg",
+      "photo": "assets/img/cursos/nb-penteados.jpg",
       "photoAlt": "Foto ilustrativa de penteados avançado",
       "plans": [
         {
@@ -691,7 +688,7 @@
         "cabelo"
       ],
       "summary": "Ondas hollywoodianas, cachos fitados e beach waves.",
-      "photo": "assets/img/cursos/2291452.jpg",
+      "photo": "assets/img/cursos/nb-penteados.jpg",
       "photoAlt": "Foto ilustrativa de curso de cachos",
       "plans": [
         {
@@ -712,7 +709,7 @@
         "cabelo"
       ],
       "summary": "Escolha entre mega hair ou tranças afro.",
-      "photo": "assets/img/cursos/14993242.jpg",
+      "photo": "assets/img/cursos/nb-trancas.jpg",
       "photoAlt": "Foto ilustrativa de mega hair ou tranças afro",
       "plans": [
         {
@@ -742,7 +739,7 @@
         "cabelo"
       ],
       "summary": "Os dois cursos num só pacote.",
-      "photo": "assets/img/cursos/14993242.jpg",
+      "photo": "assets/img/cursos/nb-trancas.jpg",
       "photoAlt": "Foto ilustrativa de pacote mega hair + tranças afro",
       "plans": [
         {
@@ -772,7 +769,7 @@
         "unhas"
       ],
       "summary": "Formação em manicure e pedicure, com aulas teóricas e práticas.",
-      "photo": "assets/img/cursos/361754.jpg",
+      "photo": "assets/img/cursos/nb-manicure.jpg",
       "photoAlt": "Foto ilustrativa de manicure e pedicure",
       "plans": [
         {
@@ -816,7 +813,7 @@
         "unhas"
       ],
       "summary": "Aperfeiçoamento para quem já atua como manicure e pedicure.",
-      "photo": "assets/img/cursos/10182680.jpg",
+      "photo": "assets/img/cursos/nb-manicure.jpg",
       "photoAlt": "Foto ilustrativa de reciclagem manicure e pedicure",
       "plans": [
         {
@@ -868,7 +865,7 @@
         "unhas"
       ],
       "summary": "Pacotes de alongamento: fibra de vidro e molde F1, ou gel moldada, gel tips e fibra de vidro.",
-      "photo": "assets/img/cursos/10182680.jpg",
+      "photo": "assets/img/cursos/nb-manicure.jpg",
       "photoAlt": "Foto ilustrativa de alongamento de unhas",
       "plans": [
         {
@@ -899,7 +896,7 @@
         "unhas"
       ],
       "summary": "Esmaltação em gel em 1 aula de 7 horas.",
-      "photo": "assets/img/cursos/361754.jpg",
+      "photo": "assets/img/cursos/nb-manicure.jpg",
       "photoAlt": "Foto ilustrativa de esmaltação em gel",
       "plans": [
         {
@@ -930,7 +927,7 @@
         "olhar"
       ],
       "summary": "Design de sobrancelhas, em turma ou VIP.",
-      "photo": "assets/img/cursos/5128259.jpg",
+      "photo": "assets/img/cursos/nb-sobrancelhas.jpg",
       "photoAlt": "Foto ilustrativa de design de sobrancelhas",
       "plans": [
         {
@@ -955,33 +952,13 @@
       "materialFromSchool": true
     },
     {
-      "slug": "microblading",
-      "name": "Microblading",
-      "areas": [
-        "olhar"
-      ],
-      "summary": "Microblading em 2 aulas.",
-      "photo": "assets/img/cursos/8826403.jpg",
-      "photoAlt": "Foto ilustrativa de microblading",
-      "plans": [
-        {
-          "duration": "2 aulas",
-          "workloadHours": 6,
-          "schedule": "A combinar",
-          "installments": 4,
-          "price": 350,
-          "paymentType": "cartão"
-        }
-      ]
-    },
-    {
       "slug": "alongamento-de-cilios",
       "name": "Alongamento de Cílios",
       "areas": [
         "olhar"
       ],
       "summary": "Fio a fio, volume brasileiro, volume híbrido e russo. Não precisa comprar material: você ganha o kit.",
-      "photo": "assets/img/cursos/4721532.jpg",
+      "photo": "assets/img/cursos/nb-sobrancelhas.jpg",
       "photoAlt": "Foto ilustrativa de alongamento de cílios",
       "plans": [
         {
@@ -1001,7 +978,7 @@
         "olhar"
       ],
       "summary": "Permanente de cílios.",
-      "photo": "assets/img/cursos/3762663.jpg",
+      "photo": "assets/img/cursos/nb-sobrancelhas.jpg",
       "photoAlt": "Foto ilustrativa de lash lifting",
       "plans": []
     },
@@ -1012,7 +989,7 @@
         "maquiagem"
       ],
       "summary": "Curso de maquiagem, em turma ou VIP.",
-      "photo": "assets/img/cursos/1115128.jpg",
+      "photo": "assets/img/cursos/nb-maquiagem.jpg",
       "photoAlt": "Foto ilustrativa de maquiagem",
       "plans": [
         {
@@ -1037,24 +1014,13 @@
       "materialFromSchool": true
     },
     {
-      "slug": "auto-maquiagem",
-      "name": "Auto Maquiagem",
-      "areas": [
-        "maquiagem"
-      ],
-      "summary": "Aprenda a se maquiar.",
-      "photo": "assets/img/cursos/3762663.jpg",
-      "photoAlt": "Foto ilustrativa de auto maquiagem",
-      "plans": []
-    },
-    {
       "slug": "depilacao-feminina",
       "name": "Depilação Feminina",
       "areas": [
         "depilacao"
       ],
       "summary": "Depilação feminina em 4 aulas, às segundas-feiras.",
-      "photo": "assets/img/cursos/5563665.jpg",
+      "photo": "assets/img/cursos/nb-depilacao.jpg",
       "photoAlt": "Foto ilustrativa de depilação feminina",
       "plans": [
         {
@@ -1107,27 +1073,27 @@
     "lead": "Turmas, trabalhos de alunos e novidades no Instagram.",
     "items": [
       {
-        "image": "assets/img/insta/1570807.jpg",
+        "image": "assets/img/insta/nb-barbeiro.jpg",
         "alt": "Barbeiro cortando o cabelo de um cliente com tesoura e pente"
       },
       {
-        "image": "assets/img/insta/3738359.jpg",
+        "image": "assets/img/insta/nb-cabeleireiro.jpg",
         "alt": "Cabeleireira finalizando um penteado em uma cliente"
       },
       {
-        "image": "assets/img/insta/361754.jpg",
+        "image": "assets/img/insta/nb-manicure.jpg",
         "alt": "Manicure decorando unhas com pincel"
       },
       {
-        "image": "assets/img/insta/5128259.jpg",
+        "image": "assets/img/insta/nb-sobrancelhas.jpg",
         "alt": "Profissional desenhando sobrancelhas de uma cliente"
       },
       {
-        "image": "assets/img/insta/1115128.jpg",
+        "image": "assets/img/insta/nb-maquiagem.jpg",
         "alt": "Maquiadora finalizando a maquiagem de uma cliente"
       },
       {
-        "image": "assets/img/insta/14993242.jpg",
+        "image": "assets/img/insta/nb-trancas.jpg",
         "alt": "Cabelo com tranças afro finalizadas"
       }
     ]

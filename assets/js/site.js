@@ -5,6 +5,10 @@
   document.documentElement.classList.add("js");
   try {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const SAVE_DATA = Boolean(
+    conn && (conn.saveData || /^(slow-2g|2g)$/.test(conn.effectiveType || ""))
+  );
   const WA = document.body.dataset.wa || "5511932806262";
   const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   const norm = (value) =>
@@ -140,11 +144,12 @@
       play();
     }
 
-    if (RM) {
+    if (RM || SAVE_DATA) {
       hero.classList.add("paused");
       pp.setAttribute("aria-label", "Iniciar a troca de fotos");
+    } else {
+      load(1);
     }
-    load(1);
     pp.addEventListener("click", () => {
       const paused = hero.classList.toggle("paused");
       pp.setAttribute("aria-label", paused ? "Continuar a troca de fotos" : "Pausar a troca de fotos");
@@ -174,6 +179,10 @@
       tapeIO.observe(ticker);
     }
     const pp = ticker.querySelector(".pp");
+    if (SAVE_DATA) {
+      ticker.classList.add("paused");
+      pp.setAttribute("aria-label", "Continuar a faixa de cursos");
+    }
     pp.addEventListener("click", () => {
       const paused = ticker.classList.toggle("paused");
       pp.setAttribute("aria-label", paused ? "Continuar a faixa de cursos" : "Pausar a faixa de cursos");
@@ -382,7 +391,7 @@
   document.addEventListener(
     "click",
     (event) => {
-      const link = event.target.closest("a.card");
+      const link = event.target.closest("a.card, a.card-main");
       if (!link || RM) return;
       const match = link.getAttribute("href").match(/(?:^|\/)cursos\/([^/]+)\/(?:index\.html)?$/);
       const photo = link.querySelector(".ph");
@@ -390,6 +399,140 @@
     },
     true
   );
+
+  /* ---------- native share (WhatsApp / Android share sheet) ---------- */
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 2400);
+  }
+  function bindShare() {
+    document.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-share-title]");
+      if (!btn) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const title = btn.dataset.shareTitle || document.title;
+      const text = btn.dataset.shareText || title;
+      const rawUrl = btn.dataset.shareUrl;
+      const url = rawUrl ? new URL(rawUrl, location.href).href : location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(`${text} ${url}`);
+          showToast("Link copiado para enviar no WhatsApp!");
+          return;
+        } catch {}
+      }
+      showToast("Copie o link na barra do navegador");
+    });
+  }
+
+  /* ---------- mobile home reels deck dots ---------- */
+  function bindReelDeck() {
+    const deck = document.querySelector("[data-reel-deck]");
+    if (!deck) return;
+    const dots = [...document.querySelectorAll(".deck-dots span")];
+    const items = [...deck.querySelectorAll(".card")];
+    if (!dots.length || !items.length) return;
+    let ticking = false;
+    const sync = () => {
+      const center = deck.scrollLeft + deck.clientWidth / 2;
+      let best = 0;
+      let minDist = Infinity;
+      items.forEach((item, i) => {
+        const dist = Math.abs(item.offsetLeft + item.offsetWidth / 2 - center);
+        if (dist < minDist) {
+          minDist = dist;
+          best = i;
+        }
+      });
+      dots.forEach((d, i) => d.classList.toggle("on", i === best));
+    };
+    deck.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          sync();
+        });
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------- catalog full-screen vertical Reels mode ---------- */
+  function bindReelsMode() {
+    const results = document.getElementById("results");
+    const hud = document.getElementById("reels-hud");
+    const pos = document.getElementById("reels-pos");
+    const exit = document.getElementById("reels-exit");
+    const viewBtns = [...document.querySelectorAll("[data-view]")];
+    if (!results || !hud || !viewBtns.length) return;
+
+    const visibleCards = () => [...results.querySelectorAll(".card")].filter((c) => !c.hidden);
+    const syncPos = () => {
+      const list = visibleCards();
+      if (!list.length) return;
+      const h = results.clientHeight || innerHeight || 1;
+      const idx = Math.min(list.length - 1, Math.max(0, Math.round(results.scrollTop / h)));
+      pos.textContent = `${idx + 1} / ${list.length}`;
+    };
+
+    const setMode = (reels) => {
+      const list = visibleCards();
+      if (reels && !list.length) return;
+      document.body.classList.toggle("in-reels", reels);
+      results.classList.toggle("reels-feed", reels);
+      hud.hidden = !reels;
+      viewBtns.forEach((btn) =>
+        btn.setAttribute("aria-pressed", String((btn.dataset.view === "reels") === reels))
+      );
+      if (reels) {
+        results.scrollTop = 0;
+        syncPos();
+      }
+    };
+
+    viewBtns.forEach((btn) =>
+      btn.addEventListener("click", () => setMode(btn.dataset.view === "reels"))
+    );
+    exit && exit.addEventListener("click", () => setMode(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("in-reels")) setMode(false);
+    });
+    let ticking = false;
+    results.addEventListener(
+      "scroll",
+      () => {
+        if (!results.classList.contains("reels-feed") || ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          syncPos();
+        });
+      },
+      { passive: true }
+    );
+    if (new URLSearchParams(location.search).get("view") === "reels") {
+      setMode(true);
+    }
+  }
 
   /* ---------- about year drift only near the viewport ---------- */
   let nearIO = null;
@@ -418,6 +561,9 @@
   safe(bindVideo);
   safe(bindForm);
   safe(bindCatalog);
+  safe(bindReelsMode);
+  safe(bindReelDeck);
+  safe(bindShare);
   safe(bindAbout);
   } catch (err) {
     if (window.__siteFail) window.__siteFail();

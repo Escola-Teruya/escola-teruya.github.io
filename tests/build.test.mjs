@@ -69,6 +69,7 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
   assert.ok(html.includes(s.address.line1));
   assert.ok(html.includes(s.address.line2));
   for (const hour of s.hours) assert.ok(html.includes(hour.time));
+  if (s.hoursNote) assert.ok(html.includes(s.hoursNote));
   assert.ok(html.includes(s.whatsappDisplay));
   assert.ok(html.includes(s.email));
   assert.ok(html.includes(`https://wa.me/${s.whatsapp}?text=`));
@@ -266,7 +267,7 @@ test("404.html tem links para Início e Cursos e funciona em raiz/subcaminho", (
 
 test("site não contém proibições, rastreadores, protótipo ou conteúdo fora do escopo", () => {
   const forbidden =
-    /wixstatic|NEOROSTO|browbarinc_template|info@mysite\.com|rafaelt0|PROTÓTIPO|protótipo|Alongamento Afro|Micropigmentação|taxa zero de matrícula|autorização em nível técnico|Secretaria de Educação|google-analytics|googletagmanager|gtag\(|facebook\.net|hotjar|clarity\.ms/i;
+    /wixstatic|NEOROSTO|browbarinc_template|info@mysite\.com|rafaelt0|PROTÓTIPO|protótipo|Alongamento Afro|Micropigmentação|Microblading|Auto[- ]?Maquiagem|tem turma aos s[aá]bados|09h–13h|Saturday|taxa zero de matrícula|autorização em nível técnico|Secretaria de Educação|google-analytics|googletagmanager|gtag\(|facebook\.net|hotjar|clarity\.ms/i;
   for (const file of pages()) {
     const html = fs.readFileSync(file, "utf8");
     assert.doesNotMatch(html, forbidden, `conteúdo proibido em ${path.relative(dist, file)}`);
