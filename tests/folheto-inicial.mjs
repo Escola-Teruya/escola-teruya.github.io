@@ -83,15 +83,18 @@ check("Iniciante Corte e Escova ou Química inclui 3 meses, 108h, 4x R$ 315,00",
   assert.equal(plan.schedule, "3x por semana, 09h–12h ou 14h–17h");
 });
 
-check("VIP de Penteados/Avançado sem carga horária e promoção de Penteados", () => {
+check("VIP de Penteados/Avançado com 3 aulas das 9h30–16h30 e promoção de Penteados", () => {
   for (const slug of ["penteados", "penteados-avancado"]) {
     const vip = bySlug[slug].plans.find((p) => p.mode === "VIP");
     assert.ok(vip);
+    assert.equal(vip.duration, "3 aulas");
+    assert.equal(vip.schedule, "9h30–16h30");
     assert.equal(vip.workloadHours, null);
     assert.equal(vip.price, 334);
   }
   const turma = bySlug.penteados.plans.find((p) => p.mode === "Turma");
   assert.equal(turma.workloadHours, 33);
+  assert.equal(turma.schedule, "10h–16h30");
   assert.equal(turma.price, 234);
   assert.match(turma.promo, /10% de desconto/);
   assert.match(turma.promo, /R\$ 631,00/);

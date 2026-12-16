@@ -639,9 +639,9 @@
           "promo": "Promoção: 10% de desconto, R$ 631,00 à vista"
         },
         {
-          "duration": "VIP",
+          "duration": "3 aulas",
           "workloadHours": null,
-          "schedule": "A combinar",
+          "schedule": "9h30–16h30",
           "installments": 3,
           "price": 334,
           "paymentType": "cartão",
@@ -669,9 +669,9 @@
           "mode": "Turma"
         },
         {
-          "duration": "VIP",
+          "duration": "3 aulas",
           "workloadHours": null,
-          "schedule": "A combinar",
+          "schedule": "9h30–16h30",
           "installments": 3,
           "price": 334,
           "paymentType": "cartão",
