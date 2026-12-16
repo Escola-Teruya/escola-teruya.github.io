@@ -282,7 +282,7 @@ function storiesStrip(data, root) {
   return `<nav class="stories" aria-label="Explorar cursos por área">${data.areas
     .map((area) => {
       const thumb = areaThumbs[area.id] || "assets/img/insta/nb-cabeleireiro.jpg";
-      return `<a class="story-ring" href="${root}cursos/index.html?area=${e(area.id)}"><span class="ring"><img loading="lazy" decoding="async" src="${root}${thumb}" alt="Cursos de ${e(area.label)}" aria-hidden="true"></span><span>${e(area.label)}</span></a>`;
+      return `<a class="story-ring" href="${root}cursos/index.html?area=${e(area.id)}#filters"><span class="ring"><img loading="lazy" decoding="async" src="${root}${thumb}" alt="Cursos de ${e(area.label)}" aria-hidden="true"></span><span>${e(area.label)}</span></a>`;
     })
     .join("")}<a class="all-areas link-arrow" href="${root}cursos/index.html">Ver todos${arrow}</a></nav>`;
 }
@@ -672,7 +672,7 @@ function renderCourse(data, course, ctx) {
   const min = minInstallment(course);
   const body = `<section class="course-hero">
     <div class="wrap">
-      <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/index.html">Cursos</a> / <a href="${root}cursos/index.html?area=${e(area)}">${e(areaLabel)}</a></div>
+      <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/index.html">Cursos</a> / <a href="${root}cursos/index.html?area=${e(area)}#filters">${e(areaLabel)}</a></div>
       <div class="cols">
         <div>
           <h1 data-split>${split(course.name)}</h1>

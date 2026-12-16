@@ -360,11 +360,13 @@
       } else {
         update();
       }
-      const params = new URLSearchParams(location.search);
-      if (area === "todos") params.delete("area");
-      else params.set("area", area);
-      const qs = params.toString();
-      history.replaceState(null, "", location.pathname + (qs ? `?${qs}` : ""));
+      if (animate !== null) {
+        const params = new URLSearchParams(location.search);
+        if (area === "todos") params.delete("area");
+        else params.set("area", area);
+        const qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? `?${qs}` : ""));
+      }
     };
 
     filters.addEventListener("click", (event) => {
@@ -378,7 +380,16 @@
       apply("todos", "", true);
       input.focus();
     });
-    apply(area, input.value, false);
+    apply(area, input.value, null);
+    if (area !== "todos") {
+      const activeChip = chips.find((chip) => chip.dataset.area === area);
+      if (activeChip && filters.scrollWidth > filters.clientWidth) {
+        filters.scrollLeft = Math.max(
+          0,
+          activeChip.offsetLeft - (filters.clientWidth - activeChip.offsetWidth) / 2
+        );
+      }
+    }
   }
 
   /* ---------- card photo travels into the course page ---------- */
