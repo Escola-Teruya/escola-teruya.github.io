@@ -48,33 +48,36 @@
   "proof": [
     [
       "Desde 1965",
-      "formando profissionais da beleza"
+      "em São Paulo",
+      "sobre"
     ],
     [
-      "45 mil",
-      "especialistas formados"
+      "Mais de 45 mil",
+      "profissionais formados",
+      "sobre"
     ],
     [
-      "Prêmio 2015",
-      "Best Continental Academy, Intercoiffure Mondial"
+      "Prêmio internacional",
+      "Intercoiffure Mondial · 2015",
+      "premio"
     ],
     [
-      "Diploma",
-      "ou certificado em todos os cursos"
+      "Jornal da Gazeta",
+      "Ver reportagem · 3min48s",
+      "reportagem"
     ]
   ],
   "hero": {
     "headlineLines": [
-      "Mais de meio século",
-      "transformando vidas,",
-      "um profissional por vez."
+      "Da primeira aula",
+      "ao primeiro cliente"
     ],
-    "lead": "Cursos de cabeleireiro, barbearia, unhas, sobrancelhas, cílios e maquiagem no centro de São Paulo, perto do metrô República.",
+    "lead": "Fazer as unhas de uma amiga ou cortar o cabelo de alguém da família pode ser o começo de uma profissão. Na Teruya, a formação combina teoria e prática.",
     "slides": [
       {
         "area": "Cabelo",
-        "image": "assets/img/cursos/nb-cabeleireiro.jpg",
-        "alt": "Escova modelada com secador e escova redonda",
+        "image": "assets/img/cursos/nb-reciclagem-cabelo.jpg",
+        "alt": "Mecha de cabelo acobreado modelada com escova redonda",
         "position": "60% 45%"
       },
       {
@@ -92,13 +95,13 @@
       {
         "area": "Sobrancelhas e cílios",
         "image": "assets/img/cursos/nb-sobrancelhas.jpg",
-        "alt": "Profissional desenhando o traço de uma sobrancelha",
+        "alt": "Escovinha junto aos fios da sobrancelha",
         "position": "40% 45%"
       },
       {
         "area": "Maquiagem",
         "image": "assets/img/cursos/nb-maquiagem.jpg",
-        "alt": "Maquiadora preparando produtos na bancada",
+        "alt": "Pincel aplicando sombra bronze na pálpebra",
         "position": "60% 50%"
       }
     ]
@@ -148,7 +151,7 @@
       "areas": [
         "cabelo"
       ],
-      "summary": "Prepara para o atendimento de cabeleireiro ao público feminino, com aulas teóricas e práticas: corte, escova, penteado e química capilar.",
+      "summary": "Aprenda a cortar, escovar e pentear cabelos e a aplicar técnicas de química capilar em aulas teóricas e práticas.",
       "photo": "assets/img/cursos/nb-cabeleireiro.jpg",
       "photoAlt": "Foto ilustrativa do curso de cabeleireiro feminino",
       "plans": [
@@ -232,8 +235,8 @@
         "barbearia"
       ],
       "summary": "Formação completa nos dois atendimentos: cabeleireiro feminino e barbearia, num só curso.",
-      "photo": "assets/img/cursos/nb-barbeiro.jpg",
-      "photoAlt": "Foto ilustrativa de cabeleireiro feminino e barbeiro",
+      "photo": "assets/img/cursos/nb-feminino-barbeiro.jpg",
+      "photoAlt": "Pente levantando uma mecha de cabelo curto para o corte",
       "plans": [
         {
           "duration": "3 meses",
@@ -283,7 +286,7 @@
       "areas": [
         "barbearia"
       ],
-      "summary": "Prepara para o atendimento de barbearia ao público masculino, com aulas teóricas e práticas: cortes com máquina, navalha e tesoura, e barba.",
+      "summary": "Pratique cortes com máquina, navalha e tesoura e aprenda a fazer a barba.",
       "photo": "assets/img/cursos/nb-barbeiro.jpg",
       "photoAlt": "Foto ilustrativa do curso de barbeiro",
       "plans": [
@@ -373,8 +376,8 @@
         "barbearia"
       ],
       "summary": "Para quem já corta e quer se atualizar em técnicas de barbearia.",
-      "photo": "assets/img/cursos/nb-barbeiro.jpg",
-      "photoAlt": "Foto ilustrativa de reciclagem em barbearia",
+      "photo": "assets/img/cursos/nb-reciclagem-barbearia.jpg",
+      "photoAlt": "Máquina de corte ajustando o degradê na lateral da cabeça",
       "plans": [
         {
           "duration": "2 meses",
@@ -434,8 +437,8 @@
         "quimica"
       ],
       "summary": "Para quem está começando: escolha entre corte e escova ou química capilar.",
-      "photo": "assets/img/cursos/nb-cabeleireiro.jpg",
-      "photoAlt": "Foto ilustrativa de iniciante: corte e escova ou química",
+      "photo": "assets/img/cursos/nb-iniciante-corte.jpg",
+      "photoAlt": "Tesoura alinhando as pontas de uma mecha de cabelo molhado",
       "plans": [
         {
           "duration": "2 meses",
@@ -479,8 +482,8 @@
         "quimica"
       ],
       "summary": "Reciclagem de corte e escova, química ou escovista, para iniciantes ou para quem quer se atualizar.",
-      "photo": "assets/img/cursos/nb-quimica.jpg",
-      "photoAlt": "Foto ilustrativa de reciclagem: corte e escova, química ou escovista",
+      "photo": "assets/img/cursos/nb-reciclagem-cabelo.jpg",
+      "photoAlt": "Escova redonda modelando as pontas de cabelos castanhos",
       "plans": [
         {
           "duration": "2 meses",
@@ -537,7 +540,7 @@
       ],
       "summary": "Aprofundamento em química capilar, em 4 aulas.",
       "photo": "assets/img/cursos/nb-quimica.jpg",
-      "photoAlt": "Foto ilustrativa de química avançada",
+      "photoAlt": "Aplicação de descolorante com pincel sobre mechas em papel-alumínio",
       "plans": [
         {
           "duration": "4 aulas",
@@ -567,8 +570,8 @@
         "quimica"
       ],
       "summary": "Especialização em técnicas de mechas.",
-      "photo": "assets/img/cursos/nb-quimica.jpg",
-      "photoAlt": "Foto ilustrativa de especialização em mechas",
+      "photo": "assets/img/cursos/nb-mechas.jpg",
+      "photoAlt": "Detalhe de mechas iluminadas em cabelo castanho ondulado",
       "plans": [
         {
           "duration": "Turma",
@@ -588,8 +591,8 @@
         "cabelo"
       ],
       "summary": "Linhas de corte trabalhadas em manequim.",
-      "photo": "assets/img/cursos/nb-cabeleireiro.jpg",
-      "photoAlt": "Foto ilustrativa de estrutura do corte",
+      "photo": "assets/img/cursos/nb-estrutura-corte.jpg",
+      "photoAlt": "Cabelo dividido em seções simétricas com presilhas metálicas",
       "plans": [
         {
           "duration": "Turma",
@@ -649,8 +652,8 @@
         "cabelo"
       ],
       "summary": "Penteados em nível avançado, em 6 aulas.",
-      "photo": "assets/img/cursos/nb-penteados.jpg",
-      "photoAlt": "Foto ilustrativa de penteados avançado",
+      "photo": "assets/img/cursos/nb-penteados-avancado.jpg",
+      "photoAlt": "Coque baixo com tranças e pequenas pérolas",
       "plans": [
         {
           "duration": "6 aulas",
@@ -679,8 +682,8 @@
         "cabelo"
       ],
       "summary": "Ondas hollywoodianas, cachos fitados e beach waves.",
-      "photo": "assets/img/cursos/nb-penteados.jpg",
-      "photoAlt": "Foto ilustrativa de curso de cachos",
+      "photo": "assets/img/cursos/nb-cachos.jpg",
+      "photoAlt": "Mão sustentando uma mecha com ondas bem definidas",
       "plans": [
         {
           "duration": "1 aula",
@@ -699,9 +702,9 @@
       "areas": [
         "cabelo"
       ],
-      "summary": "Escolha entre mega hair ou tranças afro.",
+      "summary": "Aprenda a aplicar mega hair ou a fazer tranças afro.",
       "photo": "assets/img/cursos/nb-trancas.jpg",
-      "photoAlt": "Foto ilustrativa de mega hair ou tranças afro",
+      "photoAlt": "Mãos formando tranças afro junto à raiz do cabelo",
       "plans": [
         {
           "duration": "5 aulas",
@@ -730,8 +733,8 @@
         "cabelo"
       ],
       "summary": "Os dois cursos num só pacote.",
-      "photo": "assets/img/cursos/nb-trancas.jpg",
-      "photoAlt": "Foto ilustrativa de pacote mega hair + tranças afro",
+      "photo": "assets/img/cursos/nb-mega-hair.jpg",
+      "photoAlt": "Detalhe dos pontos de fixação das extensões junto à raiz",
       "plans": [
         {
           "duration": "10 aulas",
@@ -759,7 +762,7 @@
       "areas": [
         "unhas"
       ],
-      "summary": "Formação em manicure e pedicure, com aulas teóricas e práticas.",
+      "summary": "Aprenda a cuidar das unhas das mãos e dos pés em aulas teóricas e práticas.",
       "photo": "assets/img/cursos/nb-manicure.jpg",
       "photoAlt": "Foto ilustrativa de manicure e pedicure",
       "plans": [
@@ -804,8 +807,8 @@
         "unhas"
       ],
       "summary": "Aperfeiçoamento para quem já atua como manicure e pedicure.",
-      "photo": "assets/img/cursos/nb-manicure.jpg",
-      "photoAlt": "Foto ilustrativa de reciclagem manicure e pedicure",
+      "photo": "assets/img/cursos/nb-pedicure.jpg",
+      "photoAlt": "Unhas naturais sendo lixadas sobre uma toalha branca",
       "plans": [
         {
           "duration": "2 meses",
@@ -856,8 +859,8 @@
         "unhas"
       ],
       "summary": "Pacotes de alongamento: fibra de vidro e molde F1, ou gel moldada, gel tips e fibra de vidro.",
-      "photo": "assets/img/cursos/nb-manicure.jpg",
-      "photoAlt": "Foto ilustrativa de alongamento de unhas",
+      "photo": "assets/img/cursos/nb-alongamento-unhas.jpg",
+      "photoAlt": "Pincel aplicando gel sobre um alongamento de unha transparente",
       "plans": [
         {
           "duration": "4 aulas",
@@ -887,8 +890,8 @@
         "unhas"
       ],
       "summary": "Esmaltação em gel em 1 aula de 7 horas.",
-      "photo": "assets/img/cursos/nb-manicure.jpg",
-      "photoAlt": "Foto ilustrativa de esmaltação em gel",
+      "photo": "assets/img/cursos/nb-esmaltacao-gel.jpg",
+      "photoAlt": "Aplicação de esmalte rosa em gel com pincel",
       "plans": [
         {
           "duration": "1 aula",
@@ -917,9 +920,9 @@
       "areas": [
         "olhar"
       ],
-      "summary": "Design de sobrancelhas, em turma ou VIP.",
+      "summary": "Aprenda design de sobrancelhas em turma ou na modalidade VIP.",
       "photo": "assets/img/cursos/nb-sobrancelhas.jpg",
-      "photoAlt": "Foto ilustrativa de design de sobrancelhas",
+      "photoAlt": "Escovinha junto aos fios da sobrancelha",
       "plans": [
         {
           "duration": "Turma",
@@ -949,8 +952,8 @@
         "olhar"
       ],
       "summary": "Fio a fio, volume brasileiro, volume híbrido e russo. Não precisa comprar material: você ganha o kit.",
-      "photo": "assets/img/cursos/nb-sobrancelhas.jpg",
-      "photoAlt": "Foto ilustrativa de alongamento de cílios",
+      "photo": "assets/img/cursos/nb-cilios.jpg",
+      "photoAlt": "Pinças posicionando uma extensão nos cílios com proteção sob o olho",
       "plans": [
         {
           "duration": "2 aulas",
@@ -969,8 +972,8 @@
         "olhar"
       ],
       "summary": "Permanente de cílios.",
-      "photo": "assets/img/cursos/nb-sobrancelhas.jpg",
-      "photoAlt": "Foto ilustrativa de lash lifting",
+      "photo": "assets/img/cursos/nb-lash-lifting.jpg",
+      "photoAlt": "Cílios alinhados sobre molde de silicone azul com auxílio de uma microescova",
       "plans": []
     },
     {
@@ -979,9 +982,9 @@
       "areas": [
         "maquiagem"
       ],
-      "summary": "Curso de maquiagem, em turma ou VIP.",
+      "summary": "Escolha entre aulas de maquiagem em turma ou na modalidade VIP.",
       "photo": "assets/img/cursos/nb-maquiagem.jpg",
-      "photoAlt": "Foto ilustrativa de maquiagem",
+      "photoAlt": "Pincel aplicando sombra bronze na pálpebra",
       "plans": [
         {
           "duration": "Turma",
@@ -1027,65 +1030,69 @@
   ],
   "story": {
     "year": "1965",
-    "title": "Nossa história",
+    "title": "Mais de 60 anos de ensino",
     "paragraphs": [
-      "Ao longo de mais de meio século, a Escola Teruya consolidou-se como um dos mais renomados cursos de cabeleireiro do Brasil.",
-      "Desde 1965, oferecemos formação e atualização de profissionais na área da beleza, e já preparamos mais de 45 mil especialistas. Todos os cursos contam com diploma ou certificado.",
-      "Em 2015, recebemos o prêmio “Best Continental Academy”, promovido pela Intercoiffure Mondial, a primeira organização internacional de cabeleireiros de alta qualidade, fundada em 1925 e sediada em Paris. Esse reconhecimento foi a coroação de uma trajetória pioneira e bem-sucedida.",
-      "Além de parcerias com ONGs, realizamos um trabalho junto às comunidades carentes, oferecendo tratamentos de beleza gratuitos, como forma de retribuir a confiança que recebemos durante toda a nossa trajetória.",
-      "Hoje a Teruya tem unidades em São Paulo e em Santo André."
+      "Desde 1965, mais de 45 mil profissionais passaram pela Escola Teruya, fundada por José Teruya. Ele aparece nas fotografias históricas acompanhando as aulas práticas, e sua dedicação ao ensino consolidou a escola como referência em beleza no país.",
+      "Pioneira, a Teruya ofereceu o primeiro curso para cabeleireiro feminino e masculino do país com autorização em nível técnico pelo Ministério da Educação. Todos os cursos têm diploma reconhecido também pela Secretaria de Educação do Estado de São Paulo.",
+      "Nas aulas práticas de cabeleireiro, os alunos atendem modelos no salão — do corte e da escova ao penteado e à química capilar. Com unidades em São Paulo e em Santo André, a Teruya também oferece tratamentos de beleza gratuitos à comunidade em parceria com ONGs."
     ],
     "gallery": [
       {
+        "image": "assets/img/escola/historia-aula-anotacoes.jpg",
+        "caption": "O fundador José Teruya anota orientações durante uma aula prática.",
+        "alt": "Foto antiga mostra o fundador José Teruya escrevendo em um caderno enquanto alunas observam."
+      },
+      {
         "image": "assets/img/escola/premio-2015.jpg",
-        "caption": "Entrega do prêmio Best Continental Academy, da Intercoiffure Mondial, em 2015.",
-        "alt": "Entrega do prêmio Best Continental Academy, da Intercoiffure Mondial, em 2015."
+        "caption": "Entrega do prêmio à Escola Teruya, em 2015.",
+        "alt": "Representantes da Teruya com a placa do prêmio Best Continental Academy",
+        "award": true
       },
       {
-        "image": "assets/img/escola/aula-pratica.jpg",
-        "caption": "Aula prática no salão da escola, com alunos atendendo modelos.",
-        "alt": "Aula prática no salão da escola, com alunos atendendo modelos."
+        "image": "assets/img/escola/historia-demonstracao-corte.jpg",
+        "caption": "Demonstração de corte em modelo durante uma aula.",
+        "alt": "Foto antiga mostra José Teruya demonstrando um corte de cabelo em uma modelo enquanto colegas observam."
       },
       {
-        "image": "assets/img/escola/salao-aulas.jpg",
-        "caption": "Salão de aulas práticas da escola.",
-        "alt": "Salão de aulas práticas da escola."
+        "image": "assets/img/escola/historia-demonstracao-penteado.jpg",
+        "caption": "Finalização de penteado em modelo durante uma demonstração.",
+        "alt": "Foto antiga mostra José Teruya de terno arrumando o cabelo de uma mulher sentada, com uma placa com letras ao fundo."
       }
     ],
     "video": {
       "youtubeId": "8JRL2qGIKdQ",
       "title": "Há 50 anos formando cabeleireiros",
       "poster": "assets/img/escola/video-poster.jpg",
-      "alt": "Capa do vídeo Há 50 anos formando cabeleireiros"
+      "alt": "Reportagem do Jornal da Gazeta com entrevista e imagens da aula na Teruya",
+      "publisher": "Jornal da Gazeta",
+      "published": "2017-11-24T13:38:32-08:00",
+      "duration": "3min48s",
+      "description": "No quadro Cara de São Paulo, o Jornal da Gazeta conta como a Teruya ajudou a tornar os salões de beleza mais acessíveis na capital e mostra a evolução dos cortes e penteados."
+    },
+    "award": {
+      "name": "Best Continental Academy",
+      "organization": "Intercoiffure Mondial",
+      "year": 2015,
+      "source": "https://www.escolateruya.com.br/#about",
+      "original": "assets/img/escola/premio-2015-original.jpg"
     }
   },
   "instagramSection": {
-    "title": "Siga a escola",
-    "lead": "Turmas, trabalhos de alunos e novidades no Instagram.",
+    "title": "A Teruya no Instagram",
     "items": [
       {
-        "image": "assets/img/insta/nb-barbeiro.jpg",
-        "alt": "Barbeiro cortando o cabelo de um cliente com tesoura e pente"
+        "image": "assets/img/insta/materiais.jpg",
+        "alt": "Mãos organizando pinças e materiais sobre a mesa",
+        "caption": "Materiais de trabalho",
+        "author": "@escolateruyacentro",
+        "url": "https://www.instagram.com/escolateruyacentro/reel/DgIZPQ5ROiT/"
       },
       {
-        "image": "assets/img/insta/nb-cabeleireiro.jpg",
-        "alt": "Cabeleireira finalizando um penteado em uma cliente"
-      },
-      {
-        "image": "assets/img/insta/nb-manicure.jpg",
-        "alt": "Manicure decorando unhas com pincel"
-      },
-      {
-        "image": "assets/img/insta/nb-sobrancelhas.jpg",
-        "alt": "Profissional desenhando sobrancelhas de uma cliente"
-      },
-      {
-        "image": "assets/img/insta/nb-maquiagem.jpg",
-        "alt": "Maquiadora finalizando a maquiagem de uma cliente"
-      },
-      {
-        "image": "assets/img/insta/nb-trancas.jpg",
-        "alt": "Cabelo com tranças afro finalizadas"
+        "image": "assets/img/insta/certificado.jpg",
+        "alt": "Duas mulheres com um certificado em frente ao painel da Teruya",
+        "caption": "O dia do certificado",
+        "author": "@missrawens_",
+        "url": "https://www.instagram.com/missrawens_/p/DdWr7H9IKkk/"
       }
     ]
   },

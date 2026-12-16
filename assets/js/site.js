@@ -107,6 +107,7 @@
     const slides = [...hero.querySelectorAll(".slide")];
     const blade = hero.querySelector(".blade");
     const pp = hero.querySelector(".pp");
+    const choices = [...hero.querySelectorAll(".photo-choice")];
     const DUR = 6500;
     let cur = 0;
     let timer = null;
@@ -139,11 +140,21 @@
         void blade.offsetWidth;
         blade.classList.add("go");
       }
+      choices[cur].setAttribute("aria-pressed", "false");
+      choices[index].setAttribute("aria-pressed", "true");
       cur = index;
       load((index + 1) % slides.length);
       play();
     }
 
+    choices.forEach((choice, index) => {
+      choice.addEventListener("click", () => {
+        hero.classList.add("paused");
+        pp.setAttribute("aria-label", "Continuar a troca de fotos");
+        clearTimeout(timer);
+        show(index);
+      });
+    });
     if (RM || SAVE_DATA) {
       hero.classList.add("paused");
       pp.setAttribute("aria-label", "Iniciar a troca de fotos");
@@ -163,30 +174,6 @@
       heroIO.observe(hero);
     }
     play();
-  }
-
-  /* ---------- course names ticker ---------- */
-  let tapeIO = null;
-  function bindTicker() {
-    const ticker = document.querySelector(".ticker");
-    if (!ticker) return;
-    const list = ticker.querySelector("ul");
-    ticker.style.setProperty("--tape", (list.scrollWidth / 48).toFixed(1) + "s");
-    if ("IntersectionObserver" in window) {
-      tapeIO = new IntersectionObserver(([entry]) =>
-        ticker.classList.toggle("offscreen", !entry.isIntersecting)
-      );
-      tapeIO.observe(ticker);
-    }
-    const pp = ticker.querySelector(".pp");
-    if (SAVE_DATA) {
-      ticker.classList.add("paused");
-      pp.setAttribute("aria-label", "Continuar a faixa de cursos");
-    }
-    pp.addEventListener("click", () => {
-      const paused = ticker.classList.toggle("paused");
-      pp.setAttribute("aria-label", paused ? "Continuar a faixa de cursos" : "Pausar a faixa de cursos");
-    });
   }
 
   /* ---------- story gallery ---------- */
@@ -568,41 +555,6 @@
     });
   }
 
-  /* ---------- mobile home reels deck dots ---------- */
-  function bindReelDeck() {
-    const deck = document.querySelector("[data-reel-deck]");
-    if (!deck) return;
-    const dots = [...document.querySelectorAll(".deck-dots span")];
-    const items = [...deck.querySelectorAll(".card")];
-    if (!dots.length || !items.length) return;
-    let ticking = false;
-    const sync = () => {
-      const center = deck.scrollLeft + deck.clientWidth / 2;
-      let best = 0;
-      let minDist = Infinity;
-      items.forEach((item, i) => {
-        const dist = Math.abs(item.offsetLeft + item.offsetWidth / 2 - center);
-        if (dist < minDist) {
-          minDist = dist;
-          best = i;
-        }
-      });
-      dots.forEach((d, i) => d.classList.toggle("on", i === best));
-    };
-    deck.addEventListener(
-      "scroll",
-      () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          ticking = false;
-          sync();
-        });
-      },
-      { passive: true }
-    );
-  }
-
   /* ---------- catalog full-screen vertical Reels mode ---------- */
   function bindReelsMode() {
     const results = document.getElementById("results");
@@ -683,13 +635,11 @@
     }
   };
   safe(bindHero);
-  safe(bindTicker);
   safe(bindGallery);
   safe(bindVideo);
   safe(bindForm);
   safe(bindCatalog);
   safe(bindReelsMode);
-  safe(bindReelDeck);
   safe(bindShare);
   safe(bindAbout);
   } catch (err) {

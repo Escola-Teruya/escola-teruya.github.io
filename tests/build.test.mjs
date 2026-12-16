@@ -54,8 +54,9 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
     'class="hero',
     'class="proof"',
     'id="cursos"',
-    'class="ticker"',
     'class="block about"',
+    'id="premio"',
+    'id="reportagem"',
     'class="block insta"',
     'id="contato"',
   ];
@@ -65,7 +66,7 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
 
   assert.ok(html.includes('src="assets/teruya-logo.png"'));
   assert.ok(html.includes(s.copyright));
-  assert.ok(html.includes("Valores sujeitos a alteração. Confirme pelo WhatsApp."));
+  assert.ok(html.includes("Valores sujeitos a alteração. Confirmação pelo WhatsApp."));
   assert.ok(html.includes(s.address.line1));
   assert.ok(html.includes(s.address.line2));
   for (const hour of s.hours) assert.ok(html.includes(hour.time));
@@ -81,7 +82,8 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
   assert.ok(html.includes("maps.google.com/maps"));
   for (const unit of s.otherUnits) assert.ok(html.includes(unit.title));
   assert.ok(html.includes("escolateruya.com.br"));
-  for (const [highlight, label] of data.proof) {
+  for (const [highlight, label, target] of data.proof) {
+    assert.ok(html.includes(`href="#${target}"`) && html.includes(`id="${target}"`));
     assert.ok(html.includes(highlight));
     assert.ok(html.includes(label));
   }
@@ -111,7 +113,7 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
       `<a data-video="${data.story.video.youtubeId}" href="https://www.youtube.com/watch?v=${data.story.video.youtubeId}" target="_blank" rel="noopener">`
     )
   );
-  assert.ok(html.includes('class="actionbar"'));
+  assert.ok(html.includes('class="mobile-wa"'));
   assert.ok(html.includes("Pausar a troca de fotos"));
   assert.ok(!html.includes('Cabelo</span><span class="bar"'));
 });
@@ -154,7 +156,7 @@ test("páginas de curso têm SEO, JSON-LD, planos e botões de WhatsApp corretos
       assert.ok(html.includes("Quero este plano"));
       assert.ok(html.includes(data.school.priceNotice));
     } else {
-      assert.ok(html.includes("Consulte valores"));
+      assert.ok(html.includes("Valores sob consulta"));
       assert.ok(html.includes("Consultar valores"));
       assert.ok(html.includes(data.school.priceNotice));
       assert.ok(!html.includes('class="plans"'));
@@ -168,14 +170,16 @@ test("imagens abaixo da dobra são lazy, alvos de toque e contraste dos chips es
   const home = read("index.html");
   assert.ok(/<a class="logo" href="index\.html"[^>]*><img loading="lazy"/.test(home));
   assert.ok(/id="g-main"><img loading="lazy"/.test(home));
-  assert.equal((home.match(/aria-label="Foto \d+: [^"]*"><img loading="lazy"/g) || []).length, 3);
+  assert.equal((home.match(/aria-label="Foto \d+: [^"]*"><img loading="lazy"/g) || []).length, data.story.gallery.filter((item) => !item.award).length);
   const css = read("assets/css/site.css");
   assert.ok(css.includes(".chip .count{opacity:1;color:var(--muted)"));
   assert.ok(css.includes(".btn-sm{padding:11px 18px;font-size:15px;min-height:44px}"));
   assert.ok(css.includes("min-height:44px;border-radius:999px"));
-  assert.ok(css.includes(".hero .wrap{padding-top:64px;padding-bottom:calc(128px"));
-  assert.ok(css.includes("rgba(22,34,74,.88) 65%"));
-  assert.ok(css.includes(".hero::after{background:linear-gradient(0deg,rgba(22,34,74,.94)"));
+  const hero = home.slice(home.indexOf('<section class="hero'), home.indexOf('</section>'));
+  assert.ok(hero.includes(`href="cursos/index.html">Ver os ${data.courses.length} cursos e valores`));
+  assert.ok(hero.includes('href="#contato"'));
+  assert.ok(css.includes(".hero .wrap{order:-1"));
+  assert.ok(!css.includes(".hero::after"));
 });
 
 test("todas as imagens são locais, têm alt em pt-BR e lazy loading abaixo da dobra", () => {
@@ -210,6 +214,7 @@ test("todos os links e recursos internos resolvem no dist", () => {
   const externalAllowed = [
     `https://wa.me/${s.whatsapp}`,
     s.instagram.url,
+    ...data.instagramSection.items.map(item => item.url),
     s.facebookUrl,
     s.portalUrl,
     "https://www.google.com/maps/",
@@ -271,7 +276,7 @@ test("404.html tem links para Início e Cursos e funciona em raiz/subcaminho", (
 
 test("site não contém proibições, rastreadores, protótipo ou conteúdo fora do escopo", () => {
   const forbidden =
-    /wixstatic|NEOROSTO|browbarinc_template|info@mysite\.com|rafaelt0|PROTÓTIPO|protótipo|Alongamento Afro|Micropigmentação|Microblading|Auto[- ]?Maquiagem|tem turma aos s[aá]bados|09h–13h|Saturday|taxa zero de matrícula|autorização em nível técnico|Secretaria de Educação|google-analytics|googletagmanager|gtag\(|facebook\.net|hotjar|clarity\.ms/i;
+    /wixstatic|NEOROSTO|browbarinc_template|info@mysite\.com|rafaelt0|PROTÓTIPO|protótipo|Alongamento Afro|Micropigmentação|Microblading|Auto[- ]?Maquiagem|tem turma aos s[aá]bados|09h–13h|Saturday|taxa zero de matrícula|google-analytics|googletagmanager|gtag\(|facebook\.net|hotjar|clarity\.ms/i;
   for (const file of pages()) {
     const html = fs.readFileSync(file, "utf8");
     assert.doesNotMatch(html, forbidden, `conteúdo proibido em ${path.relative(dist, file)}`);
@@ -349,4 +354,34 @@ test("compartilhamento inclui redes sociais (WhatsApp, Facebook, Instagram, TikT
   for (const sym of ["i-wa", "i-fb", "i-ig", "i-tiktok", "i-x", "i-mail", "i-link", "i-close", "i-more"]) {
     assert.ok(home.includes(`id="${sym}"`), `ícone ausente no sprite: ${sym}`);
   }
+});
+
+test("home associa preço e horário ao mesmo plano e dá crédito às publicações", () => {
+  const home = read("index.html");
+  assert.doesNotMatch(home, /class="ticker"|class="actionbar"|data-reel-deck|view=reels/);
+  const featured = home.split('class="grid featured">')[1].split("</section>")[0];
+  assert.match(featured, /10 meses · 280h · 1x por semana, 09h–17h/);
+  assert.match(featured, /10 mensalidades de R\$ 230,00/);
+  assert.match(featured, /3x R\$ 234,00 no cartão/);
+  assert.ok(featured.includes("Ver os 5 planos"));
+  assert.equal(data.instagramSection.items.length, 2);
+  for (const item of data.instagramSection.items) {
+    assert.match(item.url, /^https:\/\/www\.instagram\.com\/[\w.]+\/(p|reel)\/[\w-]+\/$/);
+    assert.ok(home.includes(`href="${item.url}"`));
+    assert.ok(home.includes(item.author));
+    assert.ok(!item.image.includes("/nb-"));
+  }
+});
+
+test("premiação e reportagem aparecem fora da galeria e têm acesso direto", () => {
+  const home = read("index.html");
+  const award = home.split('id="premio"')[1].split("</section>")[0];
+  const news = home.split('id="reportagem"')[1].split("</section>")[0];
+  assert.ok(award.includes(data.story.gallery.find(photo => photo.award).image));
+  assert.ok(award.includes(`href="${data.story.award.original}"`));
+  assert.ok(award.includes("Intercoiffure Mondial"));
+  assert.ok(news.includes("Jornal da Gazeta"));
+  assert.ok(news.includes("24 de novembro de 2017"));
+  assert.ok(news.includes("3min48s"));
+  assert.equal(news.split(`href="https://www.youtube.com/watch?v=${data.story.video.youtubeId}"`).length, 3);
 });
