@@ -7,6 +7,7 @@
   --sans:"TikTok Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --shadow:0 10px 30px -12px rgba(22,34,74,.22), 0 2px 6px -2px rgba(22,34,74,.08);
   --radius:6px; --wrap:1200px; --ease:cubic-bezier(.16,1,.3,1);
+  --ease-reveal:cubic-bezier(.22,1,.36,1);
   /* the blade: accelerates, then lands clean */
   --ease-cut:cubic-bezier(.77,0,.18,1);
   --copper-on-dark:#D9A48F;
@@ -137,9 +138,9 @@ body[data-page="home"]{--peach:#ffc6a3;--display:"DM Serif Display",Georgia,seri
 .hero .location{display:flex;align-items:center;gap:7px;width:fit-content;margin-top:10px;min-height:44px;font-size:14px;font-weight:500;text-decoration:none}
 .location:hover{text-decoration:underline}
 .location svg{width:18px;height:18px;color:var(--peach)}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,12px,0)}}
 @media (prefers-reduced-motion:reduce){@keyframes rise{from{opacity:0}}}
-@keyframes wordup{from{transform:translateY(112%)}}
+@keyframes wordup{from{opacity:0;transform:translate3d(0,10px,0)}}
 .pp svg{width:16px;height:16px}
 .pp .i-play,.hero.paused .pp .i-pause{display:none}
 .hero.paused .pp .i-play{display:block}
@@ -175,29 +176,24 @@ body[data-page="home"]{--peach:#ffc6a3;--display:"DM Serif Display",Georgia,seri
   .proof b{font-size:clamp(16px,4vw,21px)}
   .proof a:nth-child(-n+2) b{font-size:clamp(20px,5.4vw,28px)}
 }
-/* ---- reveals: one material idea, the clean cut ---- */
-html.anim [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
-html.anim [data-reveal].in{opacity:1;transform:none}
-/* cards: the photo is cut open from the bottom edge, the text follows */
-html.anim .card[data-reveal]{opacity:1;transform:none}
-html.anim .card[data-reveal] .ph img{clip-path:inset(100% 0 0 0);transform:scale(1.14);transition:clip-path 1.05s var(--ease-cut) var(--d,0s),transform 1.4s var(--ease) var(--d,0s)}
-html.anim .card[data-reveal].in .ph img{clip-path:inset(0);transform:none}
-html.anim .card[data-reveal] .body{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease) calc(var(--d,0s) + .3s),transform .8s var(--ease) calc(var(--d,0s) + .3s)}
-html.anim .card[data-reveal].in .body{opacity:1;transform:none}
-/* display headings rise out of a mask line */
-html.anim [data-split][data-reveal]{opacity:1;transform:none}
-html.anim [data-split][data-reveal] .w>span{transform:translateY(112%);transition:transform 1s var(--ease) calc(var(--d,0s) + var(--i) * 45ms)}
-html.anim [data-split][data-reveal].in .w>span{transform:none}
-/* a square photo tile cut open from the top */
-html.anim .tile[data-reveal]{opacity:1;transform:none}
-html.anim .tile[data-reveal] img{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease-cut) var(--d,0s)}
-html.anim .tile[data-reveal].in img{clip-path:inset(0)}
+/* ---- reveals: smooth, compositor-only fade and gentle glide ---- */
+html.anim [data-reveal]{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease-reveal) var(--d,0s),transform .65s var(--ease-reveal) var(--d,0s);will-change:opacity,transform}
+html.anim [data-reveal].in{opacity:1;transform:translate3d(0,0,0)}
+/* cards glide in as a cohesive unit with a subtle photo settle */
+html.anim .card[data-reveal]{opacity:0;transform:translate3d(0,16px,0);transition:opacity .55s var(--ease-reveal) var(--d,0s),transform .65s var(--ease-reveal) var(--d,0s),box-shadow .35s var(--ease)}
+html.anim .card[data-reveal].in{opacity:1;transform:translate3d(0,0,0)}
+html.anim .card[data-reveal] .ph img{transform:scale(1.04);transition:transform .8s var(--ease-reveal) var(--d,0s)}
+html.anim .card[data-reveal].in .ph img{transform:scale(1)}
+html.anim .card[data-reveal].in:hover .ph img{transform:scale(1.05)}
+/* display headings: gentle unified fade + glide */
+html.anim [data-split][data-reveal]{opacity:0;transform:translate3d(0,12px,0);transition:opacity .55s var(--ease-reveal) var(--d,0s),transform .65s var(--ease-reveal) var(--d,0s)}
+html.anim [data-split][data-reveal].in{opacity:1;transform:translate3d(0,0,0)}
+/* photo tiles */
+html.anim .tile[data-reveal]{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease-reveal) var(--d,0s),transform .65s var(--ease-reveal) var(--d,0s)}
+html.anim .tile[data-reveal].in{opacity:1;transform:translate3d(0,0,0)}
 @media (prefers-reduced-motion:reduce){
-  html.anim [data-reveal],html.anim .card[data-reveal] .body{transform:none!important;transition:opacity .4s ease!important}
-  html.anim .card[data-reveal] .ph img,html.anim .tile[data-reveal] img{clip-path:none!important;transform:none!important}
-  html.anim [data-split][data-reveal]{opacity:0}
-  html.anim [data-split][data-reveal].in{opacity:1}
-  html.anim [data-split][data-reveal] .w>span{transform:none!important}
+  html.anim [data-reveal],html.anim .card[data-reveal],html.anim [data-split][data-reveal],html.anim .tile[data-reveal]{transform:none!important;will-change:auto;transition:opacity .3s ease!important}
+  html.anim .card[data-reveal] .ph img{transform:none!important;transition:none!important}
 }
 
 section.block{padding:104px 0}
@@ -499,8 +495,8 @@ section.about{padding:84px 0}
 footer{background:var(--navy);color:rgba(255,255,255,.82);padding:64px 0 120px;font-size:15px;position:relative;overflow:hidden}
 footer .mark::before{content:"Teruya"}
 footer .mark{font:italic 400 clamp(120px,24vw,340px)/.78 var(--serif);letter-spacing:-.045em;color:rgba(255,255,255,.07);white-space:nowrap;text-align:center;margin:56px 0 -.06em;user-select:none;pointer-events:none}
-html.anim footer .mark[data-reveal]{transform:translateY(40%);transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
-html.anim footer .mark[data-reveal].in{transform:none}
+html.anim footer .mark[data-reveal]{transform:translate3d(0,24px,0);transition:opacity .75s var(--ease-reveal),transform .9s var(--ease-reveal)}
+html.anim footer .mark[data-reveal].in{transform:translate3d(0,0,0)}
 footer .cols{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
 footer .logo{background:#fff;border-radius:var(--radius);padding:8px 12px;display:inline-block}
 footer .logo img{height:38px;width:auto;display:block}
@@ -615,12 +611,12 @@ html[data-vt="filter"]::view-transition-new(*):only-child{animation:vt-fade .28s
   ::view-transition-old(root){animation:vt-out .2s linear both!important}
   ::view-transition-new(root){animation:vt-fade .2s linear both!important}
 }
-.course-hero h1[data-split] .w>span{animation:wordup 1s var(--ease) both;animation-delay:calc(.1s + var(--i) * 45ms)}
-.course-hero .summary,.course-hero .tags,.course-hero .ctas{animation:rise .9s var(--ease) both}
-.course-hero .summary{animation-delay:.3s}.course-hero .tags{animation-delay:.4s}.course-hero .ctas{animation-delay:.5s}
+.course-hero h1[data-split]{animation:rise .55s var(--ease-reveal) .04s both}
+.course-hero .summary,.course-hero .tags,.course-hero .ctas{animation:rise .55s var(--ease-reveal) both}
+.course-hero .summary{animation-delay:.1s}.course-hero .tags{animation-delay:.16s}.course-hero .ctas{animation-delay:.22s}
 @media (prefers-reduced-motion:reduce){
-  .course-hero h1[data-split] .w>span{animation:fadein .5s ease both!important}
-  .course-hero .summary,.course-hero .tags,.course-hero .ctas{animation-name:fadein!important}
+  .course-hero h1[data-split]{animation:fadein .35s ease both!important}
+  .course-hero .summary,.course-hero .tags,.course-hero .ctas{animation-name:fadein!important;animation-duration:.35s!important;animation-delay:0s!important}
   .slide.on img,.slide.prev img{animation:none!important}
   .blade{display:none}
 }

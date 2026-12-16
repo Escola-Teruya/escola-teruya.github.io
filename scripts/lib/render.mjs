@@ -248,7 +248,7 @@ function card(course, index, root, data, featured = false) {
     min !== null
       ? `${course.name} na Escola Teruya (parcelas a partir de R$ ${brl(min)}). Veja os planos:`
       : `${course.name} na Escola Teruya. Veja horários e informações:`;
-  return `<article class="card" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${featured ? "" : " data-reveal"}>
+  return `<article class="card" style="--d:${(index % 3) * 55}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${featured ? "" : " data-reveal"}>
     <a class="card-main" href="${courseHref}">
       <div class="ph"><img loading="lazy" decoding="async" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"><span class="reel-tag">${e(areaLabel)}${course.materialFromSchool ? " · Material incluso" : ""}</span></div>
       <div class="body">
@@ -357,8 +357,8 @@ function about(data, root) {
             )
             .join("")}</div>
         </figure>
-        <div class="story" data-reveal style="--d:.12s">
-          <h2 style="margin-bottom:20px" data-split data-reveal>${split(story.title)}</h2>
+        <div class="story" data-reveal style="--d:.08s">
+          <h2 style="margin-bottom:20px" data-split>${split(story.title)}</h2>
           ${story.paragraphs
             .map((p, i) => `<p${i === 0 ? ' class="first"' : ""}>${e(p)}</p>`)
             .join("\n          ")}
@@ -417,7 +417,7 @@ function contact(data, root) {
   return `<section class="block contact" id="contato" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
       <div class="section-head">
-        <div><h2 data-split data-reveal>${split("Unidade Centro")}</h2><p class="lead" data-reveal style="--d:.15s">Dúvidas sobre horários, valores ou a próxima turma? A equipe atende pelo WhatsApp.</p></div>
+        <div><h2 data-split data-reveal>${split("Unidade Centro")}</h2><p class="lead" data-reveal style="--d:.08s">Dúvidas sobre horários, valores ou a próxima turma? A equipe atende pelo WhatsApp.</p></div>
       </div>
       <div class="cols">
         <div>
@@ -444,7 +444,7 @@ function contact(data, root) {
             <div class="sent" id="sent" role="status" aria-live="polite"><b>Sua mensagem está pronta.</b>O envio é feito no WhatsApp.  <a id="sent-link" target="_blank" rel="noopener" href="${e(genericWa)}">Abrir em outra aba</a><pre id="sent-text"></pre></div>
           </form>
         </div>
-        <div class="info" data-reveal style="--d:.12s">
+        <div class="info" data-reveal style="--d:.08s">
           <dl>
             <div class="hours-box"><dt>${icon("clock")}Horário de funcionamento</dt><dd class="hours num">${s.hours
               .map((h) => `<span>${e(h.days)}</span><span>${e(h.time)}</span>`)
@@ -489,7 +489,7 @@ function renderHome(data, ctx) {
   <section class="block" id="cursos">
     <div class="wrap">
       <div class="section-head">
-        <div><h2 data-split data-reveal>${split("O que você quer")} <em>aprender?</em></h2><p class="lead" data-reveal style="--d:.15s">Formação inicial, especializações e opções VIP. Todos os cursos oferecem diploma ou certificado.</p></div>
+        <div><h2 data-split data-reveal>${split("O que você quer")} <em>aprender?</em></h2><p class="lead" data-reveal style="--d:.08s">Formação inicial, especializações e opções VIP. Todos os cursos oferecem diploma ou certificado.</p></div>
         <a class="link-arrow" href="${root}cursos/index.html">Ver todos os ${data.courses.length} cursos${arrow}</a>
       </div>
       ${storiesStrip(data, root)}
@@ -550,7 +550,7 @@ function renderCatalog(data, ctx) {
     <div class="wrap">
       <div class="crumbs"><a href="${root}index.html">Início</a> / Cursos</div>
       <h1 style="font-size:clamp(40px,5vw,64px)" data-split data-reveal>${split("Cursos")}</h1>
-      <p class="lead" style="margin-bottom:36px;--d:.12s" data-reveal>${data.courses.length} cursos de cabelo, barbearia, química, unhas, sobrancelhas, cílios, maquiagem e depilação. Toque num curso para ver planos, horários e valores.</p>
+      <p class="lead" style="margin-bottom:36px;--d:.06s" data-reveal>${data.courses.length} cursos de cabelo, barbearia, química, unhas, sobrancelhas, cílios, maquiagem e depilação. Toque num curso para ver planos, horários e valores.</p>
       <label class="search"><span class="sr">Buscar curso</span>${icon("search")}<input id="q" type="search" placeholder="Buscar curso (ex.: barba, unhas, química)" aria-label="Buscar curso"></label>
       <div id="filters" class="filters" role="group" aria-label="Filtrar por área">${chips}</div>
       <div class="view-bar" role="group" aria-label="Modo de visualização">
@@ -622,7 +622,7 @@ function renderCourse(data, course, ctx) {
   const plansRows = course.plans
     .map((plan, i) => {
       const label = paymentLabel(plan);
-      return `<tr data-reveal style="--d:${i * 70}ms">
+      return `<tr data-reveal style="--d:${Math.min(i * 45, 225)}ms">
           <td class="dur" data-label="Duração">${plan.mode && plan.duration === plan.mode ? "" : e(plan.duration)}${plan.mode ? `<span class="mode ${plan.mode === "VIP" ? "vip" : "turma"}">${e(plan.mode)}</span>` : ""}</td>
           <td class="num" data-label="Carga horária">${plan.workloadHours ? `${plan.workloadHours} horas` : "Consulte"}</td>
           <td data-label="Dias e horário">${e(plan.schedule)}</td>

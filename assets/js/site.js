@@ -45,9 +45,14 @@
   let revealIO = null;
   let revealPending = new Set();
   let revealCheck = null;
-  function revealElement(el) {
+  function revealElement(el, immediate = false) {
     if (!revealPending.delete(el)) return;
     revealIO && revealIO.unobserve(el);
+    if (immediate) {
+      el.removeAttribute("data-reveal");
+      el.classList.remove("in");
+      return;
+    }
     el.classList.add("in");
     const raw = el.style.getPropertyValue("--d").trim();
     const d = parseFloat(raw) || 0;
@@ -55,7 +60,7 @@
     setTimeout(() => {
       el.removeAttribute("data-reveal");
       el.classList.remove("in");
-    }, 1800 + ms);
+    }, 950 + ms);
   }
   function observeReveals() {
     const elements = [...document.querySelectorAll("[data-reveal]")];
@@ -74,14 +79,16 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) revealElement(entry.target);
         }),
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.1 }
+      { rootMargin: "0px 0px -2% 0px", threshold: 0.01 }
     );
     elements.forEach((el) => revealIO.observe(el));
     const check = () => {
       const vh = innerHeight || document.documentElement.clientHeight;
       [...revealPending].forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < vh * 0.94 && r.height > 0) revealElement(el);
+        if (r.height <= 0) return;
+        if (r.bottom <= 0) revealElement(el, true);
+        else if (r.top < vh * 0.98) revealElement(el);
       });
     };
     let ticking = false;
@@ -96,7 +103,7 @@
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll, { passive: true });
     revealCheck = check;
-    check();
+    requestAnimationFrame(() => requestAnimationFrame(check));
   }
 
   /* ---------- hero slideshow ---------- */
