@@ -119,7 +119,7 @@ function layout({
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(title)}</title>
 <meta name="description" content="${e(description)}">
-<meta name="theme-color" content="#16224A">
+<meta name="theme-color" content="#131E42">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${e(canonical)}">`}
 <meta property="og:type" content="${e(ogType)}">
 <meta property="og:site_name" content="${e(data.school.name)} — ${e(data.school.unit)}">
@@ -370,7 +370,7 @@ function about(data, root) {
           <p>Em ${award.year}, a ${e(award.organization)} concedeu à Escola Teruya o prêmio <strong>${e(award.name)}</strong>.</p>
           <figure>
             <img src="${root}${e(photo.image)}" alt="${e(photo.alt)}" loading="lazy">
-            <figcaption>${e(photo.caption)} Ampliação com IA.</figcaption>
+            <figcaption>${e(photo.caption)}</figcaption>
           </figure>
           <div class="sources">
             <a class="link-arrow" href="${root}${e(award.original)}" target="_blank" rel="noopener">Foto original${arrow}</a>
