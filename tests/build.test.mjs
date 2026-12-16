@@ -73,7 +73,11 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
   assert.ok(html.includes(s.whatsappDisplay));
   assert.ok(html.includes(s.email));
   assert.ok(html.includes(`https://wa.me/${s.whatsapp}?text=`));
-  assert.ok(html.includes(`href="${s.phones[0].href}"`));
+  if (s.phones?.length) {
+    assert.ok(html.includes(`href="${s.phones[0].href}"`));
+  } else {
+    assert.ok(!html.includes('href="tel:'));
+  }
   assert.ok(html.includes("maps.google.com/maps"));
   for (const unit of s.otherUnits) assert.ok(html.includes(unit.title));
   assert.ok(html.includes("escolateruya.com.br"));
@@ -333,5 +337,16 @@ test("HTML é semântico, em pt-BR e tem metadados completos", () => {
     assert.ok(html.includes('name="twitter:card"'));
     assert.ok(html.includes("application/ld+json"));
     assert.ok(html.includes('class="skip"'));
+  }
+});
+
+test("compartilhamento inclui redes sociais (WhatsApp, Facebook, Instagram, TikTok, X, E-mail)", () => {
+  const js = read("assets/js/site.js");
+  for (const net of ["whatsapp", "facebook", "instagram", "tiktok", "x", "email", "copy", "native"]) {
+    assert.ok(js.includes(`data-share-net="${net}"`), `rede ausente no share: ${net}`);
+  }
+  const home = read("index.html");
+  for (const sym of ["i-wa", "i-fb", "i-ig", "i-tiktok", "i-x", "i-mail", "i-link", "i-close", "i-more"]) {
+    assert.ok(home.includes(`id="${sym}"`), `ícone ausente no sprite: ${sym}`);
   }
 });

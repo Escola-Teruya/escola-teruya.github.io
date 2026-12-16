@@ -54,7 +54,7 @@ function organizationLd(data, baseAbs) {
     url: `${baseAbs}/`,
     logo: `${baseAbs}/assets/teruya-logo.png`,
     image: `${baseAbs}/${data.defaultOgImage}`,
-    telephone: s.phones[0]?.href.replace("tel:", "") || undefined,
+    telephone: s.phones?.[0]?.href.replace("tel:", "") || `+${s.whatsapp}`,
     email: s.email,
     foundingDate: String(s.foundingYear),
     address: {
@@ -211,8 +211,10 @@ function footer(data, root, homeHref) {
 
 function actionbar(data) {
   const s = data.school;
-  return `<div class="actionbar">
-  <a class="btn btn-outline" href="${e(s.phones[0].href)}" aria-label="Ligar para a escola">${icon("phone")}<span>Ligar</span></a>
+  const callBtn = s.phones?.length
+    ? `\n  <a class="btn btn-outline" href="${e(s.phones[0].href)}" aria-label="Ligar para a escola">${icon("phone")}<span>Ligar</span></a>`
+    : "";
+  return `<div class="actionbar">${callBtn}
   <a class="btn btn-wa" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", s.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}Falar no WhatsApp</a>
 </div>`;
 }
@@ -371,7 +373,7 @@ function contact(data, root) {
       </div>
       <div class="cols">
         <div>
-          <div class="noscript no-js-note">Para enviar sua mensagem pelo formulário, ative o JavaScript ou fale direto com a escola: <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener">WhatsApp ${e(s.whatsappDisplay)}</a> · <a href="${e(s.phones[0].href)}">${e(s.phones[0].label)}</a> · <a href="mailto:${e(s.email)}">${e(s.email)}</a>.</div>
+          <div class="noscript no-js-note">Para enviar sua mensagem pelo formulário, ative o JavaScript ou fale direto com a escola: <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener">WhatsApp ${e(s.whatsappDisplay)}</a>${s.phones?.length ? ` · <a href="${e(s.phones[0].href)}">${e(s.phones[0].label)}</a>` : ""} · <a href="mailto:${e(s.email)}">${e(s.email)}</a>.</div>
           <form class="form" id="contact-form" novalidate data-reveal>
             <h3>Mande sua mensagem</h3>
             <p class="help">Ao enviar, abrimos o WhatsApp da escola com a sua mensagem pronta.</p>
@@ -400,9 +402,13 @@ function contact(data, root) {
               .map((h) => `<span>${e(h.days)}</span><span>${e(h.time)}</span>`)
               .join("")}</dd>${s.hoursNote ? `<p class="hours-closed-note">${e(s.hoursNote)}</p>` : ""}</div>
             <div><dt>${icon("pin")}Endereço</dt><dd>${e(s.address.line1)}<br>${e(s.address.line2)}<br><span style="color:var(--muted)">${e(s.address.reference)}</span><br><a class="link-arrow" href="${e(s.mapsUrl)}" target="_blank" rel="noopener">Como chegar${arrow}</a></dd></div>
-            <div><dt>${icon("phone")}Telefones</dt><dd class="num">${s.phones
-              .map((p) => `<a href="${e(p.href)}">${e(p.label)}</a>`)
-              .join(" · ")}<br>WhatsApp <a href="${e(genericWa)}" target="_blank" rel="noopener">${e(s.whatsappDisplay)}</a></dd></div>
+            ${
+              s.phones?.length
+                ? `<div><dt>${icon("phone")}Telefones</dt><dd class="num">${s.phones
+                    .map((p) => `<a href="${e(p.href)}">${e(p.label)}</a>`)
+                    .join(" · ")}<br>WhatsApp <a href="${e(genericWa)}" target="_blank" rel="noopener">${e(s.whatsappDisplay)}</a></dd></div>`
+                : `<div><dt>${icon("wa")}WhatsApp</dt><dd class="num"><a href="${e(genericWa)}" target="_blank" rel="noopener">${e(s.whatsappDisplay)}</a></dd></div>`
+            }
             <div><dt>${icon("mail")}E-mail</dt><dd><a href="mailto:${e(s.email)}">${e(s.email)}</a></dd></div>
           </dl>
           <div class="map"><iframe title="Mapa: ${e(s.address.line1)}, ${e(s.address.line2)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${e(s.mapsEmbedUrl)}"></iframe></div>
@@ -649,7 +655,7 @@ function renderCourse(data, course, ctx) {
           <div class="ctas">
             <a class="btn btn-wa" href="${e(courseWa)}" target="_blank" rel="noopener">${icon("wa")}Quero esse curso</a>
             <a class="btn btn-outline" href="#planos">Ver planos e valores</a>
-            <button class="btn btn-outline btn-share" type="button" data-share-title="${e(course.name)} · Escola Teruya" data-share-text="${e(min !== null ? `${course.name} na Escola Teruya (parcelas a partir de R$ ${brl(min)}). Veja os planos:` : `${course.name} na Escola Teruya. Veja horários e valores:`)}" data-share-url="" aria-label="Compartilhar este curso">${icon("share")}Enviar</button>
+            <button class="btn btn-outline btn-share" type="button" data-share-title="${e(course.name)} · Escola Teruya" data-share-text="${e(min !== null ? `${course.name} na Escola Teruya (parcelas a partir de R$ ${brl(min)}). Veja os planos:` : `${course.name} na Escola Teruya. Veja horários e valores:`)}" data-share-url="" aria-label="Compartilhar este curso">${icon("share")}Compartilhar</button>
           </div>
         </div>
         <div class="ph" style="view-transition-name:ph-${e(course.slug)}"><img src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}" fetchpriority="high" decoding="async"></div>

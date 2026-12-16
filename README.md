@@ -68,11 +68,11 @@ O folheto impresso é a fonte oficial dos valores. A transcrição usada na mont
 
 ### Textos, contato e horários
 
-- Dados da escola (WhatsApp, telefones, e-mail, endereço, horários, redes, portal, aviso de preços): objeto `school`.
+- Dados da escola (WhatsApp, e-mail, endereço, horários, redes, portal, aviso de preços): objeto `school`.
 - História, galeria e vídeo: objeto `story`.
 - Textos da abertura e fotos do carrossel: `hero`; prova de tradição: `proof`; Instagram: `instagramSection`.
 - Outras unidades: `school.otherUnits`.
-- A barra fixa do celular usa o primeiro telefone em `school.phones`.
+- A barra fixa do celular exibe o botão de WhatsApp (e opcionalmente um botão Ligar caso `school.phones` tenha telefones cadastrados).
 
 ### Fotos e logo
 

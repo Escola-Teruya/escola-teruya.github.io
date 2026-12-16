@@ -8,16 +8,7 @@
     "foundingYear": 1965,
     "whatsapp": "5511932806262",
     "whatsappDisplay": "(11) 93280-6262",
-    "phones": [
-      {
-        "label": "(11) 3333-3308",
-        "href": "tel:+551133333308"
-      },
-      {
-        "label": "(11) 3229-8418",
-        "href": "tel:+551132298418"
-      }
-    ],
+    "phones": [],
     "email": "escolateruya.centro@gmail.com",
     "address": {
       "line1": "Av. Rio Branco, 99, Campos Elíseos",

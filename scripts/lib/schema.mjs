@@ -44,11 +44,13 @@ export function validateSiteData(data, root = process.cwd()) {
     requireString(s[key], `school.${key}`);
   }
   if (!/^\d{12,13}$/.test(s.whatsapp)) fail("school.whatsapp deve conter DDI+DDD+número");
-  if (!Array.isArray(s.phones) || s.phones.length === 0) fail("school.phones ausente");
-  for (const [i, phone] of s.phones.entries()) {
-    requireString(phone.label, `school.phones[${i}].label`);
-    requireString(phone.href, `school.phones[${i}].href`);
-    if (!phone.href.startsWith("tel:")) fail(`school.phones[${i}].href deve ser tel:`);
+  if (s.phones !== undefined) {
+    if (!Array.isArray(s.phones)) fail("school.phones deve ser lista");
+    for (const [i, phone] of s.phones.entries()) {
+      requireString(phone.label, `school.phones[${i}].label`);
+      requireString(phone.href, `school.phones[${i}].href`);
+      if (!phone.href.startsWith("tel:")) fail(`school.phones[${i}].href deve ser tel:`);
+    }
   }
   requireString(s.address?.line1, "school.address.line1");
   requireString(s.address?.line2, "school.address.line2");

@@ -400,7 +400,7 @@
     true
   );
 
-  /* ---------- native share (WhatsApp / Android share sheet) ---------- */
+  /* ---------- social share sheet (WhatsApp, Facebook, Instagram, TikTok, X, E-mail, Copy, Native) ---------- */
   let toastTimer = null;
   function showToast(msg) {
     const toast = document.getElementById("toast");
@@ -410,10 +410,152 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.hidden = true;
-    }, 2400);
+    }, 3000);
+  }
+  async function copyText(str) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(str);
+        return true;
+      } catch {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
   }
   function bindShare() {
-    document.addEventListener("click", async (event) => {
+    let sheet = null;
+    let payload = null;
+    let opener = null;
+
+    function ensureSheet() {
+      if (sheet) return sheet;
+      const hasNative = typeof navigator.share === "function";
+      sheet = document.createElement("div");
+      sheet.className = "share-backdrop";
+      sheet.id = "share-sheet";
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+      sheet.setAttribute("aria-labelledby", "share-sheet-title");
+      sheet.hidden = true;
+      sheet.innerHTML = `<div class="share-card">
+        <div class="share-head">
+          <div>
+            <h3 id="share-sheet-title">Compartilhar</h3>
+            <p class="share-sub" id="share-sheet-sub"></p>
+          </div>
+          <button class="share-close" type="button" data-share-close aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="share-grid">
+          <button class="share-net" type="button" data-share-net="whatsapp"><span class="share-ico net-wa"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><span>WhatsApp</span></button>
+          <button class="share-net" type="button" data-share-net="facebook"><span class="share-ico net-fb"><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg></span><span>Facebook</span></button>
+          <button class="share-net" type="button" data-share-net="instagram"><span class="share-ico net-ig"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></span><span>Instagram</span></button>
+          <button class="share-net" type="button" data-share-net="tiktok"><span class="share-ico net-tt"><svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg></span><span>TikTok</span></button>
+          <button class="share-net" type="button" data-share-net="x"><span class="share-ico net-x"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span>X</span></button>
+          <button class="share-net" type="button" data-share-net="email"><span class="share-ico net-mail"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span>E-mail</span></button>
+        </div>
+        <div class="share-link-row">
+          <span class="share-url" id="share-sheet-url"></span>
+          <button class="btn btn-outline btn-sm" type="button" data-share-net="copy"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>Copiar link</button>
+        </div>${
+          hasNative
+            ? `<button class="btn btn-outline share-more" type="button" data-share-net="native"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg>Mais aplicativos…</button>`
+            : ""
+        }
+      </div>`;
+      document.body.appendChild(sheet);
+
+      sheet.addEventListener("click", async (ev) => {
+        if (ev.target === sheet || ev.target.closest("[data-share-close]")) {
+          closeSheet();
+          return;
+        }
+        const netBtn = ev.target.closest("[data-share-net]");
+        if (!netBtn || !payload) return;
+        const net = netBtn.dataset.shareNet;
+        const { title, text, url } = payload;
+        const fullMsg = `${text} ${url}`;
+        if (net === "whatsapp") {
+          window.open(`https://wa.me/?text=${encodeURIComponent(fullMsg)}`, "_blank", "noopener,noreferrer");
+          closeSheet();
+        } else if (net === "facebook") {
+          window.open(
+            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`,
+            "_blank",
+            "noopener,noreferrer"
+          );
+          closeSheet();
+        } else if (net === "instagram") {
+          const ok = await copyText(fullMsg);
+          closeSheet();
+          showToast(ok ? "Link copiado! Cole no Instagram (Stories ou Direct)." : "Copie o link para colar no Instagram.");
+          window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        } else if (net === "tiktok") {
+          const ok = await copyText(fullMsg);
+          closeSheet();
+          showToast(ok ? "Link copiado! Cole no TikTok (Direct ou comentários)." : "Copie o link para colar no TikTok.");
+          window.open("https://www.tiktok.com/", "_blank", "noopener,noreferrer");
+        } else if (net === "x") {
+          window.open(
+            `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+            "_blank",
+            "noopener,noreferrer"
+          );
+          closeSheet();
+        } else if (net === "email") {
+          location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${text}\n\n${url}`)}`;
+          closeSheet();
+        } else if (net === "copy") {
+          const ok = await copyText(url);
+          closeSheet();
+          showToast(ok ? "Link copiado!" : "Copie o link na barra do navegador");
+        } else if (net === "native" && navigator.share) {
+          closeSheet();
+          try {
+            await navigator.share({ title, text, url });
+          } catch {}
+        }
+      });
+
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && sheet && !sheet.hidden) closeSheet();
+      });
+      return sheet;
+    }
+
+    function openSheet(data, trigger) {
+      const el = ensureSheet();
+      payload = data;
+      opener = trigger || null;
+      const sub = el.querySelector("#share-sheet-sub");
+      const urlEl = el.querySelector("#share-sheet-url");
+      if (sub) sub.textContent = data.title;
+      if (urlEl) urlEl.textContent = data.url.replace(/^https?:\/\//, "");
+      el.hidden = false;
+      requestAnimationFrame(() => el.classList.add("open"));
+      const closeBtn = el.querySelector("[data-share-close]");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeSheet() {
+      if (!sheet || sheet.hidden) return;
+      sheet.classList.remove("open");
+      sheet.hidden = true;
+      if (opener && typeof opener.focus === "function") opener.focus();
+      opener = null;
+    }
+
+    document.addEventListener("click", (event) => {
       const btn = event.target.closest("[data-share-title]");
       if (!btn) return;
       event.preventDefault();
@@ -422,22 +564,7 @@
       const text = btn.dataset.shareText || title;
       const rawUrl = btn.dataset.shareUrl;
       const url = rawUrl ? new URL(rawUrl, location.href).href : location.href;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, text, url });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(`${text} ${url}`);
-          showToast("Link copiado para enviar no WhatsApp!");
-          return;
-        } catch {}
-      }
-      showToast("Copie o link na barra do navegador");
+      openSheet({ title, text, url }, btn);
     });
   }
 

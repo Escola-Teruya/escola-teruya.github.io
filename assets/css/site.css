@@ -285,7 +285,43 @@ body.in-reels .hours-bar,body.in-reels .site-header,body.in-reels footer,body.in
 #results.reels-feed .rail-btn svg{width:48px;height:48px;padding:12px}
 
 /* toast notification */
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:110;background:var(--navy);color:#fff;font:700 14px/1 var(--sans);padding:12px 18px;border-radius:999px;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:140;background:var(--navy);color:#fff;font:700 14px/1.35 var(--sans);padding:12px 18px;border-radius:999px;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);max-width:calc(100vw - 32px);text-align:center}
+
+/* social share sheet */
+.share-backdrop{position:fixed;inset:0;z-index:120;background:rgba(22,34,74,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s var(--ease)}
+.share-backdrop[hidden]{display:none}
+.share-backdrop.open{opacity:1}
+.share-card{width:100%;max-width:440px;background:#fff;border-radius:16px;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 24px 60px -16px rgba(22,34,74,.45);transform:translateY(14px);transition:transform .25s var(--ease)}
+.share-backdrop.open .share-card{transform:translateY(0)}
+.share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.share-head h3{margin:0;font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.15;color:var(--navy)}
+.share-sub{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.35}
+.share-close{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.share-close:hover{background:var(--blush)}
+.share-close .ico{width:18px;height:18px}
+.share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.share-net{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font:700 13px/1.15 var(--sans);cursor:pointer;min-height:84px;transition:transform .15s var(--ease),border-color .15s,background .15s}
+.share-net:hover{border-color:var(--navy);background:var(--blush)}
+.share-net:active{transform:scale(.96)}
+.share-ico{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.share-ico .ico{width:20px;height:20px}
+.net-wa{background:#25d366}
+.net-fb{background:#1877f2}
+.net-ig{background:linear-gradient(135deg,#f58529 0%,#dd2a7b 55%,#8134af 100%)}
+.net-tt{background:#111}
+.net-x{background:#111}
+.net-mail{background:var(--copper)}
+.share-link-row{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--blush);border:1px solid var(--line);border-radius:10px}
+.share-url{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share-link-row .btn{flex:0 0 auto;min-height:38px;padding:8px 12px}
+.share-more{width:100%;margin-top:10px;justify-content:center}
+@media (max-width:640px){
+  .share-backdrop{align-items:flex-end;padding:0}
+  .share-card{max-width:none;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  .share-backdrop,.share-card,.share-net{transition:none}
+}
 
 /* about */
 .about{background:var(--blush);position:relative;overflow:hidden}
