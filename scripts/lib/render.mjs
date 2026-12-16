@@ -18,14 +18,33 @@ const arrow = `<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg>`
 
 const areaMap = (data) => Object.fromEntries(data.areas.map((a) => [a.id, a]));
 
-function split(text, offset = 0) {
+function split(text, offset = 0, highlightOr = false) {
   return String(text)
     .split(" ")
-    .map(
-      (word, i) =>
-        `<span class="w"><span style="--i:${i + offset}">${e(word)}</span></span>`
-    )
+    .map((word, i) => {
+      const isOr = highlightOr && /^ou$/i.test(word);
+      return `<span class="w"><span style="--i:${i + offset}"${isOr ? ' class="or-word"' : ""}>${e(word)}</span></span>`;
+    })
     .join(" ");
+}
+
+function highlightOrText(text) {
+  return e(text).replace(/\b(ou)\b/gi, '<span class="or-word">$1</span>');
+}
+
+function cardBadges(course) {
+  const badges = [];
+  if (course.options?.length) {
+    badges.push('<span class="card-badge card-badge-choice">Escolha 1 curso (um ou outro)</span>');
+  }
+  if (course.materialHighlight) {
+    badges.push('<span class="card-badge card-badge-red">Não precisa comprar material · ganha kit</span>');
+  } else if (course.materialFromSchool) {
+    badges.push('<span class="card-badge card-badge-red">Material utilizado da escola</span>');
+  } else if (course.materials?.length) {
+    badges.push('<span class="card-badge card-badge-red">Lista de materiais do aluno</span>');
+  }
+  return badges.length ? `<div class="card-badges">${badges.join("")}</div>` : "";
 }
 
 function jsonLdScript(obj) {
@@ -250,9 +269,10 @@ function card(course, index, root, data, featured = false) {
       : `${course.name} na Escola Teruya. Veja horários e informações:`;
   return `<article class="card" style="--d:${(index % 3) * 55}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${featured ? "" : " data-reveal"}>
     <a class="card-main" href="${courseHref}">
-      <div class="ph"><img loading="lazy" decoding="async" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"><span class="reel-tag">${e(areaLabel)}${course.materialFromSchool ? " · Material incluso" : ""}</span></div>
+      <div class="ph"><img loading="lazy" decoding="async" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"><span class="reel-tag">${e(areaLabel)}${course.materialHighlight ? " · Ganha kit de material" : course.materialFromSchool ? " · Material da escola" : ""}</span></div>
       <div class="body">
-        <h3>${e(course.name)}</h3>
+        <h3>${course.options?.length ? highlightOrText(course.name) : e(course.name)}</h3>
+        ${cardBadges(course)}
         ${featured ? featuredPlan(course, min) : `<p class="card-summary">${e(course.summary)}</p>
         <div class="meta">${e(meta)}</div>
         <div class="price">${
@@ -392,6 +412,47 @@ function about(data, root) {
   </section>`;
 }
 
+function alumni(data, root) {
+  const al = data.alumni;
+  const s = data.school;
+  const wa = waLink("Olá! Vi os relatos de ex-alunos no site e quero saber sobre as próximas turmas.", s.whatsapp);
+  return `<section class="block alumni" id="depoimentos" aria-labelledby="alumni-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal>${e(al.eyebrow)}</p>
+          <h2 id="alumni-title" data-split data-reveal>${split(al.title)} <em>${e(al.titleAccent)}</em></h2>
+          <p class="lead" data-reveal style="--d:.15s">${e(al.lead)}</p>
+        </div>
+        <a class="link-arrow" href="${root}cursos/index.html">Ver os ${data.courses.length} cursos${arrow}</a>
+      </div>
+      <div class="alumni-grid">${al.items
+        .map(
+          (item, i) => `
+        <article class="alumni-card${item.featured ? " is-featured" : ""}" data-reveal style="--d:${(i % 3) * 80}ms">
+          <div class="alumni-outcome">${e(item.outcome)}</div>
+          <blockquote>
+            <p>“${e(item.quote)}”</p>
+          </blockquote>
+          <div class="alumni-meta">
+            <div>
+              <strong>${e(item.author)}</strong>
+              <span>${e(item.context)}</span>
+            </div>
+            <a class="alumni-source" href="${e(item.url)}" target="_blank" rel="noopener" aria-label="Ver comentário original de ${e(item.author)} no YouTube">Ver no YouTube${arrow}</a>
+          </div>
+        </article>`
+        )
+        .join("")}
+      </div>
+      <div class="alumni-foot" data-reveal>
+        <p class="alumni-note">${icon("info")}<span>${e(al.note)}</span></p>
+        <a class="btn btn-wa btn-sm" href="${e(wa)}" target="_blank" rel="noopener">${icon("wa")}Quero saber da próxima turma</a>
+      </div>
+    </div>
+  </section>`;
+}
+
 function insta(data, root) {
   const s = data.school;
   const instaData = data.instagramSection;
@@ -500,6 +561,7 @@ function renderHome(data, ctx) {
     </div>
   </section>
   ${about(data, root)}
+  ${alumni(data, root)}
   ${insta(data, root)}
   ${contact(data, root)}`;
 
@@ -644,22 +706,59 @@ function renderCourse(data, course, ctx) {
       ${notice}`;
 
   const optionsSection = course.options?.length
-    ? `<div class="options"><b>Opções deste curso</b><ul>${course.options
-        .map((o) => `<li>${e(o)}</li>`)
-        .join("")}</ul></div>`
+    ? `<div class="options" role="note" aria-label="Escolha um curso por matrícula">
+        <div class="options-head">
+          <b>Atenção: escolha 1 curso por matrícula (um ou outro)</b>
+          <p>Os valores abaixo valem para <strong>um curso por vez</strong> — não incluem as opções juntas.</p>
+        </div>
+        <ul class="options-list">${course.options
+          .map(
+            (o, i) =>
+              `${i > 0 ? '<li class="or-sep" aria-hidden="true">OU</li>' : ""}<li class="opt-item">${e(o)}</li>`
+          )
+          .join("")}</ul>${
+            course.slug === "mega-hair-ou-trancas-afro"
+              ? `<p class="options-pack">Quer fazer os dois juntos? <a class="link-arrow" href="${root}cursos/pacote-mega-hair-e-trancas-afro/index.html">Ver Pacote Mega Hair + Tranças Afro${arrow}</a></p>`
+              : ""
+          }
+      </div>`
+    : "";
+
+  const materialCallout = course.materialHighlight
+    ? `<div class="material-callout" role="note">
+        ${icon("info")}
+        <div>
+          <strong>${e(course.materialHighlight)}</strong>
+          <span>Você não precisa comprar material à parte para começar as aulas.</span>
+        </div>
+      </div>`
+    : course.materialFromSchool
+      ? `<div class="material-callout" role="note">
+          ${icon("info")}
+          <div>
+            <strong>Material utilizado da escola</strong>
+            <span>O material usado nas aulas práticas deste curso é fornecido pela escola.</span>
+          </div>
+        </div>`
+      : "";
+
+  const materialsSection = course.materials?.length
+    ? `<div class="materials-box" id="materiais">
+        <div class="materials-head">
+          <span class="materials-eyebrow">${icon("info")}Materiais necessários do aluno</span>
+          <h3>Lista de materiais do aluno</h3>
+          <p>Estes materiais são de responsabilidade do aluno e necessários para acompanhar o curso.</p>
+        </div>
+        <ul>${course.materials
+          .map((m) => `<li${/obrigat[oó]ri/i.test(m) ? ' class="is-mandatory"' : ""}>${e(m)}</li>`)
+          .join("")}</ul>
+      </div>`
     : "";
 
   const subjectsSection = course.subjects?.length
     ? `<div class="subjects">
         <div><h2 style="font-size:clamp(28px,3.4vw,40px)" data-split data-reveal>${split("O que você vai aprender")}</h2><p class="lead">Disciplinas teóricas e práticas.</p></div>
-        <div><ul>${course.subjects.map((s) => `<li>${e(s)}</li>`).join("")}</ul>
-        ${
-          course.materials?.length
-            ? `<details class="materials"><summary>Lista de materiais do aluno</summary><ul>${course.materials
-                .map((m) => `<li>${e(m)}</li>`)
-                .join("")}</ul></details>`
-            : ""
-        }</div>
+        <div><ul>${course.subjects.map((s) => `<li>${e(s)}</li>`).join("")}</ul></div>
       </div>`
     : "";
 
@@ -675,21 +774,27 @@ function renderCourse(data, course, ctx) {
       <div class="crumbs"><a href="${root}index.html">Início</a> / <a href="${root}cursos/index.html">Cursos</a> / <a href="${root}cursos/index.html?area=${e(area)}#filters">${e(areaLabel)}</a></div>
       <div class="cols">
         <div>
-          <h1 data-split>${split(course.name)}</h1>
+          <h1 data-split>${split(course.name, 0, Boolean(course.options?.length))}</h1>
           <p class="summary">${e(course.summary)}</p>
           <div class="tags">${
             min !== null
               ? `<span class="tag tag-price num">Parcelas a partir de R$ ${brl(min)}</span>`
               : ""
+          }${course.options?.length ? '<span class="tag tag-choice">Escolha 1 curso (um ou outro)</span>' : ""}${
+            course.materialHighlight
+              ? '<span class="tag tag-red">Não é necessário comprar material · ganha kit</span>'
+              : course.materialFromSchool
+                ? '<span class="tag tag-red">Material utilizado da escola</span>'
+                : course.materials?.length
+                  ? '<a class="tag tag-red" href="#materiais">Materiais necessários do aluno ↓</a>'
+                  : ""
           }${course.areas
             .map((a) => `<span class="tag">${e(areas[a]?.label ?? a)}</span>`)
             .join("")}${
             course.plans.length
               ? `<span class="tag num">${course.plans.length} ${course.plans.length > 1 ? "planos" : "plano"}</span>`
               : ""
-          }<span class="tag">Diploma ou certificado</span>${
-            course.materialFromSchool ? '<span class="tag">Material da escola</span>' : ""
-          }</div>
+          }<span class="tag">Diploma ou certificado</span></div>
           <div class="ctas">
             <a class="btn btn-wa" href="${e(courseWa)}" target="_blank" rel="noopener">${icon("wa")}Quero esse curso</a>
             <a class="btn btn-outline" href="#planos">Ver planos e valores</a>
@@ -704,7 +809,9 @@ function renderCourse(data, course, ctx) {
     <div class="wrap">
       <h2 style="margin-bottom:28px" data-split data-reveal>${split("Planos e valores")}</h2>
       ${optionsSection}
+      ${materialCallout}
       ${plansSection}
+      ${materialsSection}
       ${subjectsSection}
       ${relatedSection}
     </div>

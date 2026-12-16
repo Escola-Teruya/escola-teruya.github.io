@@ -57,6 +57,7 @@ test("home tem a ordem das seções, marca, contato e formulário completos", ()
     'class="block about"',
     'id="premio"',
     'id="reportagem"',
+    'id="depoimentos"',
     'class="block insta"',
     'id="contato"',
   ];
@@ -384,4 +385,47 @@ test("premiação e reportagem aparecem fora da galeria e têm acesso direto", (
   assert.ok(news.includes("24 de novembro de 2017"));
   assert.ok(news.includes("3min48s"));
   assert.equal(news.split(`href="https://www.youtube.com/watch?v=${data.story.video.youtubeId}"`).length, 3);
+});
+
+test("seção de ex-alunos exibe relatos reais com autoria e link para o comentário original", () => {
+  const home = read("index.html");
+  const section = home.split('id="depoimentos"')[1].split("</section>")[0];
+  assert.ok(data.alumni.items.length >= 3);
+  assert.ok(section.includes(data.alumni.eyebrow));
+  assert.ok(section.includes(data.alumni.note));
+  for (const item of data.alumni.items) {
+    assert.match(item.url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+&lc=[\w.-]+$/);
+    assert.ok(section.includes(item.author), `autor ausente: ${item.author}`);
+    assert.ok(section.includes(item.outcome), `destaque ausente: ${item.outcome}`);
+    assert.ok(section.includes(`href="${item.url.replace(/&/g, "&amp;")}"`), `link ausente: ${item.url}`);
+  }
+});
+
+test("cursos 'ou' deixam claro um curso por matrícula e materiais aparecem em destaque vermelho", () => {
+  for (const slug of [
+    "iniciante-corte-e-escova-ou-quimica",
+    "reciclagem-corte-escova-quimica-escovista",
+    "mega-hair-ou-trancas-afro",
+  ]) {
+    const html = read(`cursos/${slug}/index.html`);
+    assert.ok(html.includes("Escolha 1 curso (um ou outro)"), `tag ausente em ${slug}`);
+    assert.ok(html.includes('class="or-sep"'), `separador OU ausente em ${slug}`);
+    assert.ok(html.includes('class="or-word"'), `destaque ou ausente em ${slug}`);
+  }
+  for (const slug of [
+    "alongamento-de-unhas",
+    "esmaltacao-em-gel",
+    "design-de-sobrancelhas",
+    "maquiagem",
+  ]) {
+    const html = read(`cursos/${slug}/index.html`);
+    assert.ok(html.includes('class="material-callout"'), `callout vermelho ausente em ${slug}`);
+    assert.ok(html.includes("Material utilizado da escola"), `aviso de material ausente em ${slug}`);
+  }
+  const cilios = read("cursos/alongamento-de-cilios/index.html");
+  assert.ok(cilios.includes('class="material-callout"'));
+  assert.ok(cilios.includes("Não é necessário comprar material"));
+  const barbeiro = read("cursos/barbeiro/index.html");
+  assert.ok(barbeiro.includes('class="materials-box" id="materiais"'));
+  assert.ok(barbeiro.includes('class="tag tag-red" href="#materiais"'));
 });

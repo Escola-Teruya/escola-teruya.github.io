@@ -25,6 +25,17 @@ Copiadas das imagens que a escola já havia publicado no site antigo (Wix), com 
 - Os três registros históricos acima foram identificados pelo usuário como cenas em que aparece o fundador da escola, José Teruya.
 - `assets/img/escola/video-poster.jpg` — capa do vídeo “Há 50 anos formando cabeleireiros” (YouTube `8JRL2qGIKdQ`), usado como pôster antes do clique.
 
+## Relatos de ex-alunos (`#depoimentos`)
+
+Comentários públicos publicados por ex-alunos no YouTube, consultados em 16/12/2026. Cada card exibe o identificador público do autor e link direto para o comentário original (`&lc=...`), com pequenos ajustes ortográficos/de pontuação e cortes marcados por `[…]`:
+
+- `@studioafromania` — [comentário no vídeo de Joseane Oliveira (`2w11gXPtI4A`)](https://www.youtube.com/watch?v=2w11gXPtI4A&lc=UgzGQCgWidxwOQjo0IB4AaABAg).
+- `@eldesalexandrino` — [comentário no vídeo de Sara de Andrade (`HlKSzLnRw7c`)](https://www.youtube.com/watch?v=HlKSzLnRw7c&lc=Ugy4SAM66KAqPEjxsW14AaABAg).
+- `@Marcos-nm4vl` — [comentário no vídeo de Sara de Andrade (`HlKSzLnRw7c`)](https://www.youtube.com/watch?v=HlKSzLnRw7c&lc=Ugx6FA4ySA4LF9cUQn54AaABAg).
+- `@elzavieira2201` — [comentário na reportagem do Jornal da Gazeta (`8JRL2qGIKdQ`)](https://www.youtube.com/watch?v=8JRL2qGIKdQ&lc=UgxOvgnji52OqtU_a1V4AaABAg).
+- `Sara de Andrade (@Saradeandradee)` — [comentário no vídeo `HlKSzLnRw7c`](https://www.youtube.com/watch?v=HlKSzLnRw7c&lc=UgwnLDpfbndNkBQ4y6V4AaABAg.8bpeq6fbvww8bqnTdPMRzr).
+- `@LeticiaSilva-cp6uz` — [comentário na reportagem do Jornal da Gazeta (`8JRL2qGIKdQ`)](https://www.youtube.com/watch?v=8JRL2qGIKdQ&lc=UgyDSIiDDp7gXDWVGcl4AaABAg).
+
 ## Instagram `@escolateruyacentro`
 
 Seleção do perfil público em 16/12/2026. As duas miniaturas têm crédito visível e link para a publicação de origem.

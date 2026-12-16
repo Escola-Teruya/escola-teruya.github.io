@@ -112,6 +112,7 @@ export function validateSiteData(data, root = process.cwd()) {
     if (c.subjects !== undefined && !Array.isArray(c.subjects)) fail(`${at}.subjects inválido`);
     if (c.materials !== undefined && !Array.isArray(c.materials)) fail(`${at}.materials inválido`);
     if (c.options !== undefined && !Array.isArray(c.options)) fail(`${at}.options inválido`);
+    if (c.materialHighlight !== undefined) requireString(c.materialHighlight, `${at}.materialHighlight`);
   }
 
   if (!Array.isArray(data.featuredSlugs) || data.featuredSlugs.length !== 6) {
@@ -154,6 +155,23 @@ export function validateSiteData(data, root = process.cwd()) {
   requireString(st.video?.title, "story.video.title");
   requireString(st.video?.alt, "story.video.alt");
   requireImage(root, st.video.poster, "story.video.poster");
+
+  const al = data.alumni;
+  if (!al || typeof al !== "object") fail("alumni ausente");
+  for (const field of ["eyebrow", "title", "titleAccent", "lead", "note"]) {
+    requireString(al[field], `alumni.${field}`);
+  }
+  if (!Array.isArray(al.items) || al.items.length < 3) {
+    fail("alumni.items deve ter ao menos 3 relatos");
+  }
+  for (const [i, item] of al.items.entries()) {
+    for (const field of ["outcome", "quote", "author", "context", "url"]) {
+      requireString(item[field], `alumni.items[${i}].${field}`);
+    }
+    if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+&lc=[\w.-]+$/.test(item.url)) {
+      fail(`alumni.items[${i}].url deve apontar para um comentário público no YouTube`);
+    }
+  }
 
   const insta = data.instagramSection;
   if (!insta || typeof insta !== "object") fail("instagramSection ausente");

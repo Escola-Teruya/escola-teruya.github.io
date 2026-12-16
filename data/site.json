@@ -54,7 +54,7 @@
     [
       "Mais de 45 mil",
       "profissionais formados",
-      "sobre"
+      "depoimentos"
     ],
     [
       "Prêmio internacional",
@@ -436,7 +436,7 @@
         "cabelo",
         "quimica"
       ],
-      "summary": "Para quem está começando: escolha entre corte e escova ou química capilar.",
+      "summary": "Escolha 1 curso por matrícula: Corte e Escova ou Química Capilar (um curso por vez, não inclui os dois juntos).",
       "photo": "assets/img/cursos/nb-iniciante-corte.jpg",
       "photoAlt": "Tesoura alinhando as pontas de uma mecha de cabelo molhado",
       "plans": [
@@ -472,6 +472,10 @@
           "price": 315,
           "paymentType": "cartão"
         }
+      ],
+      "options": [
+        "Corte e Escova (iniciante)",
+        "Química Capilar (iniciante)"
       ]
     },
     {
@@ -481,7 +485,7 @@
         "cabelo",
         "quimica"
       ],
-      "summary": "Reciclagem de corte e escova, química ou escovista, para iniciantes ou para quem quer se atualizar.",
+      "summary": "Escolha 1 curso por matrícula: Reciclagem de Corte e Escova, Química ou Escovista (um curso por vez).",
       "photo": "assets/img/cursos/nb-reciclagem-cabelo.jpg",
       "photoAlt": "Escova redonda modelando as pontas de cabelos castanhos",
       "plans": [
@@ -702,7 +706,7 @@
       "areas": [
         "cabelo"
       ],
-      "summary": "Aprenda a aplicar mega hair ou a fazer tranças afro.",
+      "summary": "Escolha 1 curso por matrícula: Mega Hair ou Tranças Afro (um curso por vez). Quer os dois juntos? Veja o Pacote Mega Hair + Tranças Afro.",
       "photo": "assets/img/cursos/nb-trancas.jpg",
       "photoAlt": "Mãos formando tranças afro junto à raiz do cabelo",
       "plans": [
@@ -724,6 +728,10 @@
           "paymentType": "cartão",
           "mode": "VIP"
         }
+      ],
+      "options": [
+        "Mega Hair",
+        "Tranças Afro"
       ]
     },
     {
@@ -963,7 +971,8 @@
           "price": 267,
           "paymentType": "cartão"
         }
-      ]
+      ],
+      "materialHighlight": "Não é necessário comprar material — você ganha o kit de material."
     },
     {
       "slug": "lash-lifting",
@@ -1076,6 +1085,58 @@
       "source": "https://www.escolateruya.com.br/#about",
       "original": "assets/img/escola/premio-2015-original.jpg"
     }
+  },
+  "alumni": {
+    "eyebrow": "Quem já passou pela Teruya",
+    "title": "De aluno a",
+    "titleAccent": "profissional",
+    "lead": "Relatos públicos de ex-alunos publicados no YouTube — de quem montou o próprio salão a quem se formou décadas atrás.",
+    "note": "Comentários públicos publicados por ex-alunos no YouTube, com pequenos ajustes de pontuação e trechos indicados por […]. Cada relato leva direto ao comentário original.",
+    "items": [
+      {
+        "featured": true,
+        "outcome": "Hoje tem o próprio salão",
+        "quote": "Fiz na Teruya da Rio Branco, na República, no centro de São Paulo […] foi muito bom: hoje eu tenho meu salão, atendo minhas clientes, faço todos os estilos de trança e mega hair […] super recomendo, o segredo é treinar e treinar muito.",
+        "author": "@studioafromania",
+        "context": "Tranças e Mega Hair · Unidade Centro",
+        "url": "https://www.youtube.com/watch?v=2w11gXPtI4A&lc=UgzGQCgWidxwOQjo0IB4AaABAg"
+      },
+      {
+        "outcome": "Renda com a profissão",
+        "quote": "Fiz de cabeleireiro masculino, hoje ganho bastante dinheiro. Muito obrigado, Escola Teruya, a melhor.",
+        "author": "@eldesalexandrino",
+        "context": "Cabeleireiro Masculino",
+        "url": "https://www.youtube.com/watch?v=HlKSzLnRw7c&lc=Ugy4SAM66KAqPEjxsW14AaABAg"
+      },
+      {
+        "outcome": "Voltou pela prática real",
+        "quote": "Teruya é ótima, tem aulas boas de verdade e você coloca em prática. […] Cheguei a voltar para a Teruya, lá você faz muita escova e corte, sai com uma boa bagagem. […] Recomendo como a melhor opção.",
+        "author": "@Marcos-nm4vl",
+        "context": "Corte e Escova",
+        "url": "https://www.youtube.com/watch?v=HlKSzLnRw7c&lc=Ugx6FA4ySA4LF9cUQn54AaABAg"
+      },
+      {
+        "outcome": "Do básico ao aperfeiçoamento",
+        "quote": "A minha escola desde o básico ao aperfeiçoamento. Saí cabeleireira formada, sem dúvidas, até hoje com orgulho […] super indico, as coisas que são de sucesso hoje aprendi há muitos anos.",
+        "author": "@elzavieira2201",
+        "context": "Cabeleireira · formada há mais de 18 anos",
+        "url": "https://www.youtube.com/watch?v=8JRL2qGIKdQ&lc=UgxOvgnji52OqtU_a1V4AaABAg"
+      },
+      {
+        "outcome": "Prática diária no salão-escola",
+        "quote": "Sobre modelos, no Teruya você não precisa levar, você vai atender clientes do salão-escola todos os dias.",
+        "author": "Sara de Andrade (@Saradeandradee)",
+        "context": "Curso de Cabeleireira",
+        "url": "https://www.youtube.com/watch?v=HlKSzLnRw7c&lc=UgwnLDpfbndNkBQ4y6V4AaABAg.8bpeq6fbvww8bqnTdPMRzr"
+      },
+      {
+        "outcome": "Referência há gerações",
+        "quote": "Fiz o curso na Teruya há aproximadamente 35 anos, foi uma das escolas em que mais aprendi.",
+        "author": "@LeticiaSilva-cp6uz",
+        "context": "Ex-aluna há 35 anos",
+        "url": "https://www.youtube.com/watch?v=8JRL2qGIKdQ&lc=UgyDSIiDDp7gXDWVGcl4AaABAg"
+      }
+    ]
   },
   "instagramSection": {
     "title": "A Teruya no Instagram",
