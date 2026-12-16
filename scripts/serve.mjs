@@ -21,8 +21,13 @@ const types = {
 };
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, "http://localhost");
-  let pathname = decodeURIComponent(url.pathname);
+  try {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  } catch {
+    pathname = decodeURIComponent((req.url || "/").split("?")[0]).replace(/^\/+/, "/");
+  }
   if (pathname.includes("..")) {
     res.writeHead(400).end("Bad request");
     return;
@@ -43,6 +48,10 @@ const server = http.createServer((req, res) => {
   }
   res.writeHead(200, { "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream" });
   fs.createReadStream(file).pipe(res);
+  } catch {
+    if (!res.headersSent) res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Bad request");
+  }
 });
 
 server.listen(port, "0.0.0.0", () => {
