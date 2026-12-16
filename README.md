@@ -69,10 +69,10 @@ O folheto impresso é a fonte oficial dos valores. A transcrição usada na mont
 ### Textos, contato e horários
 
 - Dados da escola (WhatsApp, e-mail, endereço, horários, redes, portal, aviso de preços): objeto `school`.
-- História, galeria e vídeo: objeto `story`.
+- O objeto `story` reúne história, galeria, premiação (`award`) e reportagem (`video`). A imagem com `award: true` aparece na seção do prêmio. O campo `award.original` aponta para o arquivo de acervo sem tratamento.
 - Textos da abertura e fotos do carrossel: `hero`; prova de tradição: `proof`; Instagram: `instagramSection`.
 - Outras unidades: `school.otherUnits`.
-- A barra fixa do celular exibe o botão de WhatsApp (e opcionalmente um botão Ligar caso `school.phones` tenha telefones cadastrados).
+- Na página inicial do celular, o WhatsApp fica na navegação superior. Nas demais páginas, a barra fixa exibe o botão de WhatsApp (e opcionalmente um botão Ligar caso `school.phones` tenha telefones cadastrados).
 
 ### Fotos e logo
 
@@ -84,7 +84,9 @@ O folheto impresso é a fonte oficial dos valores. A transcrição usada na mont
 
 Para trocar uma foto, substitua o arquivo mantendo o mesmo nome ou atualize o caminho no JSON. Prefira JPEG de até ~1400 px de largura (hero) e ~900 px (cartões). O crédito e a origem de cada imagem devem ser atualizados em `CREDITS.md`.
 
-> **Observação:** a tentativa de baixar fotos públicas do Instagram `@escolateruyacentro` encontrou a tela de login do Instagram, então as fotos atuais da seção Instagram são imagens de licença livre do Pexels já usadas no protótipo. Para usar fotos reais do Instagram, salve as imagens manualmente no celular/computador, coloque em `assets/img/insta/` e troque os nomes em `data/site.json`.
+Nas imagens ilustrativas, enquadre de perto a técnica, as mãos ou as ferramentas. Para mostrar as instalações, use fotos reais da escola.
+
+A seção “A Teruya no Instagram” usa publicações reais com crédito e link para o original. Cada item de `instagramSection.items` tem `image`, `alt`, `caption`, `author` e `url`. Os recortes ilustrativos `nb-*.jpg` ficam reservados às categorias de cursos.
 
 ## Publicação no GitHub Pages
 

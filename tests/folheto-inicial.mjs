@@ -133,13 +133,15 @@ check("história, contato e unidades seguem o combinado", () => {
   const story = data.story.paragraphs.join(" ");
   assert.match(story, /1965/);
   assert.match(story, /45 mil/);
-  assert.match(story, /2015/);
+  assert.equal(data.story.award.year, 2015);
   assert.match(story, /São Paulo e em Santo André/);
   assert.doesNotMatch(story, /cinco unidades/i);
   const allText = JSON.stringify(data);
   assert.doesNotMatch(allText, /taxa zero de matrícula/i);
-  assert.doesNotMatch(allText, /autorização em nível técnico/i);
-  assert.doesNotMatch(allText, /Secretaria de Educação/i);
+  assert.match(story, /José Teruya/);
+  assert.match(story, /primeiro curso para cabeleireiro feminino e masculino/);
+  assert.match(story, /autorização em nível técnico pelo Ministério da Educação/i);
+  assert.match(story, /diploma reconhecido também pela Secretaria de Educação do Estado de São Paulo/i);
   assert.equal(data.school.whatsapp, "5511932806262");
   assert.equal(data.school.email, "escolateruya.centro@gmail.com");
   assert.ok(!data.school.hours.some((h) => /s[aá]bado/i.test(h.days)));
@@ -150,16 +152,17 @@ check("história, contato e unidades seguem o combinado", () => {
   assert.equal(data.school.copyright, "© 2026 Escola Teruya · Unidade Centro");
 });
 
-check("galeria tem as três legendas corrigidas", () => {
-  assert.equal(data.story.gallery.length, 3);
+check("galeria tem as legendas corrigidas", () => {
+  assert.equal(data.story.gallery.length, 4);
   const captions = data.story.gallery.map((g) => g.caption);
   assert.equal(
-    captions[0],
-    "Entrega do prêmio Best Continental Academy, da Intercoiffure Mondial, em 2015."
+    captions[1],
+    "Entrega do prêmio à Escola Teruya, em 2015."
   );
-  assert.doesNotMatch(captions[0], /Paris/);
-  assert.equal(captions[1], "Aula prática no salão da escola, com alunos atendendo modelos.");
-  assert.equal(captions[2], "Salão de aulas práticas da escola.");
+  assert.doesNotMatch(captions[1], /Paris/);
+  assert.equal(captions[0], "O fundador José Teruya anota orientações durante uma aula prática.");
+  assert.equal(captions[2], "Demonstração de corte em modelo durante uma aula.");
+  assert.equal(captions[3], "Finalização de penteado em modelo durante uma demonstração.");
 });
 
 check("páginas geradas refletem as regras do folheto", () => {
@@ -192,7 +195,7 @@ check("páginas geradas refletem as regras do folheto", () => {
 
   for (const slug of ["lash-lifting"]) {
     const html = read(`cursos/${slug}/index.html`);
-    assert.ok(html.includes("Consulte valores"));
+    assert.ok(html.includes("Valores sob consulta"));
     assert.ok(html.includes("Consultar valores"));
     assert.ok(!html.includes('class="plans"'));
     assert.ok(!html.includes("<table"));

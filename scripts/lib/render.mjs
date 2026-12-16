@@ -28,17 +28,6 @@ function split(text, offset = 0) {
     .join(" ");
 }
 
-function lines(list) {
-  let offset = 0;
-  return list
-    .map((line) => {
-      const html = `<span class="ln">${split(line, offset)}</span>`;
-      offset += line.split(" ").length;
-      return html;
-    })
-    .join(" ");
-}
-
 function jsonLdScript(obj) {
   return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 }
@@ -57,6 +46,16 @@ function organizationLd(data, baseAbs) {
     telephone: s.phones?.[0]?.href.replace("tel:", "") || `+${s.whatsapp}`,
     email: s.email,
     foundingDate: String(s.foundingYear),
+    award: `${data.story.award.name} — ${data.story.award.organization} (${data.story.award.year})`,
+    subjectOf: {
+      "@type": "VideoObject",
+      name: data.story.video.title,
+      url: `https://www.youtube.com/watch?v=${data.story.video.youtubeId}`,
+      thumbnailUrl: `${baseAbs}/${data.story.video.poster}`,
+      uploadDate: data.story.video.published,
+      description: data.story.video.description,
+      publisher: { "@type": "Organization", name: data.story.video.publisher },
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: s.address.line1,
@@ -140,6 +139,7 @@ ${canonical ? `<meta property="og:url" content="${e(canonical)}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..800&display=swap" rel="stylesheet">
+${page === "home" ? '<link rel="preload" href="assets/fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>' : ""}
 <link rel="stylesheet" href="${css}">
 <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");window.__siteFailed=false;window.__siteFail=function(){if(window.__siteFailed)return;window.__siteFailed=true;document.documentElement.classList.remove("js","anim");document.documentElement.classList.add("no-js")};window.__siteBoot=setTimeout(window.__siteFail,4000)</script>
 ${graph ? jsonLdScript(graph) : ""}
@@ -161,6 +161,7 @@ ${SPRITE}
       <a href="${root}cursos/index.html" data-nav="cursos"${active === "cursos" ? ' aria-current="page"' : ""}>Cursos</a>
       <a href="${e(homeHref)}#sobre" data-nav="sobre">Sobre</a>
       <a href="${e(homeHref)}#contato" data-nav="contato">Contato</a>
+      ${page === "home" ? `<a class="mobile-wa" href="${e(waLink("Olá! Gostaria de informações sobre os cursos da unidade Centro.", data.school.whatsapp))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
     </nav>
     <a class="btn btn-wa btn-sm" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", data.school.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}WhatsApp</a>
   </div>
@@ -171,7 +172,7 @@ ${body}
 </main>
 
 ${footer(data, root, homeHref)}
-${actionbar(data)}
+${page === "home" ? "" : actionbar(data)}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="${js}" defer onerror="window.__siteFail&&window.__siteFail()"></script>
 </body>
@@ -202,7 +203,7 @@ function footer(data, root, homeHref) {
     </div>
     <div class="legal">
       <span>${e(s.copyright)}</span>
-      <span>Valores sujeitos a alteração. Confirme pelo WhatsApp.</span>
+      <span>Valores sujeitos a alteração. Confirmação pelo WhatsApp.</span>
     </div>
   </div>
   <div class="mark" aria-hidden="true" data-reveal></div>
@@ -219,7 +220,21 @@ function actionbar(data) {
 </div>`;
 }
 
-function card(course, index, root, data, reveal = true) {
+function featuredPlan(course, min) {
+  const plan = course.plans.find(p => p.price === min);
+  if (!plan) return '<div class="price">Valores sob consulta</div>';
+  const payment = plan.paymentType === "mensal"
+    ? `${plan.installments} ${plan.installments === 1 ? "mensalidade" : "mensalidades"} de R$ ${brl(plan.price)}`
+    : `${planValue(plan)} ${paymentLabel(plan)}`.trim();
+  const details = [planLabel(plan), plan.workloadHours && `${plan.workloadHours}h`, plan.schedule];
+  const count = course.plans.length;
+  return `<div class="meta">${e(details.filter(Boolean).join(" · "))}</div>
+    <div class="price"><b class="num">${e(payment)}</b>
+      <span class="go">${count > 1 ? `Ver os ${count} planos` : "Ver curso"}${arrow}</span>
+    </div>`;
+}
+
+function card(course, index, root, data, featured = false) {
   const areas = areaMap(data);
   const min = minInstallment(course);
   const count = course.plans.length;
@@ -233,24 +248,24 @@ function card(course, index, root, data, reveal = true) {
     min !== null
       ? `${course.name} na Escola Teruya (parcelas a partir de R$ ${brl(min)}). Veja os planos:`
       : `${course.name} na Escola Teruya. Veja horários e informações:`;
-  return `<article class="card" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${reveal ? " data-reveal" : ""}>
+  return `<article class="card" style="--d:${(index % 3) * 90}ms" data-search="${e(searchText(course, areas))}" data-areas="${e(course.areas.join(" "))}"${featured ? "" : " data-reveal"}>
     <a class="card-main" href="${courseHref}">
       <div class="ph"><img loading="lazy" decoding="async" src="${root}${e(course.photo)}" alt="${e(course.photoAlt)}"><span class="reel-tag">${e(areaLabel)}${course.materialFromSchool ? " · Material incluso" : ""}</span></div>
       <div class="body">
         <h3>${e(course.name)}</h3>
-        <p class="card-summary">${e(course.summary)}</p>
+        ${featured ? featuredPlan(course, min) : `<p class="card-summary">${e(course.summary)}</p>
         <div class="meta">${e(meta)}</div>
         <div class="price">${
           min !== null
             ? `<span>Parcelas a partir de <b class="num">R$ ${brl(min)}</b></span>`
-            : "<span>Consulte valores</span>"
-        }<span class="go">Ver curso${arrow}</span></div>
+            : "<span>Valores sob consulta</span>"
+        }<span class="go">Ver curso${arrow}</span></div>`}
       </div>
     </a>
-    <div class="reel-rail" aria-label="Ações rápidas para ${e(course.name)}">
+    ${featured ? "" : `<div class="reel-rail" aria-label="Ações rápidas para ${e(course.name)}">
       <a class="rail-btn rail-wa" href="${e(courseWa)}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre ${e(course.name)}">${icon("wa")}<span>WhatsApp</span></a>
-      <button class="rail-btn rail-share" type="button" data-share-title="${e(course.name)}" data-share-text="${e(shareText)}" data-share-url="${courseHref}" aria-label="Compartilhar ${e(course.name)}">${icon("share")}<span>Enviar</span></button>
-    </div>
+      <button class="rail-btn rail-share" type="button" data-share-title="${e(course.name)}" data-share-text="${e(shareText)}" data-share-url="${courseHref}" aria-label="Compartilhar ${e(course.name)}">${icon("share")}<span>Compartilhar</span></button>
+    </div>`}
   </article>`;
 }
 
@@ -267,15 +282,16 @@ function storiesStrip(data, root) {
   return `<nav class="stories" aria-label="Explorar cursos por área">${data.areas
     .map((area) => {
       const thumb = areaThumbs[area.id] || "assets/img/insta/nb-cabeleireiro.jpg";
-      return `<a class="story-ring" href="${root}cursos/index.html?area=${e(area.id)}"><span class="ring"><img loading="lazy" decoding="async" src="${root}${thumb}" alt="Cursos de ${e(area.label)}"></span><span>${e(area.label)}</span></a>`;
+      return `<a class="story-ring" href="${root}cursos/index.html?area=${e(area.id)}"><span class="ring"><img loading="lazy" decoding="async" src="${root}${thumb}" alt="Cursos de ${e(area.label)}" aria-hidden="true"></span><span>${e(area.label)}</span></a>`;
     })
-    .join("")}</nav>`;
+    .join("")}<a class="all-areas link-arrow" href="${root}cursos/index.html">Ver todos${arrow}</a></nav>`;
 }
 
 function hero(data, root) {
   const s = data.school;
   const h = data.hero;
   return `<section class="hero intro" aria-label="Apresentação">
+    <div class="hero-art">
     <div class="slides">${h.slides
       .map(
         (slide, i) =>
@@ -286,32 +302,47 @@ function hero(data, root) {
           }></figure>`
       )
       .join("")}<div class="blade" aria-hidden="true"></div></div>
-    <div class="wrap">
-      <h1 class="split">${lines(h.headlineLines)}</h1>
-      <p class="reveal">${e(h.lead)}</p>
-      <div class="ctas reveal">
-        <a class="btn btn-wa" href="${e(waLink("Olá! Vim pelo site e gostaria de informações sobre os cursos.", s.whatsapp))}" target="_blank" rel="noopener">${icon("wa")}Falar no WhatsApp</a>
-        <a class="btn btn-outline-light" href="${root}cursos/index.html">Ver os ${data.courses.length} cursos</a>
+      <svg class="school-seal" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="59" fill="currentColor"/>
+        <g fill="var(--navy)">
+          <defs>
+            <path id="seal-top" d="M17 60a43 43 0 0 1 86 0"/>
+            <path id="seal-bottom" d="M9 60a51 51 0 0 0 102 0"/>
+          </defs>
+          <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" color="var(--navy)" stroke-width=".8"/>
+          <text><textPath href="#seal-top" startOffset="50%">ESCOLA TERUYA</textPath></text>
+          <text><textPath href="#seal-bottom" startOffset="50%">DESDE ${s.foundingYear}</textPath></text>
+          <path d="m13 57 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" id="seal-star"/>
+          <use href="#seal-star" x="94"/>
+          <g transform="rotate(36 60 60)">
+            <circle cx="49" cy="78" r="6.7" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
+            <circle cx="71" cy="78" r="6.7" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
+            <path d="M52 72 73 32Q74 41 63 61L54 74ZM68 72 47 32Q46 41 57 61L66 74ZM75 83q5 8 12 4l-1-2q-5 2-9-4"/>
+            <circle cx="60" cy="59" r="1.3" fill="var(--peach)"/>
+          </g>
+        </g>
+      </svg>
+      <div class="photo-controls" role="group" aria-label="Fotos das técnicas">
+        ${h.slides.map((slide, i) => `<button type="button" class="photo-choice" aria-label="Foto de ${e(slide.area)}" aria-pressed="${i === 0}"></button>`).join("")}
+        <button type="button" class="pp" aria-label="Pausar a troca de fotos"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
       </div>
     </div>
-    <button type="button" class="pp" aria-label="Pausar a troca de fotos"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <div class="wrap">
+      <h1>${h.headlineLines.map(line => `<span>${e(line)}</span>`).join(" ")}</h1>
+      <p>${e(h.lead)}</p>
+      <a class="btn course-link" href="${root}cursos/index.html">Ver os ${data.courses.length} cursos e valores${arrow}</a>
+      <a class="location" href="#contato">${icon("pin")}Centro de SP · Perto do metrô República</a>
+    </div>
   </section>`;
-}
-
-function ticker(data, root) {
-  const items = data.courses
-    .map(
-      (c) =>
-        `<li><a href="${root}cursos/${c.slug}/index.html">${e(c.name)}</a>${icon("scissors")}</li>`
-    )
-    .join("");
-  const clone = items.replace(/<a /g, '<a tabindex="-1" ');
-  return `<section class="ticker" aria-label="Todos os cursos"><div class="track"><ul>${items}</ul><ul aria-hidden="true">${clone}</ul></div><button type="button" class="pp" aria-label="Pausar a faixa de cursos"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button></section>`;
 }
 
 function about(data, root) {
   const story = data.story;
-  const g0 = story.gallery[0];
+  const { award, video } = story;
+  const photo = story.gallery.find(item => item.award);
+  const gallery = story.gallery.filter(item => !item.award);
+  const g0 = gallery[0];
+  const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
   return `<section class="block about" id="sobre">
     <div class="year" aria-hidden="true">${e(story.year)}</div>
     <div class="wrap">
@@ -319,7 +350,7 @@ function about(data, root) {
         <figure class="gallery" style="margin:0" data-reveal>
           <div class="main" id="g-main"><img loading="lazy" src="${root}${e(g0.image)}" alt="${e(g0.alt)}"></div>
           <figcaption id="g-cap">${e(g0.caption)}</figcaption>
-          <div class="thumbs" role="group" aria-label="Fotos da escola">${story.gallery
+          <div class="thumbs" role="group" aria-label="Fotos da escola">${gallery
             .map(
               (item, i) =>
                 `<button type="button" data-g="${i}" data-src="${root}${e(item.image)}" data-caption="${e(item.caption)}" data-alt="${e(item.alt)}" aria-current="${i === 0}" aria-label="Foto ${i + 1}: ${e(item.caption)}"><img loading="lazy" src="${root}${e(item.image)}" alt="${e(item.alt)}"></button>`
@@ -327,17 +358,35 @@ function about(data, root) {
             .join("")}</div>
         </figure>
         <div class="story" data-reveal style="--d:.12s">
-          <h2 style="margin-bottom:28px" data-split data-reveal>${split(story.title)}</h2>
+          <h2 style="margin-bottom:20px" data-split data-reveal>${split(story.title)}</h2>
           ${story.paragraphs
             .map((p, i) => `<p${i === 0 ? ' class="first"' : ""}>${e(p)}</p>`)
             .join("\n          ")}
         </div>
       </div>
-      <div class="video">
-        <div class="frame" id="video" data-reveal>
-          <img src="${root}${e(story.video.poster)}" alt="${e(story.video.alt)}" loading="lazy">
-          <a data-video="${e(story.video.youtubeId)}" href="https://www.youtube.com/watch?v=${e(story.video.youtubeId)}" target="_blank" rel="noopener"><span class="play">${icon("play")}</span>Assista: ${e(story.video.title)}</a>
-        </div>
+      <div class="coverage">
+        <section id="premio" aria-labelledby="award-title">
+          <h3 id="award-title">Prêmio internacional</h3>
+          <p>Em ${award.year}, a ${e(award.organization)} concedeu à Escola Teruya o prêmio <strong>${e(award.name)}</strong>.</p>
+          <figure>
+            <img src="${root}${e(photo.image)}" alt="${e(photo.alt)}" loading="lazy">
+            <figcaption>${e(photo.caption)} Ampliação com IA.</figcaption>
+          </figure>
+          <div class="sources">
+            <a class="link-arrow" href="${root}${e(award.original)}" target="_blank" rel="noopener">Foto original${arrow}</a>
+            <a class="link-arrow" href="${e(award.source)}" target="_blank" rel="noopener">Fonte da escola${arrow}</a>
+          </div>
+        </section>
+        <section class="video" id="reportagem" aria-labelledby="news-title">
+          <h3 id="news-title">A Teruya no ${e(video.publisher)}</h3>
+          <p>${e(video.description)}</p>
+          <div class="frame" id="video">
+            <img src="${root}${e(video.poster)}" alt="${e(video.alt)}" loading="lazy">
+            <a data-video="${e(video.youtubeId)}" href="${e(watch)}" target="_blank" rel="noopener"><span class="play">${icon("play")}</span><span class="sr">Assistir à reportagem ${e(video.title)}</span></a>
+          </div>
+          <div class="byline"><strong>${e(video.title)}</strong><br>${e(new Date(video.published).toLocaleDateString("pt-BR", { dateStyle: "long", timeZone: "America/Sao_Paulo" }))} · ${e(video.duration)}</div>
+          <a class="link-arrow" href="${e(watch)}" target="_blank" rel="noopener">Assistir no YouTube${arrow}</a>
+        </section>
       </div>
     </div>
   </section>`;
@@ -348,16 +397,15 @@ function insta(data, root) {
   const instaData = data.instagramSection;
   return `<section class="block insta">
     <div class="wrap">
-      <div class="section-head">
-        <div><h2 data-split data-reveal>${split(instaData.title)}</h2><p class="lead" data-reveal style="--d:.15s">${e(instaData.lead)}</p></div>
-        <a class="btn btn-outline" href="${e(s.instagram.url)}" target="_blank" rel="noopener">${icon("ig")}${e(s.instagram.handle)}</a>
+      <div>
+        <h2>${e(instaData.title)}</h2>
+        <a class="link-arrow" href="${e(s.instagram.url)}" target="_blank" rel="noopener">${icon("ig")}${e(s.instagram.handle)}</a>
       </div>
-      <div class="row">${instaData.items
-        .map(
-          (item, i) =>
-            `<a class="tile" data-reveal style="--d:${i * 70}ms" href="${e(s.instagram.url)}" target="_blank" rel="noopener" aria-label="Abrir Instagram da escola"><img loading="lazy" src="${root}${e(item.image)}" alt="${e(item.alt)}">${icon("ig")}</a>`
-        )
-        .join("")}</div>
+      <div class="row">${instaData.items.map(item => `
+        <a class="tile" href="${e(item.url)}" target="_blank" rel="noopener">
+          <img loading="lazy" src="${root}${e(item.image)}" alt="${e(item.alt)}">
+          <b>${e(item.caption)}</b><small>${e(item.author)}</small>
+        </a>`).join("")}</div>
     </div>
   </section>`;
 }
@@ -369,17 +417,17 @@ function contact(data, root) {
   return `<section class="block contact" id="contato" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
       <div class="section-head">
-        <div><h2 data-split data-reveal>${split("Vamos conversar")}</h2><p class="lead" data-reveal style="--d:.15s">Tire suas dúvidas sobre cursos, horários e valores. A gente responde pelo WhatsApp.</p></div>
+        <div><h2 data-split data-reveal>${split("Unidade Centro")}</h2><p class="lead" data-reveal style="--d:.15s">Dúvidas sobre horários, valores ou a próxima turma? A equipe atende pelo WhatsApp.</p></div>
       </div>
       <div class="cols">
         <div>
-          <div class="noscript no-js-note">Para enviar sua mensagem pelo formulário, ative o JavaScript ou fale direto com a escola: <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener">WhatsApp ${e(s.whatsappDisplay)}</a>${s.phones?.length ? ` · <a href="${e(s.phones[0].href)}">${e(s.phones[0].label)}</a>` : ""} · <a href="mailto:${e(s.email)}">${e(s.email)}</a>.</div>
+          <div class="noscript no-js-note">O formulário precisa de JavaScript. Contato direto por <a href="${e(waLink("Olá! Vim pelo site.", s.whatsapp))}" target="_blank" rel="noopener">WhatsApp ${e(s.whatsappDisplay)}</a>${s.phones?.length ? ` · <a href="${e(s.phones[0].href)}">${e(s.phones[0].label)}</a>` : ""} · <a href="mailto:${e(s.email)}">${e(s.email)}</a>.</div>
           <form class="form" id="contact-form" novalidate data-reveal>
-            <h3>Mande sua mensagem</h3>
-            <p class="help">Ao enviar, abrimos o WhatsApp da escola com a sua mensagem pronta.</p>
-            <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" aria-required="true" aria-describedby="e-nome"><div class="err" id="e-nome" role="alert">Digite seu nome.</div></div>
+            <h3>Mensagem para a escola</h3>
+            <p class="help">Você pode revisar a mensagem no WhatsApp antes de enviar.</p>
+            <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" aria-required="true" aria-describedby="e-nome"><div class="err" id="e-nome" role="alert">Falta o seu nome.</div></div>
             <div class="field"><label for="f-curso">Curso de interesse</label>
-              <select id="f-curso" name="curso" aria-required="true" aria-describedby="e-curso"><option value="">Escolha um curso</option><option>Ainda não sei</option>${data.areas
+              <select id="f-curso" name="curso" aria-required="true" aria-describedby="e-curso"><option value="">Curso de interesse</option><option>Ainda não sei</option>${data.areas
                 .map((area) => {
                   const options = data.courses
                     .filter((c) => c.areas[0] === area.id)
@@ -390,10 +438,10 @@ function contact(data, root) {
                     : "";
                 })
                 .join("")}</select>
-              <div class="err" id="e-curso" role="alert">Escolha um curso ou “Ainda não sei”.</div></div>
+              <div class="err" id="e-curso" role="alert">Falta o curso de interesse. A opção “Ainda não sei” também vale.</div></div>
             <div class="field"><label for="f-msg">Mensagem <small>(opcional)</small></label><textarea id="f-msg" name="mensagem" placeholder="Ex.: quero saber quando começa a próxima turma…"></textarea></div>
-            <button class="btn btn-wa" type="submit">${icon("wa")}Enviar pelo WhatsApp</button>
-            <div class="sent" id="sent" role="status" aria-live="polite"><b>Pronto! Abrimos o WhatsApp com a sua mensagem.</b>Se ele não abriu, <a id="sent-link" target="_blank" rel="noopener" href="${e(genericWa)}">toque aqui para abrir</a>.<pre id="sent-text"></pre></div>
+            <button class="btn btn-wa" type="submit">${icon("wa")}Abrir WhatsApp</button>
+            <div class="sent" id="sent" role="status" aria-live="polite"><b>Sua mensagem está pronta.</b>O envio é feito no WhatsApp.  <a id="sent-link" target="_blank" rel="noopener" href="${e(genericWa)}">Abrir em outra aba</a><pre id="sent-text"></pre></div>
           </form>
         </div>
         <div class="info" data-reveal style="--d:.12s">
@@ -423,7 +471,7 @@ function contact(data, root) {
                 `<article><b>${e(u.title)}</b>${e(u.body)}<br>${e(u.contact)}</article>`
             )
             .join("\n          ")}
-          <article><b>Todas as unidades</b>Conheça a rede Teruya no portal <a class="link-arrow" href="${e(s.portalUrl)}" target="_blank" rel="noopener">escolateruya.com.br${arrow}</a></article>
+          <article><b>Todas as unidades</b>Portal da rede Teruya <a class="link-arrow" href="${e(s.portalUrl)}" target="_blank" rel="noopener">escolateruya.com.br${arrow}</a></article>
         </div>
       </div>
     </div>
@@ -433,34 +481,24 @@ function contact(data, root) {
 function renderHome(data, ctx) {
   const root = "";
   const body = `${hero(data, root)}
-  <section class="proof" aria-label="Por que a Teruya">
-    <div class="wrap"><ul>${data.proof
-      .map(
-        ([highlight, label], i) =>
-          `<li data-reveal style="--d:${i * 90}ms"><b class="num">${e(highlight)}</b><span>${e(label)}</span></li>`
-      )
-      .join("")}</ul></div>
-  </section>
+  <nav class="proof" aria-label="História e reconhecimento da Teruya">
+    <div class="wrap">${data.proof.map(([highlight, label, target]) =>
+      `<a href="#${e(target)}"><b>${e(highlight)}</b><span>${e(label)}${target === "sobre" ? "" : arrow}</span></a>`
+    ).join("")}</div>
+  </nav>
   <section class="block" id="cursos">
     <div class="wrap">
       <div class="section-head">
-        <div><h2 data-split data-reveal>${split("Nossos cursos")}</h2><p class="lead" data-reveal style="--d:.15s">Do primeiro corte à especialização. Veja planos, horários e valores de cada curso.</p></div>
+        <div><h2 data-split data-reveal>${split("O que você quer")} <em>aprender?</em></h2><p class="lead" data-reveal style="--d:.15s">Formação inicial, especializações e opções VIP. Todos os cursos oferecem diploma ou certificado.</p></div>
         <a class="link-arrow" href="${root}cursos/index.html">Ver todos os ${data.courses.length} cursos${arrow}</a>
       </div>
       ${storiesStrip(data, root)}
-      <div class="grid deck" data-reel-deck>${data.featuredSlugs
-        .map((slug, i) => card(data.courses.find((c) => c.slug === slug), i, root, data))
+      <div class="grid featured">${data.featuredSlugs
+        .map((slug, i) => card(data.courses.find((c) => c.slug === slug), i, root, data, true))
         .join("")}</div>
-      <div class="deck-hint" aria-hidden="true"><div class="deck-dots">${data.featuredSlugs
-        .map((_, i) => `<span${i === 0 ? ' class="on"' : ""}></span>`)
-        .join("")}</div><span>Deslize para ver mais cursos</span></div>
-      <div class="more">
-        <a class="btn btn-outline" href="${root}cursos/index.html">Ver todos os ${data.courses.length} cursos</a>
-        <a class="btn btn-reels-launch" href="${root}cursos/index.html?view=reels">${icon("reels")}Explorar no Modo Reels</a>
-      </div>
+      <p class="swipe-hint" aria-hidden="true">Deslize para o lado para ver mais cursos <span aria-hidden="true">→</span></p>
     </div>
   </section>
-  ${ticker(data, root)}
   ${about(data, root)}
   ${insta(data, root)}
   ${contact(data, root)}`;
@@ -602,7 +640,7 @@ function renderCourse(data, course, ctx) {
         <tbody>${plansRows}</tbody>
       </table></div>
       ${notice}`
-    : `<div class="consult"><div><strong>Consulte valores</strong><p>Os valores e horários deste curso são passados pela equipe da escola. Chame no WhatsApp e pergunte sobre a próxima turma.</p></div><a class="btn btn-wa" href="${e(courseWa)}" target="_blank" rel="noopener">${icon("wa")}Consultar valores</a></div>
+    : `<div class="consult"><div><strong>Valores sob consulta</strong><p>A equipe informa os horários e valores da próxima turma pelo WhatsApp.</p></div><a class="btn btn-wa" href="${e(courseWa)}" target="_blank" rel="noopener">${icon("wa")}Consultar valores</a></div>
       ${notice}`;
 
   const optionsSection = course.options?.length

@@ -143,6 +143,13 @@ export function validateSiteData(data, root = process.cwd()) {
     requireString(g.caption, `story.gallery[${i}].caption`);
     requireString(g.alt, `story.gallery[${i}].alt`);
   }
+  if (st.gallery.filter(item => item.award).length !== 1 || !st.gallery.some(item => !item.award)) {
+    fail("A galeria precisa de uma foto da premiação e fotos da escola");
+  }
+  for (const field of ["name", "organization", "source"]) requireString(st.award?.[field], `story.award.${field}`);
+  if (!Number.isInteger(st.award.year)) fail("story.award.year inválido");
+  requireImage(root, st.award.original, "story.award.original");
+  for (const field of ["publisher", "published", "duration", "description"]) requireString(st.video?.[field], `story.video.${field}`);
   requireString(st.video?.youtubeId, "story.video.youtubeId");
   requireString(st.video?.title, "story.video.title");
   requireString(st.video?.alt, "story.video.alt");
@@ -151,11 +158,15 @@ export function validateSiteData(data, root = process.cwd()) {
   const insta = data.instagramSection;
   if (!insta || typeof insta !== "object") fail("instagramSection ausente");
   requireString(insta.title, "instagramSection.title");
-  requireString(insta.lead, "instagramSection.lead");
   if (!Array.isArray(insta.items) || insta.items.length === 0) fail("instagramSection.items ausente");
   for (const [i, item] of insta.items.entries()) {
     requireImage(root, item.image, `instagramSection.items[${i}].image`);
-    requireString(item.alt, `instagramSection.items[${i}].alt`);
+    for (const field of ["alt", "caption", "author", "url"]) {
+      requireString(item[field], `instagramSection.items[${i}].${field}`);
+    }
+    if (!/^https:\/\/www\.instagram\.com\/[\w.]+\/(p|reel)\/[\w-]+\/$/.test(item.url)) {
+      fail(`instagramSection.items[${i}].url deve apontar para uma publicação do Instagram`);
+    }
   }
 
   requireImage(root, data.defaultOgImage, "defaultOgImage");
