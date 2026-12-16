@@ -171,6 +171,12 @@ export function validateSiteData(data, root = process.cwd()) {
     if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+&lc=[\w.-]+$/.test(item.url)) {
       fail(`alumni.items[${i}].url deve apontar para um comentário público no YouTube`);
     }
+    if (item.highlight !== undefined) {
+      requireString(item.highlight, `alumni.items[${i}].highlight`);
+      if (!item.quote.includes(item.highlight)) {
+        fail(`alumni.items[${i}].highlight deve ser um trecho exato de quote`);
+      }
+    }
   }
 
   const insta = data.instagramSection;

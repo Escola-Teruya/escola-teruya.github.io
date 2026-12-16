@@ -412,10 +412,29 @@ function about(data, root) {
   </section>`;
 }
 
+function authorInitial(author) {
+  const clean = String(author || "").replace(/^@/, "").trim();
+  return (clean[0] || "T").toUpperCase();
+}
+
+function highlightQuote(quote, highlight) {
+  if (!highlight) return e(quote);
+  const idx = quote.indexOf(highlight);
+  if (idx === -1) return e(quote);
+  const before = quote.slice(0, idx);
+  const match = quote.slice(idx, idx + highlight.length);
+  const after = quote.slice(idx + highlight.length);
+  return `${e(before)}<mark class="print-hl">${e(match)}</mark>${e(after)}`;
+}
+
+const YT_BADGE = `<span class="print-yt" aria-hidden="true"><svg viewBox="0 0 24 17" width="18" height="13"><rect width="24" height="17" rx="4" fill="#FF0000"/><path d="M9.5 4.8L16 8.5l-6.5 3.7z" fill="#fff"/></svg><span>YouTube</span></span>`;
+const THUMB_ICON = `<svg class="print-thumb" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zm0 0l3.6-7.2A1.8 1.8 0 0 1 14 4.6V9h4.6a2 2 0 0 1 2 2.3l-1.1 6.7a2 2 0 0 1-2 1.7H7"/></svg>`;
+
 function alumni(data, root) {
   const al = data.alumni;
   const s = data.school;
   const wa = waLink("Olá! Vi os relatos de ex-alunos no site e quero saber sobre as próximas turmas.", s.whatsapp);
+  const tilts = ["-0.7deg", "0.55deg", "-0.45deg", "0.6deg", "-0.5deg", "0.45deg"];
   return `<section class="block alumni" id="depoimentos" aria-labelledby="alumni-title">
     <div class="wrap">
       <div class="section-head">
@@ -429,17 +448,22 @@ function alumni(data, root) {
       <div class="alumni-grid">${al.items
         .map(
           (item, i) => `
-        <article class="alumni-card${item.featured ? " is-featured" : ""}" data-reveal style="--d:${(i % 3) * 80}ms">
-          <div class="alumni-outcome">${e(item.outcome)}</div>
-          <blockquote>
-            <p>“${e(item.quote)}”</p>
-          </blockquote>
-          <div class="alumni-meta">
-            <div>
+        <article class="alumni-print${item.featured ? " is-featured" : ""}" data-reveal style="--d:${(i % 3) * 80}ms;--tilt:${tilts[i % tilts.length]}">
+          <div class="print-head">
+            <span class="print-avatar av-${i % 6}" aria-hidden="true">${e(authorInitial(item.author))}</span>
+            <div class="print-who">
               <strong>${e(item.author)}</strong>
               <span>${e(item.context)}</span>
             </div>
-            <a class="alumni-source" href="${e(item.url)}" target="_blank" rel="noopener" aria-label="Ver comentário original de ${e(item.author)} no YouTube">Ver no YouTube${arrow}</a>
+            ${YT_BADGE}
+          </div>
+          ${item.featured ? '<div class="print-pin">Comentário em destaque · Unidade Centro</div>' : ""}
+          <blockquote class="print-body">
+            <p>${highlightQuote(item.quote, item.highlight)}</p>
+          </blockquote>
+          <div class="print-foot">
+            <span class="alumni-outcome">${THUMB_ICON}<span>${e(item.outcome)}</span></span>
+            <a class="alumni-source" href="${e(item.url)}" target="_blank" rel="noopener" aria-label="Ver comentário original de ${e(item.author)} no YouTube">Ver original${arrow}</a>
           </div>
         </article>`
         )
